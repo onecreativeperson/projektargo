@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-xaCZmwf0eLSJ3SsBwQXbv9+kjHNXNyM3W+ya2qlhCWM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://hotlap-ocr.toporcer-creative.workers.dev; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-J/bgqlaT2sO26zjUaZwU4OkWk2Ie58W2GTPOCPp1Pjw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -970,90 +970,105 @@ function stepTime(){
  if(draft.mode==='manual') setTimeout(()=>{const e=$('#dBest'); if(e) e.focus()},80);
 }
 /* ---------- citanie vysledkov z fotky ----------
-   Fotka sa v prehliadaci zmensi a posle na server, ktory ju da precitat AI a vrati casy. Neuklada sa.
-   Server pusti len ucet prihlaseny cez Google a ma denny limit. Nic sa neulozi, kym jazdec udaje nepotvrdi. */
-/* Adresa vlastneho servera Hotlapu na citanie fotiek. Prazdna = citanie je vypnute a appka nikam nevola.
-   Hotlap sa nesmie pripajat na servery inych projektov; sem patri len server, ktory je len jeho. */
-let OCR_URL='https://hotlap-ocr.toporcer-creative.workers.dev/';
-const ocrOn=()=>!!OCR_URL;
-/* Server sam povie, ci je pripraveny (ma kluc k AI a funkcne pocitadlo limitu). Kym nie je, appka fotku neponuka. */
-let ocrReady=null, ocrProbing=false, ocrFree=null;
-async function ocrProbe(){
- if(!ocrOn()||ocrProbing||typeof fetch!=='function') return;
- ocrProbing=true;
- try{ const r=await fetch(OCR_URL,{cache:'no-store'}); const d=r.ok?await r.json():null; ocrReady=!!(d&&d.ready===true&&d.limit===true);
-   const fr=d&&d.free; ocrFree=(fr&&Number.isInteger(fr.month)&&fr.month>0&&fr.month<100)?{month:fr.month}:null }
- catch(e){ ocrReady=false }
- ocrProbing=false;
- if(ocrShown()) stepTime();
-}
+   Fotku precita priamo zariadenie: modely PP-OCRv4 (PaddleOCR, Apache 2.0) cez onnxruntime-web (MIT) v priecinku ocr/.
+   Fotka nikam neodchadza a citanie nic nestoji. Citacka sa stiahne pri prvom citani a ostane v prehliadaci (Cache Storage).
+   Nic sa neulozi do jazd, kym jazdec udaje nepotvrdi. Platene citanie na serveri appka nepouziva. */
+const OCR_BASE='ocr/', OCR_CACHE='hotlap-ocr-1';
+const OCR_FILES=[['ort-wasm-simd-threaded.wasm',14848852],['det.onnx',4745517],['rec.onnx',10822323],['keys.txt',26249]];
+const ocrOn=()=>typeof WebAssembly==='object'&&WebAssembly!==null&&typeof WebAssembly.instantiate==='function';
+let ocrReady=null;
+function ocrProbe(){ ocrReady=ocrOn() }
 const OCR_ERR={
- token:'Prihlásenie vypršalo. Odhlás sa a prihlás sa znova cez Google.',
- google:'Čítanie z fotky je len pre účty prihlásené cez Google.',
- nokey:'Čítanie z fotky ešte nie je na serveri zapnuté. Zatiaľ zapíš časy ručne.',
- cap:'Dnes si už dal prečítať 15 fotiek. Ďalšie pôjdu zajtra, dovtedy zapíš časy ručne.',
- total:'Dnešný limit čítania fotiek je vyčerpaný. Skús to zajtra alebo zapíš časy ručne.',
- free:'Vo free účte si tento mesiac už dal prečítať fotku. Ďalšia pôjde od 1. dňa budúceho mesiaca, dovtedy zapíš časy ručne.',
- month:'Tento mesiac je limit čítania fotiek pre tvoj účet vyčerpaný. Ďalšie pôjdu od 1. dňa budúceho mesiaca, dovtedy zapíš časy ručne.',
+ podpora:'Tento prehliadač nevie čítať fotky. Zapíš časy ručne alebo skús iný prehliadač.',
+ nacitanie:'Čítačku fotiek sa nepodarilo stiahnuť. Skontroluj pripojenie a skús to znova, alebo zapíš časy ručne.',
  image:'Tento súbor sa nepodarilo spracovať. Vyber fotku vo formáte JPG alebo PNG.',
- read:'Z fotky sa nepodarilo prečítať žiadne časy. Skús ostrejšiu fotku celej listiny.',
- none:'Na fotke som nenašiel výsledky z motokár. Skús inú fotku alebo zapíš časy ručne.',
- big:'Fotka je väčšia než 30 MB. Vyber menšiu.',
- ai:'Čítanie fotiek teraz neodpovedá. Skús to o chvíľu alebo zapíš časy ručne.',
- siet:'Bez pripojenia na internet sa fotka nedá prečítať.'
+ read:'Fotku sa nepodarilo prečítať. Skús ostrejšiu fotku celej listiny alebo zapíš časy ručne.',
+ none:'Na fotke som nenašiel časy kôl. Odfoť listinu zblízka a rovno, alebo zapíš časy ručne.',
+ big:'Fotka je väčšia než 30 MB. Vyber menšiu.'
 };
-let ocrBusy=false, ocrMsg='';
+let ocrBusy=false, ocrMsg='', ocrStage='';
 /* Jeden vyber pre vsetko: telefon v nom ponukne galeriu aj fotoaparat, pocitac vyber suboru.
    Samostatne tlacidlo na fotoaparat (capture) na niektorych telefonoch neurobilo nic, preto tu nie je. */
 /* Tlacidlo na fotku je stitok (label) pre #galInput: tuknutie otvori vyber fotky priamo prehliadacom,
    aj tam, kde skript subor otvorit nesmie (niektore mobilne prehliadace). Skript ho otvara len z klavesnice. */
 function ocrPick(ev){
- const mozno=ocrOn()&&ocrReady===true&&!ocrBusy&&isGoogle();
+ const mozno=ocrOn()&&ocrReady===true&&!ocrBusy;
  if(ev&&ev.type==='click'&&ev.target&&ev.target.closest&&ev.target.closest('label[for="galInput"]')){ if(!mozno) ev.preventDefault(); return }
  if(!mozno) return; const el=$('#galInput'); if(el) el.click() }
-/* zmensi fotku na najviac 1568 px po dlhsej strane a vrati JPEG v base64 bez hlavicky */
-function ocrShrink(file){
+/* fotka -> pixely, najviac 1600 px po dlhsej strane (presnost rovnaka, citanie rychlejsie) */
+function ocrPixels(file){
  return new Promise((res,rej)=>{
   const r=new FileReader();
   r.onerror=()=>rej(new Error('obrazok'));
   r.onload=()=>{ const img=new Image();
     img.onerror=()=>rej(new Error('obrazok'));
     img.onload=()=>{ try{
-      const k=Math.min(1,1568/Math.max(img.width,img.height,1)), c=document.createElement('canvas');
+      const k=Math.min(1,1600/Math.max(img.width,img.height,1)), c=document.createElement('canvas');
       c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
       const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
-      const d=c.toDataURL('image/jpeg',0.88); res(d.slice(d.indexOf(',')+1));
+      res(x.getImageData(0,0,c.width,c.height));
     }catch(e){ rej(new Error('obrazok')) } };
     img.src=r.result; };
   r.readAsDataURL(file);
  });
 }
+/* subor citacky: z pamate prehliadaca, inak zo siete (s priebehom) a ulozi sa na dalsie citanie */
+async function ocrFetch(base,name,size,onBytes){
+ let cache=null; try{ if(typeof caches!=='undefined') cache=await caches.open(OCR_CACHE) }catch(e){ cache=null }
+ const url=base+name;
+ let r=null; try{ r=cache?await cache.match(url):null }catch(e){ r=null }
+ if(!r){
+   r=await fetch(url);
+   if(!r.ok) throw new Error('subor '+name);
+   if(cache){ try{ cache.put(url,r.clone()).catch(()=>{}) }catch(e){} }
+ }
+ if(/\.txt$/.test(name)){ const t=await r.text(); onBytes(size); return t }
+ if(!r.body||!r.body.getReader){ const b=await r.arrayBuffer(); onBytes(size); return b }
+ const rd=r.body.getReader(), parts=[]; let n=0;
+ for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); n+=value.length; onBytes(Math.min(n,size)) }
+ const out=new Uint8Array(n); let o=0; for(const p of parts){ out.set(p,o); o+=p.length }
+ return out.buffer;
+}
+let ocrLoader=async onProgress=>{
+ const base=new URL(OCR_BASE,location.href).href;
+ const total=OCR_FILES.reduce((a,f)=>a+f[1],0), got={};
+ const tik=(name,n)=>{ got[name]=n; let sum=0; for(const k in got) sum+=got[k]; onProgress(sum/total) };
+ const [ort,mod]=await Promise.all([import(base+'ort.js'),import(base+'hotlap-ocr.js')]);
+ const files={}; await Promise.all(OCR_FILES.map(async([n,sz])=>{ files[n]=await ocrFetch(base,n,sz,b=>tik(n,b)) }));
+ ort.env.wasm.wasmBinary=files['ort-wasm-simd-threaded.wasm']; ort.env.wasm.numThreads=1;
+ const rd=await mod.createReader(ort,async n=>files[n]);
+ return img=>mod.readSheet(rd,img);
+};
+let ocrEng=null;
+function ocrEngine(onProgress){
+ if(!ocrEng) ocrEng=Promise.resolve().then(()=>ocrLoader(onProgress)).catch(e=>{ ocrEng=null; console.error('citacka',e); throw Object.assign(new Error('nacitanie'),{kod:'nacitanie'}) });
+ return ocrEng;
+}
 const ocrShown=()=>draft.mode==='photo'&&!draft.pre&&$('#sheet').classList.contains('on');
+const ocrPauza=()=>new Promise(r=>{ if(typeof requestAnimationFrame==='function') requestAnimationFrame(()=>setTimeout(r,0)); else r() });
 async function onOcrFile(e){
  const f=e.target.files&&e.target.files[0]; e.target.value='';
  if(!f||ocrBusy||!ocrOn()||ocrReady!==true) return;
- const chyba=k=>{ ocrMsg=(OCR_ERR[k]||OCR_ERR.ai)+(k==='nokey'&&isAdmin()?' Pre správcu: na server treba vložiť API kľúč (ANTHROPIC_API_KEY).':''); if(ocrShown()) stepTime() };
- if(!isGoogle()) return chyba('google');
+ const chyba=k=>{ ocrMsg=OCR_ERR[k]||OCR_ERR.read; if(ocrShown()) stepTime() };
  if(!/^image\//.test(f.type||'')&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name||'')) return chyba('image');
  if(f.size>30*1024*1024) return chyba('big');
- const moj=draft; ocrBusy=true; ocrMsg=''; delete draft.ocr; if(ocrShown()) stepTime();
- let kod='';
+ const moj=draft; ocrBusy=true; ocrMsg=''; ocrStage=ocrEng?'':'stahujem:0'; delete draft.ocr; if(ocrShown()) stepTime();
  try{
-   const b64=await ocrShrink(f);
-   let t; try{ t=await fbAuth() }catch(x){ throw Object.assign(new Error('token'),{kod:navigator.onLine===false?'siet':'token'}) }
-   let r; try{ r=await fetch(OCR_URL,{method:'POST',headers:{'Authorization':'Bearer '+t.idToken,'Content-Type':'application/json'},body:JSON.stringify({image:b64})}) }
-   catch(x){ throw Object.assign(new Error('siet'),{kod:'siet'}) }
-   let d=null; try{ d=await r.json() }catch(x){}
-   if(!r.ok) throw Object.assign(new Error('ocr'),{kod:(d&&typeof d.error==='string'&&OCR_ERR[d.error])?d.error:'ai'});
-   const vys=ocrClean(d);
-   ocrBusy=false;
+   const img=await ocrPixels(f);
+   let posl=-1;
+   const citaj=await ocrEngine(p=>{ const pr=Math.min(100,Math.floor(p*100)); if(pr!==posl){ posl=pr; ocrStage='stahujem:'+pr; if(moj===draft&&ocrShown()) stepTime() } });
+   ocrStage='citam'; if(moj===draft&&ocrShown()) stepTime();
+   await ocrPauza();                                   // oznam sa ukaze skor, nez citanie zamestna procesor
+   let res; try{ res=await citaj(img) }catch(x){ throw Object.assign(new Error('read'),{kod:'read'}) }
+   const vys=ocrClean(res&&res.sheet);
+   ocrBusy=false; ocrStage='';
    if(moj!==draft||!ocrShown()) return;                 // jazdec medzitym harok zavrel alebo zacal inu jazdu
    if(!vys.drivers.length){ ocrMsg=OCR_ERR.none; stepTime(); return }
    draft.ocr=vys;
    if(vys.drivers.length===1) ocrUse(0); else stepTime();
- }catch(err){ ocrBusy=false; kod=err&&err.kod?err.kod:(err&&err.message==='obrazok'?'image':'ai'); if(moj===draft) chyba(kod) }
+ }catch(err){ ocrBusy=false; ocrStage=''; const kod=err&&err.kod?err.kod:(err&&err.message==='obrazok'?'image':'read'); if(moj===draft) chyba(kod) }
 }
-/* odpoved servera sa pred pouzitim skontroluje znova: len cisla v rozumnom rozsahu a kratke texty */
+/* vysledok citania sa pred pouzitim skontroluje znova: len cisla v rozumnom rozsahu a kratke texty */
 function ocrClean(d){
  const out={date:null,drivers:[]};
  if(!d||typeof d!=='object'||!Array.isArray(d.drivers)) return out;
@@ -1100,26 +1115,23 @@ function photoBlock(){
  if(ocrOn()&&ocrReady===null) ocrProbe();
  if(!ocrOn()||ocrReady!==true) return `<div class="card" style="text-align:center;padding:26px 16px">${ikona}
     <div style="font-weight:600;margin-bottom:4px">Fotka výsledkov</div>
-    <div class="hint" style="margin:0">Hotlap bude vedieť prečítať časy z fotky listiny alebo monitora.</div>
+    <div class="hint" style="margin:0">Hotlap vie prečítať časy z fotky listiny alebo monitora.</div>
   </div>
-  ${ocrOn()&&ocrReady===null?`<div class="banner">Overujem, či je čítanie z fotky dostupné…</div>`
-    :`<div class="banner"><b>Zatiaľ nefunguje.</b> Čítanie časov z fotky ešte nie je zapnuté. Použi ručný zápis: stačí najlepšie kolo, časy všetkých kôl sú nepovinné.${isAdmin()&&ocrOn()?' Pre správcu: na server treba vložiť API kľúč (ANTHROPIC_API_KEY).':''}</div>`}
+  <div class="banner"><b>Tento prehliadač nevie čítať fotky.</b> Použi ručný zápis: stačí najlepšie kolo, časy všetkých kôl sú nepovinné. Alebo skús iný prehliadač.</div>
   <button class="btn ghost" data-act="modeManual">Zapísať ručne</button>`;
- const stav=ocrBusy?`<div class="banner" style="border-color:rgba(19,226,123,.3);background:rgba(19,226,123,.06)"><b style="color:var(--pb)">Čítam fotku…</b> Trvá to niekoľko sekúnd, nechaj appku otvorenú.</div>`
+ const stah=/^stahujem:/.test(ocrStage)?+ocrStage.split(':')[1]:null;
+ const stav=ocrBusy?`<div class="banner" style="border-color:rgba(19,226,123,.3);background:rgba(19,226,123,.06)">${stah!==null
+     ?`<b style="color:var(--pb)">Sťahujem čítačku fotiek… ${stah} %</b> Len pri prvom čítaní, asi 30 MB. Potom ostane v telefóne.`
+     :`<b style="color:var(--pb)">Čítam fotku…</b> Trvá to niekoľko sekúnd, nechaj appku otvorenú.`}</div>`
    :(ocrMsg?`<div class="banner">${esc(ocrMsg)}</div>`:'');
- const akcie=isGoogle()
-   ?`<label for="galInput" class="btn primary" role="button" tabindex="0"${ocrBusy?' aria-disabled="true" style="opacity:.55;pointer-events:none"':''} data-act="ocrPick">Vybrať fotku alebo odfotiť</label>`
-   :isLinked()?`<div class="banner"><b>Čítanie z fotky je zatiaľ len pre účty prihlásené cez Google.</b> Časy zapíš ručne.</div>`
-   :`<div class="banner"><b>Najprv sa prihlás cez Google.</b> Čítanie z fotky je platená služba, preto funguje len pre prihlásené účty.</div>
-     <button class="btn primary" data-act="startGoogle">Prihlásiť sa cez Google</button>`;
+ const akcie=`<label for="galInput" class="btn primary" role="button" tabindex="0"${ocrBusy?' aria-disabled="true" style="opacity:.55;pointer-events:none"':''} data-act="ocrPick">Vybrať fotku alebo odfotiť</label>`;
  return `<div class="card" style="text-align:center;padding:26px 16px">${ikona}
     <div style="font-weight:600;margin-bottom:4px">Fotka výsledkov</div>
     <div class="hint" style="margin:0">Vyber fotku listiny alebo monitora z galérie, odfoť ju, alebo vyber súbor z počítača. Hotlap z nej prečíta časy a pred uložením ti ich ukáže na kontrolu.</div>
   </div>
   ${stav}${akcie}
   <button class="btn ghost" data-act="modeManual" style="margin-top:8px">Zapísať ručne</button>
-  ${ocrFree?`<p class="hint">Free účet: ${ocrFree.month===1?'1 prečítaná fotka':ocrFree.month<5?ocrFree.month+' prečítané fotky':ocrFree.month+' prečítaných fotiek'} za mesiac, odfotená alebo zo súboru. Nepodarené čítanie sa nezaráta. Časy môžeš vždy zapísať aj ručne.</p>`:''}
-  <p class="hint">Fotka sa odošle na prečítanie a neukladá sa. <a href="../sukromie/" target="_blank" rel="noopener">Viac o súkromí</a></p>`;
+  <p class="hint">Fotku prečíta priamo tvoj telefón alebo počítač. Nikam sa neodosiela a nič to nestojí. <a href="../sukromie/" target="_blank" rel="noopener">Viac o súkromí</a></p>`;
 }
 function manualBlock(){
  const pre=draft.pre||null, pt=pre?trackById(draft.trackId):null, foto=!!(pre&&pre.src==='photo');
