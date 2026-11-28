@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-xL+DjqblIbts80ywCSjps6Y9ACFAsRfJ0hD7/hft6Cg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://hotlap-ocr.toporcer-creative.workers.dev; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-xaCZmwf0eLSJ3SsBwQXbv9+kjHNXNyM3W+ya2qlhCWM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://hotlap-ocr.toporcer-creative.workers.dev; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -190,6 +190,7 @@ h2 a{font-size:11px;color:var(--red);letter-spacing:.06em;text-transform:none;cu
 .or{display:flex;align-items:center;gap:12px;color:var(--ink3);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 14px}
 .or:before,.or:after{content:'';flex:1;height:1px;background:var(--line)}
 label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:700}
+label.btn{display:flex;font-size:15px;letter-spacing:.02em;text-transform:none;margin-bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .laps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
 .lap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 12px;background:var(--card);font-size:13px}
 .lap span{color:var(--ink3);font-size:11px}
@@ -440,7 +441,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <input type="file" id="avaInput" accept="image/*" style="display:none" data-chg="onAvatar">
 <input type="file" id="covInput" accept="image/*" style="display:none" data-chg="onCover">
 <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" style="display:none" data-chg="onLogo">
-<input type="file" id="galInput" accept="image/*" style="display:none" data-chg="onOcrFile">
+<input type="file" id="galInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" data-chg="onOcrFile">
 <input type="file" id="planInput" accept="image/*" style="display:none" data-chg="onPlan">
 
 <!-- ============ NAV ============ -->
@@ -1004,7 +1005,12 @@ const OCR_ERR={
 let ocrBusy=false, ocrMsg='';
 /* Jeden vyber pre vsetko: telefon v nom ponukne galeriu aj fotoaparat, pocitac vyber suboru.
    Samostatne tlacidlo na fotoaparat (capture) na niektorych telefonoch neurobilo nic, preto tu nie je. */
-function ocrPick(){ if(!ocrOn()||ocrReady!==true||ocrBusy||!isGoogle()) return; const el=$('#galInput'); if(el) el.click() }
+/* Tlacidlo na fotku je stitok (label) pre #galInput: tuknutie otvori vyber fotky priamo prehliadacom,
+   aj tam, kde skript subor otvorit nesmie (niektore mobilne prehliadace). Skript ho otvara len z klavesnice. */
+function ocrPick(ev){
+ const mozno=ocrOn()&&ocrReady===true&&!ocrBusy&&isGoogle();
+ if(ev&&ev.type==='click'&&ev.target&&ev.target.closest&&ev.target.closest('label[for="galInput"]')){ if(!mozno) ev.preventDefault(); return }
+ if(!mozno) return; const el=$('#galInput'); if(el) el.click() }
 /* zmensi fotku na najviac 1568 px po dlhsej strane a vrati JPEG v base64 bez hlavicky */
 function ocrShrink(file){
  return new Promise((res,rej)=>{
@@ -1102,7 +1108,7 @@ function photoBlock(){
  const stav=ocrBusy?`<div class="banner" style="border-color:rgba(19,226,123,.3);background:rgba(19,226,123,.06)"><b style="color:var(--pb)">Čítam fotku…</b> Trvá to niekoľko sekúnd, nechaj appku otvorenú.</div>`
    :(ocrMsg?`<div class="banner">${esc(ocrMsg)}</div>`:'');
  const akcie=isGoogle()
-   ?`<button class="btn primary" data-act="ocrPick"${ocrBusy?' disabled':''}>Vybrať fotku alebo odfotiť</button>`
+   ?`<label for="galInput" class="btn primary" role="button" tabindex="0"${ocrBusy?' aria-disabled="true" style="opacity:.55;pointer-events:none"':''} data-act="ocrPick">Vybrať fotku alebo odfotiť</label>`
    :isLinked()?`<div class="banner"><b>Čítanie z fotky je zatiaľ len pre účty prihlásené cez Google.</b> Časy zapíš ručne.</div>`
    :`<div class="banner"><b>Najprv sa prihlás cez Google.</b> Čítanie z fotky je platená služba, preto funguje len pre prihlásené účty.</div>
      <button class="btn primary" data-act="startGoogle">Prihlásiť sa cez Google</button>`;
@@ -3364,7 +3370,7 @@ const ACT={
  copyUid:()=>copyUid(),
  pickLogo:(el,a)=>pickLogo(a),
  onLogo:(el,a,b,ev)=>onLogo(ev),
- onOcrFile:(el,a,b,ev)=>onOcrFile(ev), ocrPick:(el,a)=>ocrPick(a), ocrUse:(el,a)=>ocrUse(+a), ocrAgain:()=>ocrAgain(),
+ onOcrFile:(el,a,b,ev)=>onOcrFile(ev), ocrPick:(el,a,b,ev)=>ocrPick(ev), ocrUse:(el,a)=>ocrUse(+a), ocrAgain:()=>ocrAgain(),
  clearLogo:(el,a)=>clearLogo(a),
  openRide:(el,a)=>openRide(a),
  openEra:(el,a,b)=>{ const i=String(b||'').lastIndexOf(':'); openEra(a,String(b||'').slice(0,i),String(b||'').slice(i+1)) },
