@@ -184,9 +184,12 @@ export function parseSheet(items, W, H) {
   const it = items.map(o => ({ ...o, cx: (o.x0 + o.x1) / 2, cy: (o.y0 + o.y1) / 2, h: o.y1 - o.y0 }));
   const rowH = median(it.map(o => o.h)) || 20;
   const times = it.filter(o => timeMs(o.text) !== null).map(o => ({ ...o, ms: timeMs(o.text) }));
+  // čas s popisom vľavo v tom istom riadku (Best lap 36.165, Priemer ...) je údaj z hlavičky, nie kolo
+  const LAB = /best|najlep|nejlep|medium|average|avg|priem|prům|prum|total|celk|gap|diff|rozdiel/i;
+  const labeled = t => it.some(o => o !== t && LAB.test(o.text) && Math.abs(o.cy - t.cy) <= rowH * 0.6 && o.x1 <= t.x0 + 5);
   // stĺpce časov podľa ľavého okraja
   const tol = Math.max(20, W * 0.045), cols = [];
-  for (const t of times.slice().sort((a, b) => a.x0 - b.x0)) {
+  for (const t of times.filter(t => !labeled(t)).sort((a, b) => a.x0 - b.x0)) {
     const c = cols.find(c => Math.abs(c.x - t.x0) <= tol);
     if (c) { c.items.push(t); c.x = (c.x * (c.items.length - 1) + t.x0) / c.items.length; } else cols.push({ x: t.x0, items: [t] });
   }
