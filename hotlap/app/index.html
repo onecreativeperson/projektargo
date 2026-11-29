@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-AwwCvvrIu9ToiSWXpjnIugMIoC9T4hBaQqkm6A9citU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-5yO/vAa/oI8j5o6z9ZvenhWyhKxBlFKjuKm0/tvSqYY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-srNXpigcwu5sa+rPE4g0qVDAx/igPv/v8Q7I9ot0QMo=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-/rlKW4mZx4hKicvh3VFa3QDFm0p2+iyyv7z5hMbtGbo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=2"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=3"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -351,7 +351,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 
     <div class="or">alebo bez účtu</div>
     <label for="nk">Prezývka na dráhe <span class="opt">nepovinné</span></label>
-    <input id="nk" class="field" type="text" placeholder="Ako ťa píšu na výsledky" autocomplete="nickname" maxlength="20">
+    <input id="nk" class="field" type="text" placeholder="Ako ťa píšu na výsledky" autocomplete="nickname" maxlength="16">
+    <p class="fine" id="nkErr" role="alert" style="display:none;color:var(--red);margin:-4px 0 12px"></p>
     <button class="btn primary" data-act="login" data-a="none">Vytvoriť profil</button>
     <p class="fine">Prezývka nie je povinná, doplniť alebo zmeniť si ju vieš kedykoľvek v profile. Keď ju zadáš, Hotlap ťa podľa nej nájde na výsledkovej listine, keď odfotíš papier.</p>
     <p class="fine"><button class="linkbtn" data-act="openPrivacy">Aké údaje Hotlap ukladá</button></p>
@@ -372,6 +373,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <section class="screen on" id="s-home">
     <div class="wrap">
 
+      <div class="card" id="nameClash" style="display:none;margin-bottom:12px"></div>
       <div class="hero" id="heroCard"></div>
 
       <div class="dcard">
@@ -655,7 +657,8 @@ function supOwnLive(el){
  const b=$('#supPayBtn'); if(b) b.textContent=supBtnText(supAmount());
  document.querySelectorAll('.sup-amt').forEach(x=>{ const on=sup.custom===''&&+x.dataset.a===sup.amt; x.classList.toggle('on',on); x.setAttribute('aria-pressed',String(on)) });
 }
-document.addEventListener('input',ev=>{ const t=ev.target; if(t&&t.id==='supOwn') supOwnLive(t) });
+document.addEventListener('input',ev=>{ const t=ev.target; if(t&&t.id==='supOwn') supOwnLive(t);
+ if(t&&t.id==='nk'){ const e=$('#nkErr'); if(e) e.style.display='none'; t.style.borderColor='' } });
 function supPay(){
  const el=$('#supOwn'); if(el&&typeof el.value==='string') sup.custom=el.value.trim();
  const a=supAmount();
@@ -992,8 +995,21 @@ function dirIcon(dir){
 }
 
 /* ================= auth ================= */
+/* Tlacidlo "Vytvorit profil": prezyvka musi byt volna (overi sa v databaze aj bez uctu; bez siete sa overi neskor). */
+let loginBusy=false;
+async function loginChecked(provider){
+ const typed=cleanName($('#nk').value,NICK_MAX);
+ if(typed&&cloudOn()&&nameKey(typed)){
+   if(loginBusy) return;
+   loginBusy=true; let own=''; try{ own=await nameOwner(nameKey(typed)) }catch(e){ own='' } loginBusy=false;
+   const er=$('#nkErr');
+   if(own){ if(er){ er.textContent=`${$tf("{0} Ak je tvoja, prihlás sa cez Google.",namTaken(typed))}`; er.style.display='' } $('#nk').style.borderColor='var(--red)'; return }
+   if(er) er.style.display='none';
+ }
+ login(provider);
+}
 function login(provider){
- const typed=cleanName($('#nk').value,20);
+ const typed=cleanName($('#nk').value,NICK_MAX);
  // prezyvka je nepovinna; bez nej dostane jazdec docasne meno a ziadnu prezyvku na dráhe
  const name = typed || $t('Jazdec');
  if(provider!=='none') provider='none';      // Google ide cez startGoogle; ine sposoby appka nema
@@ -1033,8 +1049,9 @@ async function wipe(){
  }
  // v time by inak zostal clen, ktory uz neexistuje; odchod sa stihne odoslat este pred zmazanim
  const odchod=(cloudOn()&&S.teamId) ? cloudLeaveTeam().catch(()=>{}) : Promise.resolve();
+ const uvolni=releaseName().catch(()=>{});
  // Google ucet po vymazani odhlasime, inak by novy profil "bez uctu" bezal pod Google uctom
- if(g) odchod.then(dropToken);
+ if(g) Promise.all([odchod,uvolni]).then(dropToken);
  pulledFor=null;
  resetLocal();
 }
@@ -1654,6 +1671,83 @@ function cleanName(v,max){
  return out.trim();
 }
 const dbMeno=v=>cleanName(v,20)||$t('Jazdec');
+/* ---- jedinecne prezyvky ----
+   Prezyvka patri jednemu uctu: zaznam names/<kluc> v databaze. Kluc nerozlisuje velke pismena ani diakritiku
+   (Toper = toper = Tóper). Citat smie kazdy aj bez uctu, zapisat len vlastnik a cudziu prepisat sa neda. */
+const nameDefault=n=>!n||isDefNm(n);
+const NICK_MAX=16;   // prezyvka, ktoru jazdec napise sam: kratka, aby sa do nej nepisali dlhe texty
+const nickTooLong=()=>`${$tf("Prezývka môže mať najviac {0} znakov.",NICK_MAX)}`;
+/* Prezyvka z okna: '' = zrusene, null = prilis dlha (jazdec dostal upozornenie). Doterajsia prezyvka (keep) prejde vzdy. */
+function askNick(text,def,keep){
+ const v=prompt(text,def||''); if(v==null) return '';
+ const n=cleanName(v,200); if(!n) return '';
+ if(n!==keep&&n.length>NICK_MAX){ alert(nickTooLong()); return null }
+ return n;
+}
+function nameKey(n){
+ const k=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+   .replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/ /g,'-').slice(0,60);
+ if(k) return k;
+ // prezyvka len zo znakov (napr. ★★★): kluc z ich kodov, aby bola jedinecna aj ona
+ const z=[...String(n||'').replace(/\s+/g,'')].map(c=>c.codePointAt(0).toString(36)).join('.');
+ return z?('~'+z).slice(0,60):'';
+}
+/* uid uctu, ktoremu prezyvka patri, alebo '' ak je volna. auth=false: citanie bez uctu (pred zalozenim profilu). */
+async function nameOwner(key,auth){
+ if(auth){ const d=await fsReq('names/'+encodeURIComponent(key)); return d?String((fsDoc(d)||{}).uid||''):'' }
+ const r=await fetch(FSURL()+'names/'+encodeURIComponent(key));
+ if(r.status===404) return '';
+ if(!r.ok){ const e=new Error('databaza'); e.status=r.status; throw e }
+ return String((fsDoc(await r.json())||{}).uid||'');
+}
+const namTaken=n=>`${$tf("Prezývka „{0}“ je už obsadená. Zvoľ inú.",n)}`;
+const nameClashText=n=>`${$tf("Prezývku „{0}“ už má iný jazdec. Zvoľ si inú, aby vás nezamenili.",n)}`;
+/* Zapise prezyvku na ucet jazdca: 'ok', 'obsadena' alebo 'bez' (nema vlastnu prezyvku). Bez siete vyhodi chybu. */
+async function claimName(){
+ if(!S.user||nameDefault(S.user.name)) return 'bez';
+ const key=nameKey(S.user.name); if(!key) return 'bez';
+ const t=await fbAuth();
+ if(S.user.nameKey===key&&S.user.nameUid===t.uid){ if(S.user.nameClash){ S.user.nameClash=false; saveQuiet() } return 'ok' }
+ let own=await nameOwner(key,true);
+ if(!own){
+   try{ await fsReq('names/'+encodeURIComponent(key)+'?currentDocument.exists=false',{method:'PATCH',
+          body:JSON.stringify({fields:fsFields({uid:t.uid,name:dbMeno(S.user.name),at:new Date().toISOString()})})}); own=t.uid }
+   catch(e){ if(!e.status||e.status>=500) throw e; own=await nameOwner(key,true); if(!own) throw e }
+ }
+ if(own!==t.uid){ if(!S.user.nameClash){ S.user.nameClash=true; saveQuiet() } return 'obsadena' }
+ const stary=S.user.nameKey, staryUid=S.user.nameUid;
+ S.user.nameKey=key; S.user.nameUid=t.uid; S.user.nameClash=false; saveQuiet();
+ if(stary&&stary!==key&&staryUid===t.uid) fsReq('names/'+encodeURIComponent(stary),{method:'DELETE'}).catch(()=>{});
+ return 'ok';
+}
+/* Uvolni prezyvku tohto uctu (vymazanie profilu, prechod na iny ucet). Hodnoty sa precitaju hned, profil sa moze vzapati zmazat. */
+async function releaseName(){
+ const u=S.user; if(!u||!u.nameKey||!cloudOn()) return;
+ const key=u.nameKey, uid=u.nameUid;
+ delete u.nameKey; delete u.nameUid; delete u.nameClash;
+ const t=await fbAuth();
+ if(uid===t.uid) await fsReq('names/'+encodeURIComponent(key),{method:'DELETE'});
+}
+/* Pred akciou, pri ktorej prezyvku uvidia ini (tim, prihlasenie): prezyvka musi byt volna a zapisana na ucet jazdca.
+   povinna=true: bez prezyvky si ju musi zvolit. Vrati true, ked moze pokracovat. */
+async function needName(povinna){
+ for(let i=0;i<5;i++){
+   if(nameDefault(S.user.name)){
+     if(!povinna) return true;
+     const n=askNick($t("Zvoľ si prezývku. V tíme ťa podľa nej spoznajú."),'');
+     if(n===null) continue;
+     if(!n) return false;
+     setMyName(n);
+   }
+   let r; try{ r=await claimName() }catch(e){ alert(cloudChyba(e)); return false }
+   if(r!=='obsadena'){ render(); return true }
+   const n=askNick(namTaken(S.user.name),'');
+   if(n===null) continue;
+   if(!n){ render(); return false }
+   setMyName(n);
+ }
+ render(); return false;
+}
 function teamFromCloud(id,d){
  const mem=d.members||{};
  const list=Object.keys(mem).map(uid=>({uid:uid,name:(mem[uid]||{}).name||$t('Jazdec'),joinedAt:(mem[uid]||{}).joinedAt||today()}));
@@ -2239,7 +2333,7 @@ async function cloudPull(){
  if(rp){
    const uni=(a,b,max)=>{ const o=(a||[]).slice(); (b||[]).forEach(v=>{ if(typeof v==='string'&&v&&!o.includes(v)) o.push(v) }); return o.slice(0,max) };
    if(cisty){
-     if(rp.name) u.name=cleanName(rp.name,20)||u.name;
+     if(rp.name){ const nm=cleanName(rp.name,20)||u.name; if(nm!==u.name){ u.name=nm; if(S.teamId) cloudSetMyName(nm).catch(()=>{}) } }
      u.aliases=uni(rp.aliases,[],20); u.badges=uni(rp.badges,[],60);
      u.streak=rp.streak|0; u.lastWeek=rp.lastWeek||null; u.xp=rp.xp|0; u.elo=(rp.elo|0)||1200;
    }else{
@@ -2269,6 +2363,7 @@ function cloudSync(){
    const tk=fbTok||fbLoadTok();
    if(!tk||pulledFor!==tk.uid) zmena=await cloudPull();
    const n=await cloudPush();
+   try{ await claimName() }catch(e){}
    return zmena||n>0;
  };
  const pr=run().then(v=>{ syncErr=''; return v },e=>{ syncErr=(e&&e.limit)?'limit':(e&&e.status)?'databaza':'siet'; return false })
@@ -2500,6 +2595,8 @@ async function adminDelRider(uid){
      for(const d of docs) await fsReq('riders/'+uid+'/sessions/'+String(d.name).split('/').pop(),{method:'DELETE'});
    }
    await fsReq('riders/'+uid,{method:'DELETE'});
+   const nk=nameKey(r.name||'');
+   if(nk&&await nameOwner(nk,true)===uid) await fsReq('names/'+encodeURIComponent(nk),{method:'DELETE'});
  }catch(e){ admErr(e); return }
  await adminRiders();
 }
@@ -2566,6 +2663,7 @@ async function acctSignIn(kind,post){
  if(!j){
    // tento Google ucet uz v Hotlape ucet ma: clenstvo anonymneho uctu v time mu odovzdame
    if(kod){ try{ await cloudLeaveTeam() }catch(e){} }
+   if(anon){ try{ await releaseName() }catch(e){} }
    j=await idpCall(post,null);
    if(!j.idToken){ const e=new Error('google'); e.code=j.needConfirmation?'NEED_CONFIRMATION':String(j.errorMessage||'bez tokenu'); throw e }
  }
@@ -2620,6 +2718,7 @@ async function finishGoogle(){
  try{ await googleSignIn(idt) }
  catch(e){ alert(googleChyba(e)); return false }
  $('#auth').classList.remove('on'); render();
+ await needName(false);
  return true;
 }
 /* Facebook: presmerovanie na Facebook a spat. Facebook vrati pristupovy token, Firebase ho overi u Facebooku. */
@@ -2646,6 +2745,7 @@ async function finishFacebook(h){
  try{ await acctSignIn('facebook','access_token='+encodeURIComponent(at)+'&providerId=facebook.com') }
  catch(e){ alert(googleChyba(e)); return false }
  $('#auth').classList.remove('on'); render();
+ await needName(false);
  return true;
 }
 /* Ucet prestal platit: appka sa vrati do stavu bez uctu, miestne jazdy ostavaju. */
@@ -2703,7 +2803,7 @@ function addAlias(){
 function setMyName(n){
  n=cleanName(n,20); if(!n||!S.user) return false;
  const stare=S.user.name;
- S.user.name=n;
+ S.user.name=n; S.user.nameClash=false;
  if(!S.user.aliases.includes(n)) S.user.aliases.push(n);
  const t=(S.teams||[])[0];
  if(t){ const u=myUid(); const m=t.members.find(x=>(u&&x.uid)?x.uid===u:x.name===stare); if(m) m.name=n }
@@ -2711,9 +2811,16 @@ function setMyName(n){
  if(cloudOn()&&S.teamId) cloudSetMyName(n).catch(()=>{});
  return true;
 }
-function editName(){
- const v=prompt($t("Ako sa máš volať v appke?"),isDefNm(S.user.name)?'':S.user.name);
- if(v&&v.trim()) setMyName(v);
+async function editName(){
+ const n=askNick($t("Ako sa máš volať v appke?"),isDefNm(S.user.name)?'':S.user.name,S.user.name);
+ if(!n||n===S.user.name) return;
+ const k=nameKey(n);
+ if(cloudOn()&&k&&k!==S.user.nameKey){
+   let own=''; try{ own=await nameOwner(k) }catch(e){ own='' }
+   if(own&&own!==myUid()){ alert(namTaken(n)); return }
+ }
+ setMyName(n);
+ if(cloudOn()&&(fbTok||fbLoadTok())) claimName().then(()=>render()).catch(()=>{});
 }
 
 /* ================= moje casy ================= */
@@ -3139,6 +3246,8 @@ function render(){
  const u=S.user, lvl=levelOf(u.xp);
 
  $('#hName').textContent=u.name;
+ { const nc=$('#nameClash'); if(nc){ nc.style.display=u.nameClash?'':'none';
+   if(u.nameClash) htm('#nameClash').innerHTML=`<p class="hint" style="margin:0 0 12px;color:var(--ink)">${esc(nameClashText(u.name))}</p><button class="btn ghost" data-act="editName">${$t("Zmeniť prezývku")}</button>` } }
  $('#pName').textContent=u.name;
  { const ls=$('#langSel'); if(ls&&!ls.dataset.ok){ ls.innerHTML=langOptions(); ls.dataset.ok='1' } }
  try{ supRender() }catch(e){ console.warn('podpora',e) }
@@ -3371,12 +3480,14 @@ async function doCreateTeam(){
  const n=($('#tmName').value||'').trim();
  if(!n){ $('#tmName').style.borderColor='var(--red)'; return }
  if(!cloudOn()){ createTeam(n); render(); return }
+ if(!await needName(true)) return;
  const b=$('[data-act="doCreateTeam"]'); if(b){b.disabled=true;b.textContent=$t("Zakladám…")}
  try{ mirrorTeam(await cloudCreateTeam(n)); render() }
  catch(e){ alert(cloudChyba(e)); if(b){b.disabled=false;b.textContent=$t("Založiť tím")} }
 }
 async function doJoinTeam(){
  if(cloudOn()){
+   if(!await needName(true)) return;
    const b=$('[data-act="doJoinTeam"]'); if(b){b.disabled=true;b.textContent=$t("Pripájam…")}
    try{
      const r=await cloudJoinTeam($('#tmCode').value);
@@ -3566,7 +3677,7 @@ function toggleTraceClosed(){ trace.closed=!trace.closed; drawTracer() }
 function reloadPage(){ location.reload() }
 
 const ACT={
- login:(el,a)=>login(a),
+ login:(el,a)=>loginChecked(a),
  go:(el,a)=>go(a,el),
  setTab:(el,a)=>setTab(a,el),
  setBoard:(el,a)=>setBoard(a,el),
