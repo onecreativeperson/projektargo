@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-guCFVKZ+oiZS9eM1XJHSPnMihQUGi+dbkSR4HBz1tu4=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-PE7yqXSG/uY20aD0R6ZOUl3Ds16Hy8EDik/jmHC9vd0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-AwwCvvrIu9ToiSWXpjnIugMIoC9T4hBaQqkm6A9citU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-11HQLysWm9FlcN/yyyt8rmtgqAt388c7pKmi+vrPc7I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=1"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=2"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -136,6 +136,11 @@ h2 a{font-size:11px;color:var(--red);letter-spacing:.06em;text-transform:none;cu
 .row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:none}
 .row .main{flex:1;min-width:0}
+.wrapt .row .t{white-space:normal;overflow:visible;text-overflow:clip}
+.row.req{flex-wrap:wrap}
+.row.req .main{flex:1 1 100%}
+.req-acts{display:flex;flex-wrap:wrap;gap:6px}
+.req-acts .tag{padding:6px 9px}
 .row .t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .s{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:1px}
 .row .time{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;flex:none}
@@ -1319,7 +1324,7 @@ function photoBlock(){
  if(draft.ocr&&draft.ocr.drivers.length>1&&!ocrBusy){
    return `<div class="banner"><b>${$t("Na fotke je viac jazdcov.")}</b> ${$t("Vyber, ktorý si ty.")}</div>
     <div class="card pad0" style="margin-bottom:12px">${draft.ocr.drivers.map((d,i)=>`<div class="row rowlink" data-act="ocrUse" data-a="${i}" role="button" tabindex="0">
-      <div class="main"><div class="t">${esc(d.name||(`${$tf("Motokára {0}",d.kart||'?')}`))}</div><div class="s">${d.kart?`${$tf("motokára {0} ·",esc(d.kart))} `:''}${d.laps.length?`${$tf("{0} kôl",d.laps.length)}`:$t("bez zoznamu kôl")}</div></div>
+      <div class="main"><div class="t">${esc(d.name||(`${$tf("Motokára {0}",d.kart||'?')}`))}</div><div class="s">${d.kart?`${$tf("motokára {0} ·",esc(d.kart))} `:''}${d.laps.length?nKol(d.laps.length):$t("bez zoznamu kôl")}</div></div>
       <div class="s mono">${fmt(d.laps.length?Math.min(...d.laps):d.bestMs)}</div></div>`).join('')}</div>
     <button class="btn ghost" data-act="ocrAgain">${$t("Vybrať inú fotku")}</button>`;
  }
@@ -1347,8 +1352,8 @@ function photoBlock(){
 function manualBlock(){
  const pre=draft.pre||null, pt=pre?trackById(draft.trackId):null, foto=!!(pre&&pre.src==='photo');
  const preBest=pre?(pre.lapTimes.length?Math.min(...pre.lapTimes):pre.best):null;
- return `${foto?`<div class="banner"><b>${$t("Prečítané z fotky.")}</b> ${esc(pt.name)} · ${pre.lapTimes.length?`${$tf("{0} kôl",pre.lapTimes.length)}`:$t("len najlepšie kolo")}. ${ocrCheck(pre)}${pre.dateRead?'':(" "+$t("Dátum sa z fotky neprečítal, nastav ho."))}</div>`
-   :pre?`<div class="banner"><b>${$t("Jazda z výsledkovej listiny.")}</b> ${$tf("{0} · {1} · {2} kôl. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),pre.lapTimes.length)}</div>`:''}
+ return `${foto?`<div class="banner"><b>${$t("Prečítané z fotky.")}</b> ${esc(pt.name)} · ${pre.lapTimes.length?nKol(pre.lapTimes.length):$t("len najlepšie kolo")}. ${ocrCheck(pre)}${pre.dateRead?'':(" "+$t("Dátum sa z fotky neprečítal, nastav ho."))}</div>`
+   :pre?`<div class="banner"><b>${$t("Jazda z výsledkovej listiny.")}</b> ${$tf("{0} · {1} · {2}. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),nKol(pre.lapTimes.length))}</div>`:''}
   <label>${$t("Najlepšie kolo")}</label>
   <input id="dBest" class="field mono" inputmode="decimal" placeholder="${$ta("napr. 42.812 alebo 1:02.45")}" value="${preBest?(preBest/1000).toFixed(3):''}">
   <label>${$t("Číslo motokáry (nepovinné)")}</label>
@@ -1842,17 +1847,17 @@ function adminPanel(){
     ${$t("Pridať trať")}</button>
   <h2 style="margin:20px 0 10px">${$tf("Žiadosti od jazdcov {0}",open.length?`<span class="tag new">${open.length}</span>`:'')}</h2>
   <div class="card pad0">${open.length?open.map(r=>`
-    <div class="row">
+    <div class="row req">
       <div class="main">
         <div class="t">${r.kind==='track'?$t("Chýbajúca trať"):$t("Zmena na trati")}</div>
         <div class="s">${esc(r.kind==='track'?(r.payload.name+(r.payload.city?' · '+r.payload.city:'')+(r.payload.country?' · '+countryName(r.payload.country):'')):r.payload.trackName)}</div>
         <div class="s">${esc(r.by)} · ${esc(r.date)}${r.payload.url?' · '+esc(r.payload.url):''}</div>
       </div>
-      ${r.payload.newTrackId&&trackById(r.payload.newTrackId)
+      <div class="req-acts">${r.payload.newTrackId&&trackById(r.payload.newTrackId)
         ? `<button class="tag new" data-act="approveTrack" data-a="${r.id}" data-b="${r.payload.newTrackId}">${$t("potvrdiť")}</button>
            <button class="tag un" data-act="openMerge" data-a="${r.id}" data-b="${r.payload.newTrackId}">${$t("spojiť")}</button>`
         : `<button class="tag new" data-act="resolveRequest" data-a="${r.id}" data-b="done">${$t("vybaviť")}</button>`}
-      <button class="tag un" data-act="resolveRequest" data-a="${r.id}" data-b="rejected">${$t("zamietnuť")}</button>
+      <button class="tag un" data-act="resolveRequest" data-a="${r.id}" data-b="rejected">${$t("zamietnuť")}</button></div>
     </div>`).join(''):`<div class="empty">${$t("Žiadne otvorené žiadosti.")}</div>`}</div>
   <p class="hint">${$t("Hlásenia jazdcov nič nemenia samy — len ti ukážu, že sa niečo na trati zmenilo. Rozhoduješ ty.")}</p>`);
 }
@@ -2279,8 +2284,8 @@ function syncText(){
  if(!isLinked()) return $t("Jazdy a profil sú zatiaľ len v tomto prehliadači. Keď ho vymažeš alebo zmeníš telefón, prídeš o ne. Po prihlásení cez Google alebo Facebook sa uložia do tvojho účtu.");
  const st=S.sync||{}; const n=Object.keys(st.sess||{}).filter(id=>String(st.sess[id]).charAt(0)!=='!').length;
  const caka=S.sessions.filter(x=>okDocId(x.id)&&!(st.sess||{})[x.id]).length;
- if(syncErr==='limit') return `${$tf("Dnešný limit ukladania je vyčerpaný ({0} zápisov na účet). {1}",DAY_LIMIT,caka?`${$tf("{0} čaká v prehliadači a uloží sa zajtra.",nJazd(caka))}`:$t("Zvyšok sa uloží zajtra."))}`;
- if(syncErr==='siet') return `${$tf("Jazdy sa ukladajú do tvojho účtu. Teraz nie je spojenie, {0}dorovná sa to samo.",caka?`${$tf("{0} čaká na uloženie a",nJazd(caka))} `:'')}`;
+ if(syncErr==='limit') return `${$tf("Dnešný limit ukladania je vyčerpaný ({0} zápisov na účet). {1}",DAY_LIMIT,caka?`${$tf("V prehliadači zostáva: {0}. Uloženie dokončíme zajtra.",nJazd(caka))}`:$t("Zvyšok sa uloží zajtra."))}`;
+ if(syncErr==='siet') return `${$tf("Jazdy sa ukladajú do tvojho účtu. Teraz nie je spojenie, dorovná sa to samo.{0}",caka?` ${$tf("Na uloženie čaká: {0}.",nJazd(caka))}`:'')}`;
  if(caka) return `${$tf("Jazdy sa ukladajú do tvojho účtu. Ukladám {0}…",nJazd(caka))}`;
  return `${$tf("Jazdy a profil sú uložené v tvojom účte ({0}). Po prihlásení ich máš na každom zariadení.",nJazd(n))}`;
 }
@@ -2398,7 +2403,7 @@ function tracksSync(force){
 }
 function tracksText(){
  const st=S.tsync||{ids:{}}; const n=S.tracks.filter(t=>t.cloud).length, caka=S.tracks.filter(t=>okDocId(t.id)&&(!t.cloud||st.ids[t.id]!==trackHash(t))).length;
- if(tracksErr==='siet') return `${$tf("Bez spojenia. {0}",caka?`${$tf("{0} čaká na odoslanie.",nTrat(caka))}`:'')}`;
+ if(tracksErr==='siet') return `${$tf("Bez spojenia.{0}",caka?` ${$tf("Na odoslanie čaká: {0}.",nTrat(caka))}`:'')}`;
  if(tracksErr==='databaza') return $t("Databáza zmenu odmietla. Skús to znova, a ak to potrvá, napíš mi.");
  if(tracksErr==='velka') return $t("Jedna trať má príliš veľkú fotku a neodoslala sa. Vyber menšiu fotku.");
  if(caka) return $tf("Odosielam {0}…",nTrat(caka));
@@ -3018,7 +3023,7 @@ function layoutTimeline(t,lay){
    .concat((lay.history||[]).slice().reverse().map(h=>({ver:h.ver,from:h.from,to:h.to})));
  if(eras.length<2 && !(lay.history||[]).length && (lay.ver||1)===1) return '';
  return `<h2 style="margin:20px 0 10px">${$t("História dráhy")}</h2>
- <div class="card pad0">${eras.map(e=>{
+ <div class="card pad0 wrapt">${eras.map(e=>{
    const b=bestIn(e.ver), now=e.to===null;
    return `<div class="row rowlink" data-act="openEra" data-a="${t.id}" data-b="${lay.id}:${e.ver}" role="button" tabindex="0">
      <div class="pos ${now?'p1':''}">v${e.ver}</div>
@@ -3059,7 +3064,7 @@ function openTrack(tid){
       ${t.shapePath?`<button class="btn ghost" data-act="clearShape" data-a="${t.id}" style="padding:10px">${$t("Zmazať tvar")}</button>`:''}
     </div>`:''}
   </div>
-  <div class="card pad0">
+  <div class="card pad0 wrapt">
     <div class="row"><div class="main"><div class="t">${$t("Smer jazdy")}</div>
       <div class="s">${lay.dir?$t("takto sa na tejto dráhe jazdí"):$t("doplň ho nižšie, ak si tu jazdil")}</div></div>
       <div style="color:${lay.dir?'var(--red)':'var(--ink3)'};display:flex;align-items:center;gap:7px;font-size:12px;flex:none">
