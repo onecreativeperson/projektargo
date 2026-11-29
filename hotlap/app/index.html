@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-AwwCvvrIu9ToiSWXpjnIugMIoC9T4hBaQqkm6A9citU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-E8TGN1Q+RSqOfcZmAlFv0xuRAow891fTreml+7PP4zg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-AwwCvvrIu9ToiSWXpjnIugMIoC9T4hBaQqkm6A9citU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-BAkZOmydMkdeF7L2ln2FnYmDKPffuk8678pq2oBwjSc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -319,7 +319,9 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 #mineList .row{align-items:flex-start;gap:9px}
 .trackmini{width:52px;height:38px;flex:none}
 .tlogo{display:block;max-width:100%;width:auto;object-fit:contain}
-.rowthumb{width:52px;height:38px;flex:none;border-radius:8px;background-size:cover;background-position:center;border:1px solid var(--line)}
+.ttile{width:76px;height:42px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:5px}
+.ttile .tlogo{max-width:100%;max-height:100%;height:auto}
+.ttile.ini{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--ink2)}
 .rowlink{cursor:pointer;transition:background .15s}
 .rowlink:hover,.rowlink:focus-visible{background:var(--glass);outline:none}
 </style>
@@ -1053,6 +1055,13 @@ function logoFor(t){
  return SEED_LOGOS[t.id]||'';
 }
 function logoHtml(t,h){ const u=logoFor(t); return u?`<img class="tlogo" src="${u}" alt="Logo ${esc(t.name)}" style="height:${h}px">`:'' }
+/* dlazdica trate v zoznamoch: logo trate, inak inicialy nazvu (ziadne ilustracne fotky) */
+function trackTile(t){
+ const u=logoFor(t);
+ if(u) return `<span class="ttile"><img class="tlogo" src="${u}" alt="Logo ${esc(t.name)}"></span>`;
+ const ini=(String(t.name||'').match(/[\p{L}\p{N}]+/gu)||['?']).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+ return `<span class="ttile ini" aria-hidden="true">${esc(ini)}</span>`;
+}
 let logoTarget=null;
 function pickLogo(tid){ if(!isAdmin()) return; logoTarget=tid; $('#logoInput').click() }
 function onLogo(e){
@@ -3195,7 +3204,7 @@ function render(){
  $('#trackRecords').style.display = withTimes.length?'':'none';
  $('#trackRecords').innerHTML = withTimes.map(({t,rides,best,laps})=>`
    <div class="row rowlink" data-act="goHistory" data-a="${t.id}" role="button" tabindex="0">
-     <span class="rowthumb" style="background-image:url('${bgFor(t)}')"></span>
+     ${trackTile(t)}
      <div class="main"><div class="t">${esc(t.name)}</div>
        <div class="s">${cc(t.country)}${esc(t.city)}</div>
        <div class="s">${nJazd(rides.length)}${laps?' · '+nKol(laps):''}</div></div>
@@ -3254,11 +3263,10 @@ function render(){
    const live=mine.filter(s=>!isArchived(s));
    const best=live.length?Math.min(...live.map(s=>s.bestMs)):null;
    const lay=t.layouts[0];
-   const thumb=`<span class="rowthumb" style="background-image:url('${bgFor(t)}')"></span>`;
+   const thumb=trackTile(t);
    return `<div class="row rowlink" data-act="openTrack" data-a="${t.id}" role="button" tabindex="0">
      ${thumb}
      <div class="main"><div class="t">${esc(t.name)}</div>
-     ${logoFor(t)?`<div style="margin:5px 0 4px">${logoHtml(t,20)}</div>`:''}
      <div class="s" style="margin:3px 0">${factBadge(t)}${isLive(t)?` <span class="tag ok">${$t("časy chodia samé")}</span>`:''}</div>
      <div class="s">${cc(t.country)}${esc(t.city)} · ${INDOOR(t.indoor)} · ${nJazd(mine.length)}${lay.ver>1?` · <span class="is-red">${$t("prestavaná")}</span>`:''}</div>
      <div class="s">${dirIcon(lay.dir)} ${esc(dirLabel(lay.dir))}${lay.len?' · '+lay.len+' m':''}</div></div>
