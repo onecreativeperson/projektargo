@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-srNXpigcwu5sa+rPE4g0qVDAx/igPv/v8Q7I9ot0QMo=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-/rlKW4mZx4hKicvh3VFa3QDFm0p2+iyyv7z5hMbtGbo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-Rwrkui8QD789uQB9LDljHHQp2cvTr5hYwE1GKWlMyoU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-kydm9VpiUGgHuSnPjP9XGIPUaYeJHi6mpjl34Ioc6Ug='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=3"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=4"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -658,7 +658,8 @@ function supOwnLive(el){
  document.querySelectorAll('.sup-amt').forEach(x=>{ const on=sup.custom===''&&+x.dataset.a===sup.amt; x.classList.toggle('on',on); x.setAttribute('aria-pressed',String(on)) });
 }
 document.addEventListener('input',ev=>{ const t=ev.target; if(t&&t.id==='supOwn') supOwnLive(t);
- if(t&&t.id==='nk'){ const e=$('#nkErr'); if(e) e.style.display='none'; t.style.borderColor='' } });
+ if(t&&t.id==='nk'){ const e=$('#nkErr'); if(e) e.style.display='none'; t.style.borderColor='' }
+ if(t&&t.id==='tmName'){ const e=$('#tmErr'); if(e) e.style.display='none'; t.style.borderColor='' } });
 function supPay(){
  const el=$('#supOwn'); if(el&&typeof el.value==='string') sup.custom=el.value.trim();
  const a=supAmount();
@@ -1763,20 +1764,37 @@ function mirrorTeam(t){
 function newCode(){ let c=''; for(let i=0;i<5;i++) c+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]; return c }
 function newId(){ let c=''; for(let i=0;i<20;i++) c+='abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]; return c }
 
+/* ---- jedinecne nazvy timov ----
+   Nazov patri jednemu timu: zaznam teamnames/<kluc>. Kluc je ten isty ako pri prezyvkach (bez velkych pismen,
+   diakritiky a medzier). Zapisat ho smie len clen toho timu a nazov musi sediet s nazvom timu. */
+const teamTaken=n=>`${$tf("Tím s názvom „{0}“ už existuje. Zvoľ iný názov.",n)}`;
+async function teamNameOwner(key){ const d=await fsReq('teamnames/'+encodeURIComponent(key)); return d?String((fsDoc(d)||{}).teamId||''):'' }
+/* Zalozi tim. Tim, jeho kod a jeho nazov sa zapisu v jednej davke: bud vsetko, alebo nic.
+   Vrati tim, alebo 'obsadeny', ak ten nazov uz ma iny tim. */
 async function cloudCreateTeam(name){
  const t=await fbAuth();
  const now=new Date().toISOString();
  const tn=cleanName(name,24)||'Tím';
+ const key=nameKey(tn);
+ if(await teamNameOwner(key)) return 'obsadeny';
  for(let i=0;i<6;i++){
    const code=newCode();
    if(await fsReq('codes/'+code)) continue;
    const id=newId();
    const members={}; members[t.uid]={name:dbMeno(S.user.name),joinedAt:now};
-   await fsReq('teams/'+id+'?currentDocument.exists=false',{method:'PATCH',
-     body:JSON.stringify({fields:fsFields({name:tn,code:code,createdBy:t.uid,createdAt:now,members:members})})});
-   await fsReq('codes/'+code+'?currentDocument.exists=false',{method:'PATCH',
-     body:JSON.stringify({fields:fsFields({teamId:id})})});
-   return teamFromCloud(id,{name:tn,code:code,createdBy:t.uid,createdAt:now,members:members});
+   const team={name:tn,code:code,createdBy:t.uid,createdAt:now,members:members};
+   const nove={exists:false};
+   try{
+     await fsCommit([{update:{name:docName('teams/'+id),fields:fsFields(team)},currentDocument:nove},
+                     {update:{name:docName('codes/'+code),fields:fsFields({teamId:id})},currentDocument:nove},
+                     {update:{name:docName('teamnames/'+key),fields:fsFields({teamId:id,name:tn,at:now})},currentDocument:nove}]);
+   }catch(e){
+     if(!e.status||e.status>=500||e.status===401||e.status===403) throw e;
+     if(await teamNameOwner(key)) return 'obsadeny';   // nazov medzitym obsadil iny tim
+     if(await fsReq('codes/'+code)) continue;           // kod medzitym obsadil iny tim
+     throw e;
+   }
+   return teamFromCloud(id,team);
  }
  throw new Error('kod');
 }
@@ -1815,7 +1833,8 @@ async function cloudSetMyName(name){
  const mem=((fsDoc(d)||{}).members||{})[t.uid]; if(!mem) return;
  const body={fields:{members:{mapValue:{fields:{}}}}};
  body.fields.members.mapValue.fields[t.uid]=fsVal({name:dbMeno(name),joinedAt:String(mem.joinedAt||new Date().toISOString()).slice(0,30)});
- await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+t.uid),
+ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+t.uid)
+   +(d.updateTime?'&currentDocument.updateTime='+encodeURIComponent(d.updateTime):''),
    {method:'PATCH',body:JSON.stringify(body)});
 }
 
@@ -1826,7 +1845,18 @@ async function cloudRefreshTeam(){
  if(!d){ mirrorTeam(null); return null }
  const team=teamFromCloud(S.teamId,fsDoc(d)||{});
  if(!team.members.some(m=>m.uid===t.uid)){ mirrorTeam(null); return null }
- mirrorTeam(team); return team;
+ mirrorTeam(team); claimTeamName(team).catch(()=>{}); return team;
+}
+/* Tim zalozeny starsou verziou appky nema zapisany nazov: zapise ho prvy clen, ktory tim otvori, ak je nazov volny. */
+let teamNameOk='';
+async function claimTeamName(team){
+ const key=nameKey(team&&team.name); if(!key||teamNameOk===team.id+'|'+key) return;
+ if(!await teamNameOwner(key)){
+   try{ await fsReq('teamnames/'+encodeURIComponent(key)+'?currentDocument.exists=false',{method:'PATCH',
+          body:JSON.stringify({fields:fsFields({teamId:team.id,name:team.name,at:new Date().toISOString()})})}) }
+   catch(e){ if(!e.status||e.status>=500) throw e; return }
+ }
+ teamNameOk=team.id+'|'+key;
 }
 
 /* Jedna veta, ktorou sa jazdcovi povie, co sa pokazilo. */
@@ -1847,6 +1877,7 @@ const teamById=id=>(S.teams||[]).find(t=>t.id===id)||null;
 
 function createTeam(name){
  if(!name||myTeam()) return null;
+ if((S.teams||[]).some(x=>nameKey(x.name)===nameKey(name.slice(0,24)))) return 'obsadeny';
  const t={id:'tm'+Date.now(),name:name.slice(0,24),code:teamCode(),
    members:[{name:S.user.name,joinedAt:today()}],createdBy:S.user.name,createdAt:today()};
  S.teams.push(t); save(); return t;
@@ -2533,11 +2564,19 @@ async function adminTeams(){
  if(!isAdmin()) return;
  openSheet(`<h3>${$t("Tímy")}</h3><p class="sub">${$t("Načítavam…")}</p>`);
  try{ admData.teams=await admList('teams') }catch(e){ closeSheet(); admErr(e); return }
+ // nazvy timov: chybajuci zapis doplni, ak nazov ma len jeden tim; rovnake nazvy oznaci
+ const own={}, poc={};
+ try{ (await admList('teamnames')).forEach(x=>{ own[x._id]=String(x.teamId||'') }) }catch(e){}
+ admData.teams.forEach(t=>{ const k=nameKey(t.name); if(k) poc[k]=(poc[k]||0)+1 });
+ for(const t of admData.teams){ const k=nameKey(t.name); if(!k||own[k]||poc[k]>1) continue;
+   try{ await fsReq('teamnames/'+encodeURIComponent(k)+'?currentDocument.exists=false',{method:'PATCH',
+          body:JSON.stringify({fields:fsFields({teamId:t._id,name:String(t.name),at:new Date().toISOString()})})}); own[k]=t._id }catch(e){} }
+ const dup=t=>{ const k=nameKey(t.name); return !!k&&(poc[k]>1||(!!own[k]&&own[k]!==t._id)) };
  const T=admData.teams.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
  openSheet(`<h3>${$t("Tímy")}</h3><p class="sub">${$tf("{0} v databáze",T.length)}</p>
   <div class="card pad0">${T.length?T.map(t=>`
    <div class="row rowlink" data-act="adminTeam" data-a="${esc(t._id)}" role="button" tabindex="0">
-     <div class="main"><div class="t">${esc(t.name||'—')}</div>
+     <div class="main"><div class="t">${esc(t.name||'—')}</div>${dup(t)?'<div class="s"><span class="tag un">'+esc($t("rovnaký názov"))+'</span></div>':''}
        <div class="s">${$tf("kód {0} · {1} {2} · {3}",esc(t.code||'—'),Object.keys(t.members||{}).length,pl(Object.keys(t.members||{}).length,'člen','členovia','členov'),esc(String(t.createdAt||'').slice(0,10)))}</div></div>
      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>`).join('')
    :`<div class="empty">${$t("Zatiaľ žiadny tím.")}</div>`}</div>
@@ -2569,6 +2608,7 @@ async function adminDelTeam(id){
  if(!confirm(`${$tf("Zmazať tím „{0}“ aj s jeho kódom?\n\nNedá sa to vrátiť.",t.name||'')}`)) return;
  try{ await fsReq('teams/'+id,{method:'DELETE'}); if(okDocId(t.code)) await fsReq('codes/'+t.code,{method:'DELETE'}) }
  catch(e){ admErr(e); return }
+ try{ const k=nameKey(t.name); if(k&&(await teamNameOwner(k))===id) await fsReq('teamnames/'+encodeURIComponent(k),{method:'DELETE'}) }catch(e){}
  if(S.teamId===id) mirrorTeam(null);
  await adminTeams();
 }
@@ -3411,6 +3451,7 @@ function renderTeam(){
       <p class="hint" style="margin:0 0 14px">${$t("Tím je skupina 2 až 8 jazdcov. Vidíte si navzájom časy, máte spoločný rekord na každej trati a môžete vyzvať iný tím na súboj.")}</p>
       <label>${$t("Názov tímu")}</label>
       <input id="tmName" class="field" placeholder="${$ta("napr. Nedeľní hrdinovia")}" maxlength="24" autocomplete="off" enterkeyhint="done">
+      <p class="fine" id="tmErr" role="alert" style="display:none;color:var(--red);margin:-4px 0 12px"></p>
       <button class="btn primary" data-act="doCreateTeam">${$t("Založiť tím")}</button>
       <div class="or">${$t("alebo sa pridaj k existujúcemu")}</div>
       <label>${$t("Kód tímu")}</label>
@@ -3476,13 +3517,20 @@ function renderTeam(){
     <button class="btn ghost" data-act="doLeaveTeam">${$t("Opustiť tím")}</button>
   </div>`;
 }
+function tmTaken(n){ const er=$('#tmErr'), f=$('#tmName');
+ if(er){ er.textContent=teamTaken(n); er.style.display='' } if(f) f.style.borderColor='var(--red)'; }
 async function doCreateTeam(){
  const n=($('#tmName').value||'').trim();
  if(!n){ $('#tmName').style.borderColor='var(--red)'; return }
- if(!cloudOn()){ createTeam(n); render(); return }
+ const tn=cleanName(n,24)||n;
+ if(!cloudOn()){ if(createTeam(n)==='obsadeny'){ tmTaken(tn); return } render(); return }
  if(!await needName(true)) return;
  const b=$('[data-act="doCreateTeam"]'); if(b){b.disabled=true;b.textContent=$t("Zakladám…")}
- try{ mirrorTeam(await cloudCreateTeam(n)); render() }
+ try{
+   const r=await cloudCreateTeam(n);
+   if(r==='obsadeny'){ tmTaken(tn); if(b){b.disabled=false;b.textContent=$t("Založiť tím")} return }
+   mirrorTeam(r); render();
+ }
  catch(e){ alert(cloudChyba(e)); if(b){b.disabled=false;b.textContent=$t("Založiť tím")} }
 }
 async function doJoinTeam(){
