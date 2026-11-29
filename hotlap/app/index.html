@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-J/bgqlaT2sO26zjUaZwU4OkWk2Ie58W2GTPOCPp1Pjw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-/LjWp3YeMZDiyh+Z9wtzbwPMgkayrsOu3ReEicdeAG8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -251,6 +251,41 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .facts span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink2);background:var(--card2);border-radius:8px;padding:6px 10px}
 .linkbtn{display:block;font-size:12px;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;margin:-4px 0 14px;padding:4px 0}
 .linkbtn:hover{color:var(--ink2)}
+/* ---------- dobrovolny prispevok ---------- */
+.sup-lead{font-size:14px;color:var(--ink2);line-height:1.55;margin-bottom:14px}
+.sup-seg{margin-bottom:12px}
+.sup-amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.sup-amt{padding:14px 4px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--glass);color:var(--ink);
+  font:800 17px 'JetBrains Mono',monospace;letter-spacing:-.02em;cursor:pointer;transition:border-color .15s,background .15s}
+.sup-amt.on{border-color:var(--red);background:rgba(229,26,26,.16);box-shadow:inset 0 0 0 1px var(--red)}
+.sup-own{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:48px;border:1px solid var(--line);border-radius:var(--r2);
+  background:var(--bg2);margin-bottom:14px;font-size:13px;color:var(--ink3)}
+.sup-own:focus-within{border-color:var(--line2)}
+.sup-own input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:800 16px 'JetBrains Mono',monospace;text-align:right;padding:12px 0}
+.sup-own b{color:var(--ink2);font-weight:700}
+.sup-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sup-links .linkbtn{display:inline-block;margin:0;padding:6px 0}
+.sup-sum{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sup-sum b{font:800 28px 'JetBrains Mono',monospace;letter-spacing:-.03em}
+.sup-sum span{font-size:13px;color:var(--ink3)}
+.sup-qr{width:min(232px,100%);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:var(--r2);padding:8px;display:grid;place-items:center}
+.sup-qr svg{width:100%;height:100%;display:block}
+.sup-qr span{font-size:12px;color:#555;text-align:center;padding:12px;line-height:1.5}
+.sup-c{text-align:center}
+.sup-kvs{border:1px solid var(--line);border-radius:var(--r2);margin-top:12px;overflow:hidden}
+.sup-kv{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.sup-kv:last-child{border-bottom:0}
+.sup-kv>div{flex:1;min-width:0}
+.sup-kv .k{font-size:11px;color:var(--ink3);letter-spacing:.04em}
+.sup-kv .v{font:700 14px 'JetBrains Mono',monospace;word-break:break-all;user-select:all}
+.sup-thx{display:flex;align-items:center;gap:14px}
+.sup-thx .t{font-weight:700}
+.sup-thx .s{font-size:13px;color:var(--ink2)}
+.sup-ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(19,226,123,.12);color:var(--pb)}
+.sup-mini{display:flex;align-items:center;gap:12px}
+.sup-mini>div{flex:1;min-width:0}
+.sup-mini .t{font-weight:600}
+.sup-mini .s{font-size:12.5px;color:var(--ink3)}
 .steps{counter-reset:n;margin:4px 0 14px}
 .steps div{position:relative;padding:9px 0 9px 32px;font-size:13px;color:var(--ink2);line-height:1.5;border-bottom:1px solid var(--line)}
 .steps div:last-child{border:none}
@@ -410,7 +445,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <div class="wrap">
       <h2>Profil</h2>
       <div class="card pad0">
-        <div class="row"><div class="main"><div class="t" id="pName">—</div><div class="s" id="pMail">—</div></div><button class="tag un" data-act="editName">Zmeniť</button></div>
+        <div class="row"><div class="main"><div class="t"><span id="pName">—</span><span class="tag pb" id="pSup" style="display:none;margin-left:8px">podporovateľ</span></div><div class="s" id="pMail">—</div></div><button class="tag un" data-act="editName">Zmeniť</button></div>
         <div class="row"><div class="main"><div class="t">Prezývky na dráhe</div><div class="s" id="pAliases">—</div></div>
           <button class="tag un" data-act="addAlias">pridať</button></div>
         <div class="row"><div class="main"><div class="t">Fotka jazdca</div><div class="s">Tvoja vlastná, z tohto zariadenia</div></div>
@@ -420,6 +455,9 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <div class="row"><div class="main"><div class="t">ID účtu</div><div class="s" id="pUid" style="word-break:break-all;user-select:all">—</div></div>
           <button class="tag un" data-act="copyUid" id="pUidBtn">kopírovať</button></div>
       </div>
+
+      <h2 id="supH" style="display:none">Podpor Hotlap</h2>
+      <div class="card" id="supCard" style="display:none"></div>
 
       <h2 id="admH">Administrácia</h2>
       <div class="card pad0" id="admCard"></div>
@@ -474,6 +512,132 @@ function saveQuiet(){try{localStorage.setItem(KEY,JSON.stringify(S));return true
  catch(e){console.warn('localStorage full',e);return false}}
 /* Ulozi do prehliadaca a naplanuje zapis do databazy. Pri starte este cast appky neexistuje, preto try. */
 function save(){ const r=saveQuiet(); try{ scheduleSync() }catch(e){} return r }
+
+/* ================= dobrovolny prispevok =================
+   Logika ako pri Blenderi: jednorazovo alebo mesacne, pripravene sumy aj vlastna, "Uz mam prispene" a "Pripomenut neskor".
+   Plati sa prevodom priamo z banky (QR PAY by square alebo skopirovane udaje), appka platbu nevidi a neoveruje.
+   Stav si pamata len tento prehliadac (SUP_KEY), na server sa nic neposiela. Bez platneho IBAN sa karta nezobrazi. */
+const PODPORA={iban:'DE47 2022 0800 0028 2663 85', meno:'Štefan Toporcer', sprava:'Hotlap', kod:'podpora/'};
+const SUP_KEY='hotlap.podpora', SUP_LATER=30*864e5, SUP_ONCE=180*864e5;
+const SUP_SUMY={once:[2,5,10,20], month:[1,2,3,5]}, SUP_DEF={once:5, month:2};
+const supIban=()=>String(PODPORA.iban||'').replace(/\s+/g,'').toUpperCase();
+function supIbanOk(v){
+ v=String(v||'').replace(/\s+/g,'').toUpperCase();
+ if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v)) return false;
+ const r=(v.slice(4)+v.slice(0,4)).replace(/[A-Z]/g,c=>String(c.charCodeAt(0)-55));
+ let m=0; for(const ch of r) m=(m*10+(+ch))%97;
+ return m===1;
+}
+const supOn=()=>supIbanOk(PODPORA.iban);
+const supIbanPretty=()=>supIban().replace(/(.{4})/g,'$1 ').trim();
+let sup={kind:'once', amt:5, custom:'', view:null, payAmt:null, payKind:'once'};   // stav obrazovky, neuklada sa
+function supLoad(){ try{ const v=JSON.parse(localStorage.getItem(SUP_KEY)||'null'); return v&&typeof v==='object'&&!Array.isArray(v)?v:{} }catch(e){ return {} } }
+function supSave(v){ try{ localStorage.setItem(SUP_KEY,JSON.stringify(v)) }catch(e){} }
+/* ask = ponuknut, later = skryte na 30 dni, thanks = jednorazovy prispevok (180 dni), member = mesacny podporovatel */
+function supState(now){
+ now=now||Date.now(); const v=supLoad();
+ const at=+v.at||0, later=+v.later||0;
+ if(at&&v.kind==='month') return 'member';
+ if(at&&now-at>=0&&now-at<SUP_ONCE) return 'thanks';
+ if(later&&now-later>=0&&now-later<SUP_LATER) return 'later';
+ return 'ask';
+}
+const supMember=()=>supOn()&&supState()==='member';
+function supParse(t){
+ t=String(t==null?'':t).trim().replace(/\s+/g,'').replace(/€$/,'').replace(',','.');
+ if(!/^\d{1,3}(\.\d{1,2})?$/.test(t)) return null;
+ const n=Math.round(parseFloat(t)*100)/100;
+ return n>=1&&n<=500?n:null;
+}
+const supAmount=()=>sup.custom!==''?supParse(sup.custom):sup.amt;
+const supEur=n=>(Number.isInteger(n)?String(n):n.toFixed(2).replace('.',','))+' €';
+const supAmtCopy=n=>n.toFixed(2).replace('.',',');
+const supBtnText=a=>a==null?'Zadaj sumu od 1 do 500 €':sup.kind==='month'?`Prispievať ${supEur(a)} mesačne`:`Prispieť ${supEur(a)}`;
+
+function supFormHtml(){
+ const k=sup.kind, own=sup.custom, a=supAmount();
+ const seg=(id,t)=>`<button type="button" class="${k===id?'on':''}" data-act="supKind" data-a="${id}" aria-pressed="${k===id}">${t}</button>`;
+ return `<p class="sup-lead">Hotlap je zadarmo a všetko v ňom zostane zadarmo. Ak ti pomáha, môžeš dobrovoľne prispieť na jeho vývoj.</p>
+ <div class="seg sup-seg">${seg('once','Jednorazovo')}${seg('month','Mesačne')}</div>
+ <div class="sup-amts">${SUP_SUMY[k].map(n=>{ const on=own===''&&sup.amt===n;
+   return `<button type="button" class="sup-amt${on?' on':''}" data-act="supAmt" data-a="${n}" aria-pressed="${on}">${n} €</button>` }).join('')}</div>
+ <label class="sup-own"><span>Iná suma</span><input id="supOwn" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="1 – 500" value="${esc(own)}" data-chg="supOwn"><b>€</b></label>
+ <button type="button" class="btn primary" data-act="supPay" id="supPayBtn">${esc(supBtnText(a))}</button>
+ <div class="sup-links"><button type="button" class="linkbtn" data-act="supDone">Už mám prispené</button><button type="button" class="linkbtn" data-act="supLater">Pripomenúť neskôr</button></div>`;
+}
+function supPayHtml(){
+ const m=sup.payKind==='month', a=sup.payAmt;
+ const row=(k,lab,shown)=>`<div class="sup-kv"><div><div class="k">${lab}</div><div class="v">${esc(shown)}</div></div><button type="button" class="tag un" data-act="supCopy" data-a="${k}">kopírovať</button></div>`;
+ return `<div class="sup-sum"><b>${esc(supEur(a))}</b><span>${m?'mesačne, trvalý príkaz':'jednorazovo'}</span></div>
+ <div class="sup-qr" id="supQr"><span>Pripravujem QR kód…</span></div>
+ <p class="hint sup-c">Naskenuj ho v appke svojej banky (PAY by square). Na telefóne skopíruj údaje nižšie.</p>
+ <div class="sup-kvs">${row('meno','Príjemca',PODPORA.meno)}${row('iban','IBAN',supIbanPretty())}${row('suma','Suma',supEur(a))}${row('sprava','Správa pre príjemcu',PODPORA.sprava)}</div>
+ ${supIban().startsWith('DE')?'<p class="hint">IBAN začína „DE“, lebo ide o účet vo Vivid Money s nemeckým IBAN. Je to bežný SEPA účet v eurách: platba v eurách zo slovenskej alebo českej banky ide ako každý iný SEPA prevod.</p>':''}
+ ${m?'<p class="hint">QR kód nastaví trvalý príkaz raz mesačne. Ak platbu zadávaš ručne, nastav si v banke trvalý príkaz s týmito údajmi. Zrušíš ho kedykoľvek v banke.</p>':''}
+ <button type="button" class="btn ghost" data-act="supDone" style="margin-top:14px">Už mám prispené</button>
+ <div class="sup-links"><button type="button" class="linkbtn" data-act="supBack">Späť</button></div>`;
+}
+function supThanksHtml(st){
+ const m=st==='member';
+ return `<div class="sup-thx"><span class="sup-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span><div><div class="t">Ďakujeme za podporu.</div>
+  <div class="s">${m?'Pri mene máš odznak podporovateľa.':'Pomáhaš, aby Hotlap zostal zadarmo pre všetkých.'}</div></div></div>
+ <div class="sup-links"><button type="button" class="linkbtn" data-act="supAgain">Prispieť znova</button>${m?'<button type="button" class="linkbtn" data-act="supStop">Už neprispievam mesačne</button>':''}</div>`;
+}
+const supMiniHtml=()=>`<div class="sup-mini"><div><div class="t">Dobrovoľný príspevok</div><div class="s">Pripomenieme ti ho o mesiac. Prispieť môžeš kedykoľvek.</div></div>
+ <button type="button" class="tag un" data-act="supShow">zobraziť</button></div>`;
+function supRender(force){
+ const on=supOn(), h=$('#supH'), c=$('#supCard'), tg=$('#pSup');
+ if(tg) tg.style.display=on&&supState()==='member'?'':'none';
+ if(!h||!c) return;
+ h.style.display=on?'':'none'; c.style.display=on?'':'none';
+ if(!on) return;
+ const st=supState(), v=sup.view||(st==='ask'?'form':st==='later'?'mini':'thanks');
+ // pri pisani vlastnej sumy sa karta neprekresluje, inak by pole stratilo kurzor
+ const sig=[v,st,sup.kind,sup.amt,sup.payAmt,sup.payKind].join('|');
+ if(!force&&c.dataset.sig===sig) return;
+ c.dataset.sig=sig;
+ c.innerHTML=v==='pay'?supPayHtml():v==='form'?supFormHtml():v==='mini'?supMiniHtml():supThanksHtml(st);
+ if(v==='pay') supDrawQr();
+}
+function supOwnLive(el){
+ sup.custom=String(el&&el.value||'').trim();
+ const b=$('#supPayBtn'); if(b) b.textContent=supBtnText(supAmount());
+ document.querySelectorAll('.sup-amt').forEach(x=>{ const on=sup.custom===''&&+x.dataset.a===sup.amt; x.classList.toggle('on',on); x.setAttribute('aria-pressed',String(on)) });
+}
+document.addEventListener('input',ev=>{ const t=ev.target; if(t&&t.id==='supOwn') supOwnLive(t) });
+function supPay(){
+ const el=$('#supOwn'); if(el&&typeof el.value==='string') sup.custom=el.value.trim();
+ const a=supAmount();
+ if(a==null){ alert('Zadaj sumu od 1 do 500 €, napríklad 7 alebo 7,50.'); return }
+ sup.payAmt=a; sup.payKind=sup.kind; sup.view='pay'; supRender(true);
+}
+let supMod=null, supQr={key:'', svg:''};
+function supQrOpts(){ return {iban:supIban(), name:PODPORA.meno, amount:sup.payAmt, note:PODPORA.sprava, monthly:sup.payKind==='month', day:Math.min(new Date().getDate(),28)} }
+function supDrawQr(){
+ const box=$('#supQr'); if(!box) return;
+ const o=supQrOpts(), key=JSON.stringify(o);
+ if(supQr.key===key&&supQr.svg){ box.innerHTML=supQr.svg; return }
+ const fail=()=>{ const b=$('#supQr'); if(b&&sup.view==='pay') b.innerHTML='<span>QR kód sa nepodarilo pripraviť. Použi údaje nižšie.</span>' };
+ try{ supMod=supMod||import(new URL(PODPORA.kod,location.href).href+'podpora.js') }catch(e){ supMod=null; fail(); return }
+ supMod.then(m=>{
+   const svg=m.payQr(o); supQr={key,svg};
+   const b=$('#supQr'); if(b&&sup.view==='pay'&&JSON.stringify(supQrOpts())===key) b.innerHTML=svg;
+ }).catch(e=>{ supMod=null; console.warn('podpora qr',e); fail() });
+}
+async function supCopy(el,k){
+ const v={meno:PODPORA.meno, iban:supIban(), suma:sup.payAmt==null?null:supAmtCopy(sup.payAmt), sprava:PODPORA.sprava}[k];
+ if(v==null||!el) return;
+ try{ await navigator.clipboard.writeText(v); el.textContent='skopírované'; setTimeout(()=>{ el.textContent='kopírovať' },1600) }
+ catch(e){ el.textContent='označ a skopíruj' }
+}
+function supDone(){
+ const v=supLoad(), k=sup.view==='pay'?sup.payKind:sup.kind;
+ supSave({at:Date.now(), kind:(k==='month'||(v.at&&v.kind==='month'))?'month':'once'});
+ sup.view=null; sup.custom=''; supRender(true);
+}
+function supLater(){ const v=supLoad(); v.later=Date.now(); supSave(v); sup.view=null; supRender(true) }
+function supShow(){ const v=supLoad(); delete v.later; supSave(v); sup.view='form'; supRender(true) }
+function supStop(){ supSave({}); sup.view=null; supRender(true) }
 
 /* layout: dir 'cw'/'ccw', len v m, ver = verzia konfiguracie, reports = hlasenia o prestavbe */
 const L=(id,name,dir,len)=>({id,name,dir:dir||null,len:len||null,ver:1,since:null,reports:[]});
@@ -795,6 +959,8 @@ function startLights(){
 /* Zahodi vsetko, co je v tomto prehliadaci, a vrati uvodnu obrazovku. */
 function resetLocal(){
  try{localStorage.removeItem(KEY)}catch(e){}
+ try{localStorage.removeItem(SUP_KEY)}catch(e){}
+ sup.view=null;
  adminOk=false;
  S={user:null,tracks:JSON.parse(JSON.stringify(SEED_TRACKS)),sessions:[],requests:[],rivals:seedRivals()};
  closeSheet();
@@ -2437,6 +2603,8 @@ function openPrivacy(){
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Pri prihlásení cez Google alebo Facebook</div>
    <p class="hint" style="margin:0">Meno a e-mail z tvojho Google alebo Facebook účtu; pri Facebooku aj ID účtu, e-mail len ak ho Facebook poskytne. Heslo Hotlap nevidí. Prihlasovaciu službu prevádzkuje Google (Firebase Authentication), pri Facebooku aj Meta; údaje spracúvajú aj mimo Európskej únie.</p>
    <p class="hint" style="margin:8px 0 0">Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Fotka jazdca ostáva len v prehliadači.</p></div>
+  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Dobrovoľný príspevok</div>
+   <p class="hint" style="margin:0">Platíš priamo zo svojej banky prevodom alebo trvalým príkazom. Hotlap platbu nevidí a nespracúva žiadne platobné údaje. Príjemca uvidí na výpise to, čo k platbe pošle tvoja banka, zvyčajne meno a číslo účtu. Ťuknutie na „Už mám prispené“ si pamätá len tento prehliadač.</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Meranie používania</div>
    <p class="hint" style="margin:0">Nástroj PostHog na serveroch v Európskej únii zaznamená len otvorenie appky. Nepoužíva cookies, nič neukladá do prehliadača, nenahráva obrazovku a nesleduje, na čo klikáš.</p></div>
   <div class="card" style="margin-bottom:14px"><div class="t" style="font-weight:600;margin-bottom:4px">Vymazanie</div>
@@ -2912,6 +3080,7 @@ function render(){
 
  $('#hName').textContent=u.name;
  $('#pName').textContent=u.name;
+ try{ supRender() }catch(e){ console.warn('podpora',e) }
  const pm=$('#pMail'); pm.textContent=u.mail||''; pm.style.display=u.mail?'':'none';
  { const tk=fbTok||fbLoadTok(), uid=u.uid||(tk&&tk.uid)||'';
    $('#pUid').textContent=uid||'vznikne pri prvom tíme alebo po stlačení tlačidla';
@@ -3380,6 +3549,17 @@ const ACT={
  onPlan:(el,a,b,ev)=>onPlan(ev),
  addAlias:()=>addAlias(),
  copyUid:()=>copyUid(),
+ supKind:(el,a)=>{ if(!SUP_SUMY[a]) return; sup.kind=a; sup.amt=SUP_DEF[a]; sup.custom=''; supRender(true) },
+ supAmt:(el,a)=>{ const n=+a; if(!SUP_SUMY[sup.kind].includes(n)) return; sup.amt=n; sup.custom=''; supRender(true) },
+ supOwn:(el)=>supOwnLive(el),
+ supPay:()=>supPay(),
+ supCopy:(el,a)=>supCopy(el,a),
+ supDone:()=>supDone(),
+ supLater:()=>supLater(),
+ supShow:()=>supShow(),
+ supAgain:()=>{ sup.view='form'; supRender(true) },
+ supBack:()=>{ sup.view='form'; supRender(true) },
+ supStop:()=>supStop(),
  pickLogo:(el,a)=>pickLogo(a),
  onLogo:(el,a,b,ev)=>onLogo(ev),
  onOcrFile:(el,a,b,ev)=>onOcrFile(ev), ocrPick:(el,a,b,ev)=>ocrPick(ev), ocrUse:(el,a)=>ocrUse(+a), ocrAgain:()=>ocrAgain(),
