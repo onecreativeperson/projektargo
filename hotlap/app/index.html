@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-/LjWp3YeMZDiyh+Z9wtzbwPMgkayrsOu3ReEicdeAG8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-guCFVKZ+oiZS9eM1XJHSPnMihQUGi+dbkSR4HBz1tu4=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-PE7yqXSG/uY20aD0R6ZOUl3Ds16Hy8EDik/jmHC9vd0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -14,6 +14,8 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=1"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -251,6 +253,9 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .facts span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink2);background:var(--card2);border-radius:8px;padding:6px 10px}
 .linkbtn{display:block;font-size:12px;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;margin:-4px 0 14px;padding:4px 0}
 .linkbtn:hover{color:var(--ink2)}
+#langSel{max-width:46%}
+.lang-pick{flex:none;background:var(--card2);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px}
+.auth-lang{position:absolute;top:14px;inset-inline-end:16px;z-index:2}
 /* ---------- dobrovolny prispevok ---------- */
 .sup-lead{font-size:14px;color:var(--ink2);line-height:1.55;margin-bottom:14px}
 .sup-seg{margin-bottom:12px}
@@ -321,6 +326,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <!-- ============ AUTH ============ -->
 <div id="auth" class="on">
   <div class="auth-in">
+    <div class="auth-lang"><select id="authLang" class="lang-pick" data-chg="setLang" aria-label="Jazyk"></select></div>
     <div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div>
     <h1 class="hero-t">Tvoje časy.<br>Všetky trate.<br><em>Jeden profil.</em></h1>
     <p class="lede">Odfoť výsledky z dráhy alebo ich zapíš ručne. Hotlap si pamätá každé kolo, počíta skóre a porovná ťa s ostatnými.</p>
@@ -450,6 +456,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
           <button class="tag un" data-act="addAlias">pridať</button></div>
         <div class="row"><div class="main"><div class="t">Fotka jazdca</div><div class="s">Tvoja vlastná, z tohto zariadenia</div></div>
           <button class="tag un" data-act="pickAvatar">zmeniť</button></div>
+        <div class="row"><div class="main"><div class="t">Jazyk</div><div class="s" lang="en">Language</div></div>
+          <select class="lang-pick" id="langSel" data-chg="setLang" aria-label="Jazyk"></select></div>
         <div class="row"><div class="main"><div class="t">Prihlásenie</div><div class="s" id="pProv">—</div></div>
           <button class="tag un" data-act="authAction" id="pProvBtn">prihlásiť cez Google</button></div>
         <div class="row"><div class="main"><div class="t">ID účtu</div><div class="s" id="pUid" style="word-break:break-all;user-select:all">—</div></div>
@@ -505,6 +513,40 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </div>
 
 <script>
+/* ================= jazyk =================
+   Preklad sa nacita este v hlavicke (i18n/<jazyk>.js) a nastavi window.HL_I18N. Klucom je slovensky text,
+   preto slovencina nema vlastny subor a bez prekladu sa zobrazi povodny text. */
+const LANGS=[['sk','Slovenčina'],['en','English'],['de','Deutsch'],['es','Español'],['fr','Français'],['it','Italiano'],
+ ['pl','Polski'],['ru','Русский'],['el','Ελληνικά'],['hi','हिन्दी'],['zh','中文'],['ar','العربية']];
+const I18N=(typeof window!=='undefined'&&window.HL_I18N&&window.HL_I18N.lang&&window.HL_I18N.lang===window.HL_LANG)?window.HL_I18N:{lang:'sk',t:{},p:{}};
+const LANG=I18N.lang;
+const LOC=({sk:'sk-SK',en:'en-GB',de:'de-DE',es:'es-ES',fr:'fr-FR',it:'it-IT',pl:'pl-PL',ru:'ru-RU',el:'el-GR',hi:'hi-IN',zh:'zh-CN',ar:'ar'})[LANG]||'sk-SK';
+function $t(k){ const v=I18N.t&&I18N.t[k]; return typeof v==='string'&&v?v:k }
+function $tf(k,...a){ return $t(k).replace(/\{(\d+)\}/g,(m,i)=>String(a[+i])) }
+function $ta(k){ return esc($t(k)) }
+const isDefNm=n=>n==='Jazdec'||n===$t('Jazdec');
+/* staticke texty v HTML (mimo sablon) sa prelozia raz pri starte */
+function i18nDom(root){
+ if(LANG==='sk'||!root||typeof document==='undefined'||!document.createTreeWalker) return;
+ const tw=document.createTreeWalker(root,4), nodes=[];
+ while(tw.nextNode()) nodes.push(tw.currentNode);
+ for(const n of nodes){
+   const p=n.parentNode&&n.parentNode.nodeName; if(p==='SCRIPT'||p==='STYLE') continue;
+   const raw=n.nodeValue, k=raw.replace(/\s+/g,' ').trim(); if(!k) continue;
+   const v=I18N.t[k]; if(typeof v==='string'&&v) n.nodeValue=raw.match(/^\s*/)[0]+v+raw.match(/\s*$/)[0];
+ }
+ root.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el=>{
+   for(const a of ['placeholder','title','aria-label','alt']){ const v=el.getAttribute(a); if(v&&I18N.t[v.trim()]) el.setAttribute(a,I18N.t[v.trim()]) }
+ });
+}
+try{ if(typeof document!=='undefined'&&document.documentElement&&LANG!=='sk'){ document.documentElement.lang=LANG; document.documentElement.dir=LANG==='ar'?'rtl':'ltr'; i18nDom(document.body) } }catch(e){}
+function langOptions(){ return LANGS.map(([c,n])=>`<option value="${c}"${c===LANG?' selected':''}>${n}</option>`).join('') }
+try{ const al=document.getElementById('authLang'); if(al) al.innerHTML=langOptions() }catch(e){}
+function setLang(el){
+ const v=el&&el.value; if(!LANGS.some(x=>x[0]===v)||v===LANG) return;
+ try{ localStorage.setItem('hotlap.lang',v) }catch(e){}
+ location.href=location.pathname+(location.hash||'');
+}
 /* ================= storage ================= */
 const KEY='hotlap.v1';
 function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
@@ -552,39 +594,39 @@ function supParse(t){
 const supAmount=()=>sup.custom!==''?supParse(sup.custom):sup.amt;
 const supEur=n=>(Number.isInteger(n)?String(n):n.toFixed(2).replace('.',','))+' €';
 const supAmtCopy=n=>n.toFixed(2).replace('.',',');
-const supBtnText=a=>a==null?'Zadaj sumu od 1 do 500 €':sup.kind==='month'?`Prispievať ${supEur(a)} mesačne`:`Prispieť ${supEur(a)}`;
+const supBtnText=a=>a==null?$t("Zadaj sumu od 1 do 500 €"):sup.kind==='month'?`${$tf("Prispievať {0} mesačne",supEur(a))}`:`${$tf("Prispieť {0}",supEur(a))}`;
 
 function supFormHtml(){
  const k=sup.kind, own=sup.custom, a=supAmount();
  const seg=(id,t)=>`<button type="button" class="${k===id?'on':''}" data-act="supKind" data-a="${id}" aria-pressed="${k===id}">${t}</button>`;
- return `<p class="sup-lead">Hotlap je zadarmo a všetko v ňom zostane zadarmo. Ak ti pomáha, môžeš dobrovoľne prispieť na jeho vývoj.</p>
- <div class="seg sup-seg">${seg('once','Jednorazovo')}${seg('month','Mesačne')}</div>
+ return `<p class="sup-lead">${$t("Hotlap je zadarmo a všetko v ňom zostane zadarmo. Ak ti pomáha, môžeš dobrovoľne prispieť na jeho vývoj.")}</p>
+ <div class="seg sup-seg">${seg('once',$t("Jednorazovo"))}${seg('month',$t("Mesačne"))}</div>
  <div class="sup-amts">${SUP_SUMY[k].map(n=>{ const on=own===''&&sup.amt===n;
    return `<button type="button" class="sup-amt${on?' on':''}" data-act="supAmt" data-a="${n}" aria-pressed="${on}">${n} €</button>` }).join('')}</div>
- <label class="sup-own"><span>Iná suma</span><input id="supOwn" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="1 – 500" value="${esc(own)}" data-chg="supOwn"><b>€</b></label>
+ <label class="sup-own"><span>${$t("Iná suma")}</span><input id="supOwn" type="text" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="1 – 500" value="${esc(own)}" data-chg="supOwn"><b>€</b></label>
  <button type="button" class="btn primary" data-act="supPay" id="supPayBtn">${esc(supBtnText(a))}</button>
- <div class="sup-links"><button type="button" class="linkbtn" data-act="supDone">Už mám prispené</button><button type="button" class="linkbtn" data-act="supLater">Pripomenúť neskôr</button></div>`;
+ <div class="sup-links"><button type="button" class="linkbtn" data-act="supDone">${$t("Už mám prispené")}</button><button type="button" class="linkbtn" data-act="supLater">${$t("Pripomenúť neskôr")}</button></div>`;
 }
 function supPayHtml(){
  const m=sup.payKind==='month', a=sup.payAmt;
- const row=(k,lab,shown)=>`<div class="sup-kv"><div><div class="k">${lab}</div><div class="v">${esc(shown)}</div></div><button type="button" class="tag un" data-act="supCopy" data-a="${k}">kopírovať</button></div>`;
- return `<div class="sup-sum"><b>${esc(supEur(a))}</b><span>${m?'mesačne, trvalý príkaz':'jednorazovo'}</span></div>
- <div class="sup-qr" id="supQr"><span>Pripravujem QR kód…</span></div>
- <p class="hint sup-c">Naskenuj ho v appke svojej banky (PAY by square). Na telefóne skopíruj údaje nižšie.</p>
- <div class="sup-kvs">${row('meno','Príjemca',PODPORA.meno)}${row('iban','IBAN',supIbanPretty())}${row('suma','Suma',supEur(a))}${row('sprava','Správa pre príjemcu',PODPORA.sprava)}</div>
- ${supIban().startsWith('DE')?'<p class="hint">IBAN začína „DE“, lebo ide o účet vo Vivid Money s nemeckým IBAN. Je to bežný SEPA účet v eurách: platba v eurách zo slovenskej alebo českej banky ide ako každý iný SEPA prevod.</p>':''}
- ${m?'<p class="hint">QR kód nastaví trvalý príkaz raz mesačne. Ak platbu zadávaš ručne, nastav si v banke trvalý príkaz s týmito údajmi. Zrušíš ho kedykoľvek v banke.</p>':''}
- <button type="button" class="btn ghost" data-act="supDone" style="margin-top:14px">Už mám prispené</button>
- <div class="sup-links"><button type="button" class="linkbtn" data-act="supBack">Späť</button></div>`;
+ const row=(k,lab,shown)=>`<div class="sup-kv"><div><div class="k">${lab}</div><div class="v">${esc(shown)}</div></div><button type="button" class="tag un" data-act="supCopy" data-a="${k}">${$t("kopírovať")}</button></div>`;
+ return `<div class="sup-sum"><b>${esc(supEur(a))}</b><span>${m?$t("mesačne, trvalý príkaz"):$t("jednorazovo")}</span></div>
+ <div class="sup-qr" id="supQr"><span>${$t("Pripravujem QR kód…")}</span></div>
+ <p class="hint sup-c">${$t("Naskenuj ho v appke svojej banky (PAY by square). Na telefóne skopíruj údaje nižšie.")}</p>
+ <div class="sup-kvs">${row('meno',$t("Príjemca"),PODPORA.meno)}${row('iban','IBAN',supIbanPretty())}${row('suma',$t("Suma"),supEur(a))}${row('sprava',$t("Správa pre príjemcu"),PODPORA.sprava)}</div>
+ ${supIban().startsWith('DE')?`<p class="hint">${$t("IBAN začína „DE“, lebo ide o účet vo Vivid Money s nemeckým IBAN. Je to bežný SEPA účet v eurách: platba v eurách zo slovenskej alebo českej banky ide ako každý iný SEPA prevod.")}</p>`:''}
+ ${m?`<p class="hint">${$t("QR kód nastaví trvalý príkaz raz mesačne. Ak platbu zadávaš ručne, nastav si v banke trvalý príkaz s týmito údajmi. Zrušíš ho kedykoľvek v banke.")}</p>`:''}
+ <button type="button" class="btn ghost" data-act="supDone" style="margin-top:14px">${$t("Už mám prispené")}</button>
+ <div class="sup-links"><button type="button" class="linkbtn" data-act="supBack">${$t("Späť")}</button></div>`;
 }
 function supThanksHtml(st){
  const m=st==='member';
- return `<div class="sup-thx"><span class="sup-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span><div><div class="t">Ďakujeme za podporu.</div>
-  <div class="s">${m?'Pri mene máš odznak podporovateľa.':'Pomáhaš, aby Hotlap zostal zadarmo pre všetkých.'}</div></div></div>
- <div class="sup-links"><button type="button" class="linkbtn" data-act="supAgain">Prispieť znova</button>${m?'<button type="button" class="linkbtn" data-act="supStop">Už neprispievam mesačne</button>':''}</div>`;
+ return `<div class="sup-thx"><span class="sup-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span><div><div class="t">${$t("Ďakujeme za podporu.")}</div>
+  <div class="s">${m?$t("Pri mene máš odznak podporovateľa."):$t("Pomáhaš, aby Hotlap zostal zadarmo pre všetkých.")}</div></div></div>
+ <div class="sup-links"><button type="button" class="linkbtn" data-act="supAgain">${$t("Prispieť znova")}</button>${m?`<button type="button" class="linkbtn" data-act="supStop">${$t("Už neprispievam mesačne")}</button>`:''}</div>`;
 }
-const supMiniHtml=()=>`<div class="sup-mini"><div><div class="t">Dobrovoľný príspevok</div><div class="s">Pripomenieme ti ho o mesiac. Prispieť môžeš kedykoľvek.</div></div>
- <button type="button" class="tag un" data-act="supShow">zobraziť</button></div>`;
+const supMiniHtml=()=>`<div class="sup-mini"><div><div class="t">${$t("Dobrovoľný príspevok")}</div><div class="s">${$t("Pripomenieme ti ho o mesiac. Prispieť môžeš kedykoľvek.")}</div></div>
+ <button type="button" class="tag un" data-act="supShow">${$t("zobraziť")}</button></div>`;
 function supRender(force){
  const on=supOn(), h=$('#supH'), c=$('#supCard'), tg=$('#pSup');
  if(tg) tg.style.display=on&&supState()==='member'?'':'none';
@@ -608,7 +650,7 @@ document.addEventListener('input',ev=>{ const t=ev.target; if(t&&t.id==='supOwn'
 function supPay(){
  const el=$('#supOwn'); if(el&&typeof el.value==='string') sup.custom=el.value.trim();
  const a=supAmount();
- if(a==null){ alert('Zadaj sumu od 1 do 500 €, napríklad 7 alebo 7,50.'); return }
+ if(a==null){ alert($t("Zadaj sumu od 1 do 500 €, napríklad 7 alebo 7,50.")); return }
  sup.payAmt=a; sup.payKind=sup.kind; sup.view='pay'; supRender(true);
 }
 let supMod=null, supQr={key:'', svg:''};
@@ -617,7 +659,7 @@ function supDrawQr(){
  const box=$('#supQr'); if(!box) return;
  const o=supQrOpts(), key=JSON.stringify(o);
  if(supQr.key===key&&supQr.svg){ box.innerHTML=supQr.svg; return }
- const fail=()=>{ const b=$('#supQr'); if(b&&sup.view==='pay') b.innerHTML='<span>QR kód sa nepodarilo pripraviť. Použi údaje nižšie.</span>' };
+ const fail=()=>{ const b=$('#supQr'); if(b&&sup.view==='pay') b.innerHTML=`<span>${$t("QR kód sa nepodarilo pripraviť. Použi údaje nižšie.")}</span>` };
  try{ supMod=supMod||import(new URL(PODPORA.kod,location.href).href+'podpora.js') }catch(e){ supMod=null; fail(); return }
  supMod.then(m=>{
    const svg=m.payQr(o); supQr={key,svg};
@@ -627,8 +669,8 @@ function supDrawQr(){
 async function supCopy(el,k){
  const v={meno:PODPORA.meno, iban:supIban(), suma:sup.payAmt==null?null:supAmtCopy(sup.payAmt), sprava:PODPORA.sprava}[k];
  if(v==null||!el) return;
- try{ await navigator.clipboard.writeText(v); el.textContent='skopírované'; setTimeout(()=>{ el.textContent='kopírovať' },1600) }
- catch(e){ el.textContent='označ a skopíruj' }
+ try{ await navigator.clipboard.writeText(v); el.textContent=$t("skopírované"); setTimeout(()=>{ el.textContent=$t("kopírovať") },1600) }
+ catch(e){ el.textContent=$t("označ a skopíruj") }
 }
 function supDone(){
  const v=supLoad(), k=sup.view==='pay'?sup.payKind:sup.kind;
@@ -659,7 +701,10 @@ const SEED_VER=3;
 const SEED_SINCE={t5:2};      // od ktorej sady trat existuje; starsie trate ma kazdy od zaciatku
 const BGS=['img/bg1.webp','img/bg2.webp','img/bg3.webp','img/bg4.webp'];
 const bgFor=t=>t.photo||BGS[(typeof t.bg==='number'?t.bg:0)%BGS.length];
-function pl(n,one,few,many){const a=Math.abs(n);return a===1?one:(a>=2&&a<=4?few:many)}
+function pl(n,one,few,many){const a=Math.abs(n), sk=a===1?one:(a>=2&&a<=4?few:many); if(LANG==='sk') return sk;
+ const e=I18N.p&&I18N.p[one+'|'+few+'|'+many]; if(!e) return sk;
+ let c='other'; try{ c=new Intl.PluralRules(LOC).select(a) }catch(x){}
+ return e[c]||e.other||sk }
 const nJazd=n=>n+' '+pl(n,'jazda','jazdy','jázd');
 const nKol =n=>n+' '+pl(n,'kolo','kolá','kôl');
 const nTrat=n=>n+' '+pl(n,'trať','trate','tratí');
@@ -676,7 +721,7 @@ const zo=n=>[4,6,7,100].includes(n)?'zo':'z';
    live    = trat je partner, casomiera posiela casy sama
    pending = oslovena, caka sa na pripojenie
    none    = nespolupracuje, jazdec zapisuje sam (foto alebo rucne) */
-const FEED={live:'časy chodia automaticky',pending:'čaká sa na pripojenie',none:'zapisuješ sám'};
+const FEED={live:$t("časy chodia automaticky"),pending:$t("čaká sa na pripojenie"),none:$t("zapisuješ sám")};
 const isLive=t=>!!t && t.feed==='live';
 const liveTracks=()=>S.tracks.filter(isLive);
 /* Admina potvrdzuje server (kolekcia admins v databaze). Hodnota zije len v pamati
@@ -701,13 +746,13 @@ const canAddTrack=()=>true;
 /* oficialny rebricek trate ma len overena trat */
 const isOfficial=t=>!!t && t.verified===true;
 function factBadge(t){
- if(hasManager(t)) return '<span class="tag ok">spravuje prevádzkovateľ</span>';
- if(t.verified)    return '<span class="tag ok">overené Hotlapom</span>';
- return '<span class="tag un">čaká na overenie</span>';
+ if(hasManager(t)) return `<span class="tag ok">${$t("spravuje prevádzkovateľ")}</span>`;
+ if(t.verified)    return `<span class="tag ok">${$t("overené Hotlapom")}</span>`;
+ return `<span class="tag un">${$t("čaká na overenie")}</span>`;
 }
-const INDOOR=v=>v===true?'krytá':v===false?'vonkajšia':'typ neuvedený';
-const DIRS_SHORT={cw:'v smere hod. ručičiek',ccw:'proti smeru hod. ručičiek'};
-const dirLabel=d=>DIRS_SHORT[d]||'smer neuvedený';
+const INDOOR=v=>v===true?$t("krytá"):v===false?$t("vonkajšia"):$t("typ neuvedený");
+const DIRS_SHORT={cw:$t("v smere hod. ručičiek"),ccw:$t("proti smeru hod. ručičiek")};
+const dirLabel=d=>DIRS_SHORT[d]||$t("smer neuvedený");
 /* ISO 3166-1: 249 krajín. Dvojpísmenový kód sa ukladá, trojpísmenový zobrazuje.
    Názvy po slovensky dáva prehliadač, aby sa v ručne písanom zozname nedali spraviť preklepy. */
 const CC_RAW='ADAND,AEARE,AFAFG,AGATG,AIAIA,ALALB,AMARM,AOAGO,AQATA,ARARG,ASASM,ATAUT,AUAUS,AWABW,AXALA,AZAZE,BABIH,BBBRB,BDBGD,BEBEL,BFBFA,BGBGR,BHBHR,BIBDI,BJBEN,BLBLM,BMBMU,BNBRN,BOBOL,BQBES,BRBRA,BSBHS,BTBTN,BVBVT,BWBWA,BYBLR,BZBLZ,CACAN,CCCCK,CDCOD,CFCAF,CGCOG,CHCHE,CICIV,CKCOK,CLCHL,CMCMR,CNCHN,COCOL,CRCRI,CUCUB,CVCPV,CWCUW,CXCXR,CYCYP,CZCZE,DEDEU,DJDJI,DKDNK,DMDMA,DODOM,DZDZA,ECECU,EEEST,EGEGY,EHESH,ERERI,ESESP,ETETH,FIFIN,FJFJI,FKFLK,FMFSM,FOFRO,FRFRA,GAGAB,GBGBR,GDGRD,GEGEO,GFGUF,GGGGY,GHGHA,GIGIB,GLGRL,GMGMB,GNGIN,GPGLP,GQGNQ,GRGRC,GSSGS,GTGTM,GUGUM,GWGNB,GYGUY,HKHKG,HMHMD,HNHND,HRHRV,HTHTI,HUHUN,IDIDN,IEIRL,ILISR,IMIMN,ININD,IOIOT,IQIRQ,IRIRN,ISISL,ITITA,JEJEY,JMJAM,JOJOR,JPJPN,KEKEN,KGKGZ,KHKHM,KIKIR,KMCOM,KNKNA,KPPRK,KRKOR,KWKWT,KYCYM,KZKAZ,LALAO,LBLBN,LCLCA,LILIE,LKLKA,LRLBR,LSLSO,LTLTU,LULUX,LVLVA,LYLBY,MAMAR,MCMCO,MDMDA,MEMNE,MFMAF,MGMDG,MHMHL,MKMKD,MLMLI,MMMMR,MNMNG,MOMAC,MPMNP,MQMTQ,MRMRT,MSMSR,MTMLT,MUMUS,MVMDV,MWMWI,MXMEX,MYMYS,MZMOZ,NANAM,NCNCL,NENER,NFNFK,NGNGA,NINIC,NLNLD,NONOR,NPNPL,NRNRU,NUNIU,NZNZL,OMOMN,PAPAN,PEPER,PFPYF,PGPNG,PHPHL,PKPAK,PLPOL,PMSPM,PNPCN,PRPRI,PSPSE,PTPRT,PWPLW,PYPRY,QAQAT,REREU,ROROU,RSSRB,RURUS,RWRWA,SASAU,SBSLB,SCSYC,SDSDN,SESWE,SGSGP,SHSHN,SISVN,SJSJM,SKSVK,SLSLE,SMSMR,SNSEN,SOSOM,SRSUR,SSSSD,STSTP,SVSLV,SXSXM,SYSYR,SZSWZ,TCTCA,TDTCD,TFATF,TGTGO,THTHA,TJTJK,TKTKL,TLTLS,TMTKM,TNTUN,TOTON,TRTUR,TTTTO,TVTUV,TWTWN,TZTZA,UAUKR,UGUGA,UMUMI,USUSA,UYURY,UZUZB,VAVAT,VCVCT,VEVEN,VGVGB,VIVIR,VNVNM,VUVUT,WFWLF,WSWSM,YEYEM,YTMYT,ZAZAF,ZMZMB,ZWZWE';
@@ -716,7 +761,7 @@ const PINNED=['SK','CZ','CY','AT','HU','PL','DE','IT','GB','ES'];
 let _cn=null;
 function countryName(k){
  if(!k) return '';
- try{ if(!_cn) _cn=new Intl.DisplayNames(['sk'],{type:'region'}); const n=_cn.of(k); if(n&&n!==k) return n }catch(e){}
+ try{ if(!_cn) _cn=new Intl.DisplayNames([LOC],{type:'region'}); const n=_cn.of(k); if(n&&n!==k) return n }catch(e){}
  return CC[k]||k;
 }
 const cc=k=>`<span class="cc">${CC[k]||'INT'}</span>`;
@@ -738,16 +783,16 @@ const SHAPES=[
 ];
 
 const BADGES=[
- {id:'first',   nm:'Prvá jazda',  d:'Zapíš prvú jazdu'},
- {id:'pb',      nm:'Osobák',      d:'Prekonaj vlastný rekord'},
- {id:'t3',      nm:'Tri trate',   d:'Jazdi na troch tratiach'},
- {id:'r10',     nm:'Desať jázd',  d:'Zapíš 10 jázd'},
- {id:'streak3', nm:'Séria 3',     d:'Jazdi tri týždne po sebe'},
- {id:'abroad',  nm:'Za hranicou', d:'Jazdi v inej krajine'},
- {id:'hot',     nm:'Hotlap',      d:'Najrýchlejší čas na trati'},
- {id:'lvl5',    nm:'Level 5',     d:'Dosiahni level 5'}
+ {id:'first',   nm:$t("Prvá jazda"),  d:$t("Zapíš prvú jazdu")},
+ {id:'pb',      nm:$t("Osobák"),      d:$t("Prekonaj vlastný rekord")},
+ {id:'t3',      nm:$t("Tri trate"),   d:$t("Jazdi na troch tratiach")},
+ {id:'r10',     nm:$t("Desať jázd"),  d:$t("Zapíš 10 jázd")},
+ {id:'streak3', nm:$t("Séria 3"),     d:$t("Jazdi tri týždne po sebe")},
+ {id:'abroad',  nm:$t("Za hranicou"), d:$t("Jazdi v inej krajine")},
+ {id:'hot',     nm:'Hotlap',      d:$t("Najrýchlejší čas na trati")},
+ {id:'lvl5',    nm:$t("Level 5"),     d:$t("Dosiahni level 5")}
 ];
-const LEVELS=['Nováčik','Jazdec','Pretekár','Špecialista','Expert','Majster','Legenda'];
+const LEVELS=[$t("Nováčik"),$t("Jazdec"),$t("Pretekár"),$t("Špecialista"),$t("Expert"),$t("Majster"),$t("Legenda")];
 
 let S=load()||EMPTY();
 try{ S=migrate(S)||S }catch(e){ console.error('migrate zlyhala, zaciname s cistymi datami',e); S=EMPTY(); save(); }
@@ -872,11 +917,11 @@ function cleanLaps(a){
 function lapsCard(x,len){
  const L=cleanLaps(x.lapTimes); if(!L) return '';
  const best=Math.min(...L), avg=Math.round(L.reduce((a,b)=>a+b,0)/L.length);
- return `<h2 style="margin:16px 0 10px">Časy kôl</h2>
+ return `<h2 style="margin:16px 0 10px">${$t("Časy kôl")}</h2>
   <div class="card pad0" style="margin-bottom:12px">
-   <div class="row"><div class="main"><div class="t">Priemer</div></div><div class="s mono">${fmt(avg)}${len?' · '+kmh(len,avg):''}</div></div>
-   <div class="row"><div class="main"><div class="t">Najlepšie kolo</div></div><div class="s mono">${fmt(best)} · ${L.indexOf(best)+1}. kolo</div></div>
-   ${len?`<div class="row"><div class="main"><div class="t">Najpomalšie kolo</div></div><div class="s mono">${fmt(Math.max(...L))} · ${kmh(len,Math.max(...L))}</div></div>`:''}
+   <div class="row"><div class="main"><div class="t">${$t("Priemer")}</div></div><div class="s mono">${fmt(avg)}${len?' · '+kmh(len,avg):''}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Najlepšie kolo")}</div></div><div class="s mono">${$tf("{0} · {1}. kolo",fmt(best),L.indexOf(best)+1)}</div></div>
+   ${len?`<div class="row"><div class="main"><div class="t">${$t("Najpomalšie kolo")}</div></div><div class="s mono">${fmt(Math.max(...L))} · ${kmh(len,Math.max(...L))}</div></div>`:''}
    <div class="laps">${L.map((ms,i)=>`<div class="lap${ms===best?' best':''}"><span>${i+1}</span><b class="mono">${fmt(ms)}</b></div>`).join('')}</div>
   </div>`;
 }
@@ -894,7 +939,7 @@ function impOpen(){
  if(!S.user) return false;
  const d=impRead(); if(!d) return false;
  const t=trackById(d.trackId), lay=t&&t.layouts.find(l=>l.id===d.layoutId), cl=t&&t.classes.find(c=>c.id===d.classId);
- if(!t||!lay||!cl){ alert('Jazdu z odkazu sa nepodarilo otvoriť: táto trať v appke nie je.'); return false }
+ if(!t||!lay||!cl){ alert($t("Jazdu z odkazu sa nepodarilo otvoriť: táto trať v appke nie je.")); return false }
  draft={trackId:t.id,layoutId:lay.id,classId:cl.id,mode:'manual',pre:d};
  stepTime(); return true;
 }
@@ -941,7 +986,7 @@ function dirIcon(dir){
 function login(provider){
  const typed=cleanName($('#nk').value,20);
  // prezyvka je nepovinna; bez nej dostane jazdec docasne meno a ziadnu prezyvku na dráhe
- const name = typed || 'Jazdec';
+ const name = typed || $t('Jazdec');
  if(provider!=='none') provider='none';      // Google ide cez startGoogle; ine sposoby appka nema
  const mail='';
  S.user={name,mail,provider,xp:0,elo:1200,streak:0,aliases:typed?[typed]:[],badges:[],lastWeek:null,photo:''};
@@ -971,11 +1016,11 @@ function resetLocal(){
 function dropToken(){ fbTok=null; try{localStorage.removeItem(FBK)}catch(e){} }
 async function wipe(){
  const g=isLinked();
- if(!confirm(g?'Vymazať profil aj všetky zapísané jazdy?\n\nZmažú sa z tohto prehliadača aj z tvojho účtu v databáze. Nedá sa to vrátiť.':'Vymazať profil aj všetky zapísané jazdy?')) return;
+ if(!confirm(g?$t("Vymazať profil aj všetky zapísané jazdy?\n\nZmažú sa z tohto prehliadača aj z tvojho účtu v databáze. Nedá sa to vrátiť."):$t("Vymazať profil aj všetky zapísané jazdy?"))) return;
  if(g&&cloudOn()){
    // najprv databaza: keby zlyhala, jazdy by sa po dalsom prihlaseni vratili
    try{ await cloudWipe() }
-   catch(e){ alert('Údaje v databáze sa nepodarilo zmazať, preto som nezmazal nič. Skontroluj pripojenie a skús to znova.'); return }
+   catch(e){ alert($t("Údaje v databáze sa nepodarilo zmazať, preto som nezmazal nič. Skontroluj pripojenie a skús to znova.")); return }
  }
  // v time by inak zostal clen, ktory uz neexistuje; odchod sa stihne odoslat este pred zmazanim
  const odchod=(cloudOn()&&S.teamId) ? cloudLeaveTeam().catch(()=>{}) : Promise.resolve();
@@ -986,7 +1031,7 @@ async function wipe(){
 }
 function logout(){
  if(!isLinked()) return;
- if(!confirm('Odhlásiť sa z '+(isFacebook()?'Facebook':'Google')+' účtu?\n\nJazdy a profil v tomto prehliadači ostanú. Tím sa po opätovnom prihlásení načíta kódom tímu.')) return;
+ if(!confirm(`${$tf("Odhlásiť sa z {0} účtu?\n\nJazdy a profil v tomto prehliadači ostanú. Tím sa po opätovnom prihlásení načíta kódom tímu.",isFacebook()?'Facebook':'Google')}`)) return;
  signedOut(); render();
 }
 
@@ -1006,7 +1051,7 @@ function pickLogo(tid){ if(!isAdmin()) return; logoTarget=tid; $('#logoInput').c
 function onLogo(e){
  const f=e.target.files&&e.target.files[0]; e.target.value='';
  if(!f||!logoTarget||!isAdmin()) return;
- if(f.size>10*1024*1024){ alert('Súbor s logom je väčší než 10 MB. Vyber menší.'); return }
+ if(f.size>10*1024*1024){ alert($t("Súbor s logom je väčší než 10 MB. Vyber menší.")); return }
  const tid=logoTarget, r=new FileReader();
  r.onload=()=>{ const img=new Image();
    img.onload=()=>{
@@ -1015,12 +1060,12 @@ function onLogo(e){
      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
      let d=''; try{ d=c.toDataURL('image/png') }catch(err){ d='' }
      const t=trackById(tid); if(!t) return;
-     if(!d||d.length>300000){ alert('Logo sa nepodarilo spracovať alebo je príliš zložité. Skús jednoduchší súbor PNG.'); return }
+     if(!d||d.length>300000){ alert($t("Logo sa nepodarilo spracovať alebo je príliš zložité. Skús jednoduchší súbor PNG.")); return }
      const old=t.logo; t.logo=d;
-     if(!save()){ t.logo=old; save(); alert('Pamäť prehliadača je plná. Logo sa neuložilo.'); }
+     if(!save()){ t.logo=old; save(); alert($t("Pamäť prehliadača je plná. Logo sa neuložilo.")); }
      render(); refreshTrackSheet(tid);
    };
-   img.onerror=()=>alert('Tento súbor sa nedá načítať ako obrázok.');
+   img.onerror=()=>alert($t("Tento súbor sa nedá načítať ako obrázok."));
    img.src=r.result; };
  r.readAsDataURL(f);
 }
@@ -1029,13 +1074,13 @@ function pickCover(tid){ coverTarget=tid; $('#covInput').click() }
 function onCover(e){
  const f=e.target.files&&e.target.files[0]; e.target.value='';
  if(!f||!coverTarget) return;
- if(f.size>30*1024*1024){ alert('Fotka je väčšia než 30 MB. Vyber menšiu.'); return }
+ if(f.size>30*1024*1024){ alert($t("Fotka je väčšia než 30 MB. Vyber menšiu.")); return }
  const tid=coverTarget, r=new FileReader();
  r.onload=()=>shrink(r.result,800,d=>{
    const t=trackById(tid); if(!t) return;
    const old=t.photo||'';
    t.photo=d;
-   if(!save()){ t.photo=old; save(); alert('Pamäť prehliadača je plná. Zmaž fotku inej trate a skús znova.'); }
+   if(!save()){ t.photo=old; save(); alert($t("Pamäť prehliadača je plná. Zmaž fotku inej trate a skús znova.")); }
    render(); refreshTrackSheet(tid);
  });
  r.readAsDataURL(f);
@@ -1044,7 +1089,7 @@ function clearCover(tid){ const t=trackById(tid); if(t){ t.photo=''; save(); ren
 function pickAvatar(){ $('#avaInput').click() }
 function onAvatar(e){
  const f=e.target.files&&e.target.files[0]; if(!f) return;
- if(f.size>30*1024*1024){ alert('Fotka je väčšia než 30 MB. Vyber menšiu.'); e.target.value=''; return }
+ if(f.size>30*1024*1024){ alert($t("Fotka je väčšia než 30 MB. Vyber menšiu.")); e.target.value=''; return }
  const r=new FileReader();
  r.onload=()=>{ shrink(r.result,220,d=>{ S.user.photo=d; save(); render(); }) };
  r.readAsDataURL(f);
@@ -1093,11 +1138,11 @@ function openAdd(){
 function stepTrack(){
  const opts=S.tracks.map(t=>`<option value="${t.id}" ${t.id===draft.trackId?'selected':''}>${esc(t.name)} · ${esc(t.city)}</option>`).join('');
  openSheet(`
-  <h3>Kde si jazdil?</h3><p class="sub">Krok 1 z 3</p>
-  <label>Trať</label>
+  <h3>${$t("Kde si jazdil?")}</h3><p class="sub">${$t("Krok 1 z 3")}</p>
+  <label>${$t("Trať")}</label>
   <select class="field" id="dTrack" data-chg="chgTrack">${opts}</select>
   ${layoutPick()}
-  <button class="btn primary" data-act="stepTime">Ďalej</button>
+  <button class="btn primary" data-act="stepTime">${$t("Ďalej")}</button>
  `);
 }
 function layoutPick(){
@@ -1107,30 +1152,30 @@ function layoutPick(){
  const LO=t.layouts.map(l=>`<option value="${l.id}" ${l.id===draft.layoutId?'selected':''}>${esc(l.name)}</option>`).join('');
  const C=t.classes.map(c=>`<option value="${c.id}" ${c.id===draft.classId?'selected':''}>${esc(c.name)}</option>`).join('');
  const lay=t.layouts.find(l=>l.id===draft.layoutId);
- return `<label>Konfigurácia dráhy</label>
+ return `<label>${$t("Konfigurácia dráhy")}</label>
   <select class="field" id="dLay" data-chg="chgLayout">${LO}</select>
   <div style="display:flex;gap:14px;align-items:center;margin:-2px 0 12px">
     <span style="color:var(--red);flex:none">${art(t,'',64,46)}</span>
     <div class="facts" style="margin:0">
       <span>${dirIcon(lay.dir)} ${esc(dirLabel(lay.dir))}</span>
-      <span>${lay.len?lay.len+' m':'dĺžka neuvedená'}</span>
+      <span>${lay.len?lay.len+' m':$t("dĺžka neuvedená")}</span>
       <span>${INDOOR(t.indoor)}</span>
-      ${lay.ver>1?`<span class="is-red">verzia ${lay.ver}${lay.since?' od '+lay.since:''}</span>`:''}
+      ${lay.ver>1?`<span class="is-red">${$tf("verzia {0}{1}",lay.ver,lay.since?` ${$tf("od {0}",lay.since)}`:'')}</span>`:''}
     </div>
   </div>
-  <button class="linkbtn" data-act="reportChange" data-a="${t.id}" data-b="${lay.id}">Dráha vyzerá inak, než mám uložené</button>
-  <label>Trieda motokáry</label>
+  <button class="linkbtn" data-act="reportChange" data-a="${t.id}" data-b="${lay.id}">${$t("Dráha vyzerá inak, než mám uložené")}</button>
+  <label>${$t("Trieda motokáry")}</label>
   <select class="field" id="dCls" data-chg="chgClass">${C}</select>
-  <p class="hint" style="margin-bottom:14px">Rekordy sa počítajú zvlášť pre každú dvojicu dráha plus trieda. Inak by sa porovnávali neporovnateľné časy.</p>`;
+  <p class="hint" style="margin-bottom:14px">${$t("Rekordy sa počítajú zvlášť pre každú dvojicu dráha plus trieda. Inak by sa porovnávali neporovnateľné časy.")}</p>`;
 }
 function stepTime(){
  openSheet(`
-  <h3>Aký si mal čas?</h3><p class="sub">Krok 2 z 3</p>
+  <h3>${$t("Aký si mal čas?")}</h3><p class="sub">${$t("Krok 2 z 3")}</p>
   ${isLive(trackById(draft.trackId))?`<div class="banner" style="border-color:rgba(19,226,123,.3);background:rgba(19,226,123,.06)">
-     <b style="color:var(--pb)">Táto trať posiela časy sama.</b> Po jazde ti pribudnú do Hotlapu bez toho, aby si čokoľvek zapisoval. Ručne zapisuj len vtedy, keď čas nedorazil alebo si jazdil pod iným menom.</div>`:''}
+     <b style="color:var(--pb)">${$t("Táto trať posiela časy sama.")}</b> ${$t("Po jazde ti pribudnú do Hotlapu bez toho, aby si čokoľvek zapisoval. Ručne zapisuj len vtedy, keď čas nedorazil alebo si jazdil pod iným menom.")}</div>`:''}
   ${draft.pre?'':`<div class="seg">
-    <button class="${draft.mode==='photo'?'on':''}" data-act="modePhoto">Odfotiť výsledky</button>
-    <button class="${draft.mode==='manual'?'on':''}" data-act="modeManual">Zapísať ručne</button>
+    <button class="${draft.mode==='photo'?'on':''}" data-act="modePhoto">${$t("Odfotiť výsledky")}</button>
+    <button class="${draft.mode==='manual'?'on':''}" data-act="modeManual">${$t("Zapísať ručne")}</button>
   </div>`}
   ${draft.mode==='photo'&&!draft.pre ? photoBlock() : manualBlock()}`);
  if(draft.mode==='manual') setTimeout(()=>{const e=$('#dBest'); if(e) e.focus()},80);
@@ -1145,12 +1190,12 @@ const ocrOn=()=>typeof WebAssembly==='object'&&WebAssembly!==null&&typeof WebAss
 let ocrReady=null;
 function ocrProbe(){ ocrReady=ocrOn() }
 const OCR_ERR={
- podpora:'Tento prehliadač nevie čítať fotky. Zapíš časy ručne alebo skús iný prehliadač.',
- nacitanie:'Čítačku fotiek sa nepodarilo stiahnuť. Skontroluj pripojenie a skús to znova, alebo zapíš časy ručne.',
- image:'Tento súbor sa nepodarilo spracovať. Vyber fotku vo formáte JPG alebo PNG.',
- read:'Fotku sa nepodarilo prečítať. Skús ostrejšiu fotku celej listiny alebo zapíš časy ručne.',
- none:'Na fotke som nenašiel časy kôl. Odfoť listinu zblízka a rovno, alebo zapíš časy ručne.',
- big:'Fotka je väčšia než 30 MB. Vyber menšiu.'
+ podpora:$t("Tento prehliadač nevie čítať fotky. Zapíš časy ručne alebo skús iný prehliadač."),
+ nacitanie:$t("Čítačku fotiek sa nepodarilo stiahnuť. Skontroluj pripojenie a skús to znova, alebo zapíš časy ručne."),
+ image:$t("Tento súbor sa nepodarilo spracovať. Vyber fotku vo formáte JPG alebo PNG."),
+ read:$t("Fotku sa nepodarilo prečítať. Skús ostrejšiu fotku celej listiny alebo zapíš časy ručne."),
+ none:$t("Na fotke som nenašiel časy kôl. Odfoť listinu zblízka a rovno, alebo zapíš časy ručne."),
+ big:$t("Fotka je väčšia než 30 MB. Vyber menšiu.")
 };
 let ocrBusy=false, ocrMsg='', ocrStage='';
 /* Jeden vyber pre vsetko: telefon v nom ponukne galeriu aj fotoaparat, pocitac vyber suboru.
@@ -1260,63 +1305,63 @@ function ocrAgain(){ delete draft.pre; delete draft.ocr; ocrMsg=''; draft.mode='
 /* veta o tom, ci precitane casy sedia s kontrolnymi udajmi na listine */
 function ocrCheck(pre){
  const L=pre.lapTimes;
- if(pre.unsure&&pre.unsure.length) return `<b>${pre.unsure.length===1?'Jedno kolo sa nedalo':'Niektoré kolá sa nedali'} prečítať</b> (${pre.unsure.slice(0,12).join('., ')}. kolo). Doplň ${pre.unsure.length===1?'ho':'ich'} do zoznamu podľa listiny.`;
+ if(pre.unsure&&pre.unsure.length) return `<b>${pre.unsure.length===1?$t("Jedno kolo sa nedalo prečítať"):$t("Niektoré kolá sa nedali prečítať")}</b> ${pre.unsure.length===1?$tf("({0}. kolo). Doplň ho do zoznamu podľa listiny.",pre.unsure.slice(0,12).join('., ')):$tf("({0}. kolo). Doplň ich do zoznamu podľa listiny.",pre.unsure.slice(0,12).join('., '))}`;
  if(L.length&&pre.sheetBest&&pre.sheetAvg){
    const avg=L.reduce((a,b)=>a+b,0)/L.length;
    return (Math.min(...L)===pre.sheetBest&&Math.abs(avg-pre.sheetAvg)<=1.5)
-     ? 'Najlepšie kolo aj priemer sedia s údajmi na listine.'
-     : '<b>Pozor:</b> prečítané kolá nesedia s najlepším kolom alebo priemerom na listine. Skontroluj ich.';
+     ? $t("Najlepšie kolo aj priemer sedia s údajmi na listine.")
+     : `<b>${$t("Pozor:")}</b> ${$t("prečítané kolá nesedia s najlepším kolom alebo priemerom na listine. Skontroluj ich.")}`;
  }
- return 'Skontroluj údaje podľa listiny.';
+ return $t("Skontroluj údaje podľa listiny.");
 }
 function photoBlock(){
  const ikona=`<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="var(--ink3)" stroke-width="1.5" style="margin-bottom:10px"><rect x="2.5" y="6" width="19" height="14" rx="3"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/></svg>`;
  if(draft.ocr&&draft.ocr.drivers.length>1&&!ocrBusy){
-   return `<div class="banner"><b>Na fotke je viac jazdcov.</b> Vyber, ktorý si ty.</div>
+   return `<div class="banner"><b>${$t("Na fotke je viac jazdcov.")}</b> ${$t("Vyber, ktorý si ty.")}</div>
     <div class="card pad0" style="margin-bottom:12px">${draft.ocr.drivers.map((d,i)=>`<div class="row rowlink" data-act="ocrUse" data-a="${i}" role="button" tabindex="0">
-      <div class="main"><div class="t">${esc(d.name||('Motokára '+(d.kart||'?')))}</div><div class="s">${d.kart?'motokára '+esc(d.kart)+' · ':''}${d.laps.length?d.laps.length+' kôl':'bez zoznamu kôl'}</div></div>
+      <div class="main"><div class="t">${esc(d.name||(`${$tf("Motokára {0}",d.kart||'?')}`))}</div><div class="s">${d.kart?`${$tf("motokára {0} ·",esc(d.kart))} `:''}${d.laps.length?`${$tf("{0} kôl",d.laps.length)}`:$t("bez zoznamu kôl")}</div></div>
       <div class="s mono">${fmt(d.laps.length?Math.min(...d.laps):d.bestMs)}</div></div>`).join('')}</div>
-    <button class="btn ghost" data-act="ocrAgain">Vybrať inú fotku</button>`;
+    <button class="btn ghost" data-act="ocrAgain">${$t("Vybrať inú fotku")}</button>`;
  }
  if(ocrOn()&&ocrReady===null) ocrProbe();
  if(!ocrOn()||ocrReady!==true) return `<div class="card" style="text-align:center;padding:26px 16px">${ikona}
-    <div style="font-weight:600;margin-bottom:4px">Fotka výsledkov</div>
-    <div class="hint" style="margin:0">Hotlap vie prečítať časy z fotky listiny alebo monitora.</div>
+    <div style="font-weight:600;margin-bottom:4px">${$t("Fotka výsledkov")}</div>
+    <div class="hint" style="margin:0">${$t("Hotlap vie prečítať časy z fotky listiny alebo monitora.")}</div>
   </div>
-  <div class="banner"><b>Tento prehliadač nevie čítať fotky.</b> Použi ručný zápis: stačí najlepšie kolo, časy všetkých kôl sú nepovinné. Alebo skús iný prehliadač.</div>
-  <button class="btn ghost" data-act="modeManual">Zapísať ručne</button>`;
+  <div class="banner"><b>${$t("Tento prehliadač nevie čítať fotky.")}</b> ${$t("Použi ručný zápis: stačí najlepšie kolo, časy všetkých kôl sú nepovinné. Alebo skús iný prehliadač.")}</div>
+  <button class="btn ghost" data-act="modeManual">${$t("Zapísať ručne")}</button>`;
  const stah=/^stahujem:/.test(ocrStage)?+ocrStage.split(':')[1]:null;
  const stav=ocrBusy?`<div class="banner" style="border-color:rgba(19,226,123,.3);background:rgba(19,226,123,.06)">${stah!==null
-     ?`<b style="color:var(--pb)">Sťahujem čítačku fotiek… ${stah} %</b> Len pri prvom čítaní, asi 30 MB. Potom ostane v telefóne.`
-     :`<b style="color:var(--pb)">Čítam fotku…</b> Trvá to niekoľko sekúnd, nechaj appku otvorenú.`}</div>`
+     ?`<b style="color:var(--pb)">${$tf("Sťahujem čítačku fotiek… {0} %",stah)}</b> ${$t("Len pri prvom čítaní, asi 30 MB. Potom ostane v telefóne.")}`
+     :`<b style="color:var(--pb)">${$t("Čítam fotku…")}</b> ${$t("Trvá to niekoľko sekúnd, nechaj appku otvorenú.")}`}</div>`
    :(ocrMsg?`<div class="banner">${esc(ocrMsg)}</div>`:'');
- const akcie=`<label for="galInput" class="btn primary" role="button" tabindex="0"${ocrBusy?' aria-disabled="true" style="opacity:.55;pointer-events:none"':''} data-act="ocrPick">Vybrať fotku alebo odfotiť</label>`;
+ const akcie=`<label for="galInput" class="btn primary" role="button" tabindex="0"${ocrBusy?' aria-disabled="true" style="opacity:.55;pointer-events:none"':''} data-act="ocrPick">${$t("Vybrať fotku alebo odfotiť")}</label>`;
  return `<div class="card" style="text-align:center;padding:26px 16px">${ikona}
-    <div style="font-weight:600;margin-bottom:4px">Fotka výsledkov</div>
-    <div class="hint" style="margin:0">Vyber fotku listiny alebo monitora z galérie, odfoť ju, alebo vyber súbor z počítača. Hotlap z nej prečíta časy a pred uložením ti ich ukáže na kontrolu.</div>
+    <div style="font-weight:600;margin-bottom:4px">${$t("Fotka výsledkov")}</div>
+    <div class="hint" style="margin:0">${$t("Vyber fotku listiny alebo monitora z galérie, odfoť ju, alebo vyber súbor z počítača. Hotlap z nej prečíta časy a pred uložením ti ich ukáže na kontrolu.")}</div>
   </div>
   ${stav}${akcie}
-  <button class="btn ghost" data-act="modeManual" style="margin-top:8px">Zapísať ručne</button>
-  <p class="hint">Fotku prečíta priamo tvoj telefón alebo počítač. Nikam sa neodosiela a nič to nestojí. <a href="../sukromie/" target="_blank" rel="noopener">Viac o súkromí</a></p>`;
+  <button class="btn ghost" data-act="modeManual" style="margin-top:8px">${$t("Zapísať ručne")}</button>
+  <p class="hint">${$t("Fotku prečíta priamo tvoj telefón alebo počítač. Nikam sa neodosiela a nič to nestojí.")} <a href="../sukromie/" target="_blank" rel="noopener">${$t("Viac o súkromí")}</a></p>`;
 }
 function manualBlock(){
  const pre=draft.pre||null, pt=pre?trackById(draft.trackId):null, foto=!!(pre&&pre.src==='photo');
  const preBest=pre?(pre.lapTimes.length?Math.min(...pre.lapTimes):pre.best):null;
- return `${foto?`<div class="banner"><b>Prečítané z fotky.</b> ${esc(pt.name)} · ${pre.lapTimes.length?pre.lapTimes.length+' kôl':'len najlepšie kolo'}. ${ocrCheck(pre)}${pre.dateRead?'':' Dátum sa z fotky neprečítal, nastav ho.'}</div>`
-   :pre?`<div class="banner"><b>Jazda z výsledkovej listiny.</b> ${esc(pt.name)} · ${esc(pre.date)} · ${pre.lapTimes.length} kôl. Skontroluj údaje a ulož ju.</div>`:''}
-  <label>Najlepšie kolo</label>
-  <input id="dBest" class="field mono" inputmode="decimal" placeholder="napr. 42.812 alebo 1:02.45" value="${preBest?(preBest/1000).toFixed(3):''}">
-  <label>Číslo motokáry (nepovinné)</label>
-  <input id="dKart" class="field mono" inputmode="numeric" placeholder="napr. 7" maxlength="3" value="${pre?esc(pre.kart):''}">
-  <label>Počet kôl (nepovinné)</label>
-  <input id="dLaps" class="field mono" inputmode="numeric" placeholder="napr. 12" value="${pre&&pre.lapTimes.length?pre.lapTimes.length:''}">
-  <label>Dátum</label>
+ return `${foto?`<div class="banner"><b>${$t("Prečítané z fotky.")}</b> ${esc(pt.name)} · ${pre.lapTimes.length?`${$tf("{0} kôl",pre.lapTimes.length)}`:$t("len najlepšie kolo")}. ${ocrCheck(pre)}${pre.dateRead?'':(" "+$t("Dátum sa z fotky neprečítal, nastav ho."))}</div>`
+   :pre?`<div class="banner"><b>${$t("Jazda z výsledkovej listiny.")}</b> ${$tf("{0} · {1} · {2} kôl. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),pre.lapTimes.length)}</div>`:''}
+  <label>${$t("Najlepšie kolo")}</label>
+  <input id="dBest" class="field mono" inputmode="decimal" placeholder="${$ta("napr. 42.812 alebo 1:02.45")}" value="${preBest?(preBest/1000).toFixed(3):''}">
+  <label>${$t("Číslo motokáry (nepovinné)")}</label>
+  <input id="dKart" class="field mono" inputmode="numeric" placeholder="${$ta("napr. 7")}" maxlength="3" value="${pre?esc(pre.kart):''}">
+  <label>${$t("Počet kôl (nepovinné)")}</label>
+  <input id="dLaps" class="field mono" inputmode="numeric" placeholder="${$ta("napr. 12")}" value="${pre&&pre.lapTimes.length?pre.lapTimes.length:''}">
+  <label>${$t("Dátum")}</label>
   <input id="dDate" class="field" type="date" value="${pre?esc(pre.date):today()}" max="${today()}">
-  <label>Časy všetkých kôl (nepovinné)</label>
-  <textarea id="dLapList" class="field mono" rows="${pre?4:2}" placeholder="napr. 41.534 37.797 37.765">${pre?pre.lapTimes.map(n=>(n/1000).toFixed(3)).join(' '):''}</textarea>
-  <button class="btn primary" data-act="saveRide" style="margin-top:4px">Uložiť jazdu</button>
-  ${foto?'<button class="btn ghost" data-act="ocrAgain" style="margin-top:8px">Vybrať inú fotku</button>':''}
-  <p class="hint">Čas zapíš ako 42.812, 42,812 alebo 1:02.45 — Hotlap si to prepočíta sám. Keď vypíšeš časy všetkých kôl (oddelené medzerou), najlepšie kolo a počet kôl sa vezmú z nich.</p>`;
+  <label>${$t("Časy všetkých kôl (nepovinné)")}</label>
+  <textarea id="dLapList" class="field mono" rows="${pre?4:2}" placeholder="${$ta("napr. 41.534 37.797 37.765")}">${pre?pre.lapTimes.map(n=>(n/1000).toFixed(3)).join(' '):''}</textarea>
+  <button class="btn primary" data-act="saveRide" style="margin-top:4px">${$t("Uložiť jazdu")}</button>
+  ${foto?`<button class="btn ghost" data-act="ocrAgain" style="margin-top:8px">${$t("Vybrať inú fotku")}</button>`:''}
+  <p class="hint">${$t("Čas zapíš ako 42.812, 42,812 alebo 1:02.45 — Hotlap si to prepočíta sám. Keď vypíšeš časy všetkých kôl (oddelené medzerou), najlepšie kolo a počet kôl sa vezmú z nich.")}</p>`;
 }
 
 function saveRide(){
@@ -1329,7 +1374,7 @@ function saveRide(){
  const kart=($('#dKart').value||'').trim().slice(0,3)||null;
  const date=$('#dDate').value||today();
  if(lapTimes.length&&S.sessions.some(s=>s.trackId===draft.trackId&&s.date===date&&s.bestMs===ms&&Array.isArray(s.lapTimes)&&s.lapTimes.join()===lapTimes.join())){
-   alert('Táto jazda už je zapísaná.'); closeSheet(); return; }
+   alert($t("Táto jazda už je zapísaná.")); closeSheet(); return; }
  const t=trackById(draft.trackId);
  const lay=t.layouts.find(l=>l.id===draft.layoutId);
  const layVer=lay?lay.ver:1;
@@ -1340,17 +1385,17 @@ function saveRide(){
  const firstOnTrack=!S.sessions.some(s=>s.trackId===draft.trackId);
  const newCountry=!S.sessions.some(s=>{const x=trackById(s.trackId);return x&&x.country===t.country});
 
- let xp=50, why=[['Jazda zapísaná',50]];
- if(isPB&&prevBest!==null){xp+=100;why.push(['Osobný rekord',100])}
- if(firstOnTrack){xp+=150;why.push(['Nová trať',150])}
- if(laps&&laps>=10){xp+=25;why.push(['10 a viac kôl',25])}
+ let xp=50, why=[[$t("Jazda zapísaná"),50]];
+ if(isPB&&prevBest!==null){xp+=100;why.push([$t("Osobný rekord"),100])}
+ if(firstOnTrack){xp+=150;why.push([$t("Nová trať"),150])}
+ if(laps&&laps>=10){xp+=25;why.push([$t("10 a viac kôl"),25])}
 
  const wk=weekKey(date);
  if(S.user.lastWeek!==wk&&!(S.user.lastWeek&&wk<S.user.lastWeek)){   // spatne dopisana starsia jazda seriu nemeni
    if(S.user.lastWeek&&isPrevWeek(S.user.lastWeek,wk)) S.user.streak++;
    else S.user.streak=1;
    S.user.lastWeek=wk;
-   if(S.user.streak>=2){xp+=40;why.push(['Séria '+S.user.streak,40])}
+   if(S.user.streak>=2){xp+=40;why.push([`${$tf("Séria {0}",S.user.streak)}`,40])}
  }
 
  const field=prior.length?prior.map(s=>s.bestMs):[ms];
@@ -1407,9 +1452,9 @@ function showResult(ses,r){
  let deltaHtml;
  if(r.prevBest!==null){
    const diff=ses.bestMs-r.prevBest;
-   deltaHtml=`<div class="delta ${diff<0?'good':'bad'}">${diff<0?'▼':'▲'} ${fmt(Math.abs(diff))} ${diff<0?'oproti rekordu':'za rekordom'}</div>`;
- } else deltaHtml=`<div class="delta good">prvý čas na tejto konfigurácii</div>`;
- const lines=r.why.map(w=>`<div class="quest"><div class="q"><div class="qt">${esc(w[0])}</div></div><div class="qx">+${w[1]} XP</div></div>`).join('');
+   deltaHtml=`<div class="delta ${diff<0?'good':'bad'}">${diff<0?'▼':'▲'} ${fmt(Math.abs(diff))} ${diff<0?$t("oproti rekordu"):$t("za rekordom")}</div>`;
+ } else deltaHtml=`<div class="delta good">${$t("prvý čas na tejto konfigurácii")}</div>`;
+ const lines=r.why.map(w=>`<div class="quest"><div class="q"><div class="qt">${esc(w[0])}</div></div><div class="qx">${$tf("+{0} XP",w[1])}</div></div>`).join('');
  const unlocked=r.gained.map(b=>`<div class="unlocked">${badgeIco(b.id)}<div><div style="font-weight:700">${esc(b.nm)}</div><div class="hint" style="margin:0">${esc(b.d)}</div></div></div>`).join('');
  openSheet(`
   <div class="result">
@@ -1417,15 +1462,15 @@ function showResult(ses,r){
     <div class="big ${r.isPB?'is-pb':''}">${fmt(ses.bestMs)}</div>
     <div class="lbl">${esc(t.name)} · ${esc(t.city)}</div>
     ${deltaHtml}
-    <div class="gain">+${r.xp} XP &nbsp;·&nbsp; skóre ${r.d>=0?'+':''}${r.d}</div>
+    <div class="gain">${$tf("+{0} XP &nbsp;·&nbsp; skóre {1}{2}",r.xp,r.d>=0?'+':'',r.d)}</div>
     ${r.levelUp?`<div class="unlocked" style="justify-content:center;text-align:center"><div>
-       <div style="font-weight:700;color:var(--red)">Level ${r.lvlAfter} · ${esc(LEVELS[r.lvlAfter-1])}</div>
-       <div class="hint" style="margin:0">Postúpil si o úroveň</div></div></div>`:''}
+       <div style="font-weight:700;color:var(--red)">${$tf("Level {0} · {1}",r.lvlAfter,esc(LEVELS[r.lvlAfter-1]))}</div>
+       <div class="hint" style="margin:0">${$t("Postúpil si o úroveň")}</div></div></div>`:''}
     ${unlocked}
   </div>
-  <h2 style="margin-top:18px">Za čo máš body</h2>
+  <h2 style="margin-top:18px">${$t("Za čo máš body")}</h2>
   <div class="card" style="margin-bottom:14px">${lines}</div>
-  <button class="btn primary" data-act="closeAndHome">Hotovo</button>`);
+  <button class="btn primary" data-act="closeAndHome">${$t("Hotovo")}</button>`);
 }
 
 /* ================= zmena drahy ================= */
@@ -1437,26 +1482,26 @@ function reportChange(tid,lid){
  const right=canConfirmRebuild(t);
  const jazdil=hasRidden(t);
  openSheet(`
-  <h3>Dráha sa zmenila?</h3><p class="sub">${esc(t.name)} · ${esc(lay.name)}</p>
-  <p class="hint" style="margin-top:0">Keď trať prestavia dráhu, staré časy sa s novými porovnať nedajú. Hotlap preto založí novú verziu konfigurácie a staré rekordy odloží do archívu.</p>
+  <h3>${$t("Dráha sa zmenila?")}</h3><p class="sub">${esc(t.name)} · ${esc(lay.name)}</p>
+  <p class="hint" style="margin-top:0">${$t("Keď trať prestavia dráhu, staré časy sa s novými porovnať nedajú. Hotlap preto založí novú verziu konfigurácie a staré rekordy odloží do archívu.")}</p>
   ${right!=='no' ? `<div class="steps">
-      <div>Potvrdíš prestavbu a Hotlap založí novú verziu dráhy.</div>
-      <div>Doterajšie časy sa odložia do histórie, nezmažú sa.</div>
-      <div>Rebríček na novej dráhe začína odznova.</div></div>`
+      <div>${$t("Potvrdíš prestavbu a Hotlap založí novú verziu dráhy.")}</div>
+      <div>${$t("Doterajšie časy sa odložia do histórie, nezmažú sa.")}</div>
+      <div>${$t("Rebríček na novej dráhe začína odznova.")}</div></div>`
    : hasManager(t) ? `<div class="steps">
-      <div>Túto trať spravuje prevádzkovateľ — prestavbu potvrdzuje len on.</div>
-      <div>${right==='manager'?'Si správca, takže ju potvrdíš jedným klikom.':'Tvoje hlásenie mu príde hneď, rozhodne on.'}</div>
-      <div>Po potvrdení začína rebríček na novej dráhe odznova.</div></div>`
+      <div>${$t("Túto trať spravuje prevádzkovateľ — prestavbu potvrdzuje len on.")}</div>
+      <div>${right==='manager'?$t("Si správca, takže ju potvrdíš jedným klikom."):$t("Tvoje hlásenie mu príde hneď, rozhodne on.")}</div>
+      <div>${$t("Po potvrdení začína rebríček na novej dráhe odznova.")}</div></div>`
    : `<div class="steps">
-      <div>Hlásenie príde administrátorovi Hotlapu.</div>
-      <div>Overí ho a založí novú verziu dráhy.</div>
-      <div>Staré rekordy zostanú viditeľné ako čas na starej dráhe.</div></div>`}
+      <div>${$t("Hlásenie príde administrátorovi Hotlapu.")}</div>
+      <div>${$t("Overí ho a založí novú verziu dráhy.")}</div>
+      <div>${$t("Staré rekordy zostanú viditeľné ako čas na starej dráhe.")}</div></div>`}
   ${right!=='no'
-   ? `<button class="btn primary" data-act="confirmChange" data-a="${tid}" data-b="${lid}" style="margin-top:14px">Potvrdiť prestavbu dráhy</button>`
-   : !jazdil ? `<div class="banner" style="margin-top:14px"><b>Zatiaľ si tu nejazdil.</b> Nahlásiť zmenu môže jazdec, ktorý tu má aspoň jednu jazdu.</div>`
-   : mine ? `<div class="banner" style="margin-top:14px"><b>Už si to nahlásil.</b> Pozrieme sa na to.</div>`
-   : `<button class="btn primary" data-act="reportToAdmin" data-a="${tid}" data-b="${lid}" style="margin-top:14px">Nahlásiť zmenu dráhy</button>`}
-  <button class="btn ghost" data-act="stepTrack" style="margin-top:8px">Späť</button>`);
+   ? `<button class="btn primary" data-act="confirmChange" data-a="${tid}" data-b="${lid}" style="margin-top:14px">${$t("Potvrdiť prestavbu dráhy")}</button>`
+   : !jazdil ? `<div class="banner" style="margin-top:14px"><b>${$t("Zatiaľ si tu nejazdil.")}</b> ${$t("Nahlásiť zmenu môže jazdec, ktorý tu má aspoň jednu jazdu.")}</div>`
+   : mine ? `<div class="banner" style="margin-top:14px"><b>${$t("Už si to nahlásil.")}</b> ${$t("Pozrieme sa na to.")}</div>`
+   : `<button class="btn primary" data-act="reportToAdmin" data-a="${tid}" data-b="${lid}" style="margin-top:14px">${$t("Nahlásiť zmenu dráhy")}</button>`}
+  <button class="btn ghost" data-act="stepTrack" style="margin-top:8px">${$t("Späť")}</button>`);
 }
 function reportToAdmin(tid,lid){
  const t=trackById(tid), lay=t.layouts.find(l=>l.id===lid);
@@ -1465,8 +1510,8 @@ function reportToAdmin(tid,lid){
  if(!lay.reports.includes(S.user.name)) lay.reports.push(S.user.name);
  addRequest('change',{trackId:tid,layoutId:lid,trackName:t.name+' · '+lay.name});
  openSheet(`<div class="result"><div style="font-size:34px;color:var(--pb);margin-bottom:8px">✓</div>
-   <h3>Hlásenie odoslané</h3><p class="sub">Pozrieme sa na to. Kým sa prestavba nepotvrdí, tvoje časy sa počítajú ďalej k súčasnej dráhe.</p></div>
-   <button class="btn ghost" data-act="closeAndRender">Zavrieť</button>`);
+   <h3>${$t("Hlásenie odoslané")}</h3><p class="sub">${$t("Pozrieme sa na to. Kým sa prestavba nepotvrdí, tvoje časy sa počítajú ďalej k súčasnej dráhe.")}</p></div>
+   <button class="btn ghost" data-act="closeAndRender">${$t("Zavrieť")}</button>`);
 }
 function confirmChange(tid,lid){
  const t=trackById(tid), lay=t.layouts.find(l=>l.id===lid);
@@ -1487,12 +1532,12 @@ function confirmChange(tid,lid){
  save();
  openSheet(`<div class="result" style="padding-top:4px">
    <div style="color:${done?'var(--red)':'var(--pb)'};margin-bottom:6px">${art(t,'',96,66)}</div>
-   <h3>${done?'Založená nová verzia dráhy':'Hlásenie zaznamenané'}</h3>
+   <h3>${done?$t("Založená nová verzia dráhy"):$t("Hlásenie zaznamenané")}</h3>
    <p class="sub">${done
-     ? esc(lay.name)+' je teraz verzia '+lay.ver+'. Nové časy sa porovnávajú len medzi sebou, staré rekordy zostali v archíve. Starý tvar a dĺžka dráhy sú uložené pri starých časoch; novú dráhu treba obkresliť a doplniť jej dĺžku.'
-     : 'Hlásenie zaznamenané.'}</p>
+     ? `${$tf("{0} je teraz verzia {1}. Nové časy sa porovnávajú len medzi sebou, staré rekordy zostali v archíve. Starý tvar a dĺžka dráhy sú uložené pri starých časoch; novú dráhu treba obkresliť a doplniť jej dĺžku.",esc(lay.name),lay.ver)}`
+     : $t("Hlásenie zaznamenané.")}</p>
  </div>
- <button class="btn primary" data-act="closeAndRender">Hotovo</button>`);
+ <button class="btn primary" data-act="closeAndRender">${$t("Hotovo")}</button>`);
 }
 
 /* ================= tímy a súboje ================= */
@@ -1592,10 +1637,10 @@ function cleanName(v,max){
  let out=''; for(const ch of s){ if(out.length+ch.length>max) break; out+=ch }
  return out.trim();
 }
-const dbMeno=v=>cleanName(v,20)||'Jazdec';
+const dbMeno=v=>cleanName(v,20)||$t('Jazdec');
 function teamFromCloud(id,d){
  const mem=d.members||{};
- const list=Object.keys(mem).map(uid=>({uid:uid,name:(mem[uid]||{}).name||'Jazdec',joinedAt:(mem[uid]||{}).joinedAt||today()}));
+ const list=Object.keys(mem).map(uid=>({uid:uid,name:(mem[uid]||{}).name||$t('Jazdec'),joinedAt:(mem[uid]||{}).joinedAt||today()}));
  list.sort((a,b)=>String(a.joinedAt).localeCompare(String(b.joinedAt)));
  return {id:id,name:d.name,code:d.code,members:list,createdBy:d.createdBy,createdAt:d.createdAt,cloud:true};
 }
@@ -1676,9 +1721,9 @@ async function cloudRefreshTeam(){
 
 /* Jedna veta, ktorou sa jazdcovi povie, co sa pokazilo. */
 function cloudChyba(e){
- if(!cloudOn()) return 'Spoločná databáza nie je zapnutá, takže tím zostane len v tomto prehliadači.';
- if(e&&e.status===403) return 'Databáza požiadavku odmietla. Skús to znova, a ak to potrvá, napíš mi.';
- return 'Nepodarilo sa spojiť so serverom. Skontroluj pripojenie a skús to znova.';
+ if(!cloudOn()) return $t("Spoločná databáza nie je zapnutá, takže tím zostane len v tomto prehliadači.");
+ if(e&&e.status===403) return $t("Databáza požiadavku odmietla. Skús to znova, a ak to potrvá, napíš mi.");
+ return $t("Nepodarilo sa spojiť so serverom. Skontroluj pripojenie a skús to znova.");
 }
 
 function teamCode(){ let c=''; for(let i=0;i<5;i++) c+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]; return c }
@@ -1771,45 +1816,45 @@ const openRequests=()=>(S.requests||[]).filter(r=>r.status==='open');
 
 function requestTrack(){
  openSheet(`
-  <h3>Nahlásiť chýbajúcu trať</h3><p class="sub">Pridá ju administrátor Hotlapu</p>
-  <p class="hint" style="margin-top:0;margin-bottom:16px">Trate zakladá Hotlap, nie jazdci — inak by sa ten istý podnik objavil trikrát pod tromi názvami a rekordy by sa rozpadli. Napíš, kde si jazdil, a pridáme ju.</p>
-  <label>Názov trate</label><input id="rqName" class="field" placeholder="napr. Kart Aréna Košice">
-  <label>Mesto</label><input id="rqCity" class="field" placeholder="napr. Košice">
-  <label>Odkaz na web alebo mapu (nepovinné)</label><input id="rqUrl" class="field" placeholder="https://">
-  <button class="btn primary" data-act="sendTrackRequest">Odoslať</button>`);
+  <h3>${$t("Nahlásiť chýbajúcu trať")}</h3><p class="sub">${$t("Pridá ju administrátor Hotlapu")}</p>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">${$t("Trate zakladá Hotlap, nie jazdci — inak by sa ten istý podnik objavil trikrát pod tromi názvami a rekordy by sa rozpadli. Napíš, kde si jazdil, a pridáme ju.")}</p>
+  <label>${$t("Názov trate")}</label><input id="rqName" class="field" placeholder="${$ta("napr. Kart Aréna Košice")}">
+  <label>${$t("Mesto")}</label><input id="rqCity" class="field" placeholder="${$ta("napr. Košice")}">
+  <label>${$t("Odkaz na web alebo mapu (nepovinné)")}</label><input id="rqUrl" class="field" placeholder="https://">
+  <button class="btn primary" data-act="sendTrackRequest">${$t("Odoslať")}</button>`);
 }
 function sendTrackRequest(){
  const n=$('#rqName').value.trim();
  if(!n){ $('#rqName').style.borderColor='var(--red)'; return }
  addRequest('track',{name:n,city:$('#rqCity').value.trim(),url:$('#rqUrl').value.trim()});
  openSheet(`<div class="result"><div style="font-size:34px;color:var(--pb);margin-bottom:8px">✓</div>
-   <h3>Odoslané</h3><p class="sub">Keď trať pridáme, nájdeš ju v zozname a budeš si tam vedieť zapisovať časy.</p></div>
-   <button class="btn ghost" data-act="closeAndRender">Zavrieť</button>`);
+   <h3>${$t("Odoslané")}</h3><p class="sub">${$t("Keď trať pridáme, nájdeš ju v zozname a budeš si tam vedieť zapisovať časy.")}</p></div>
+   <button class="btn ghost" data-act="closeAndRender">${$t("Zavrieť")}</button>`);
 }
 
 function adminPanel(){
  if(!isAdmin()) return;
  const open=openRequests();
  openSheet(`
-  <h3>Administrácia</h3><p class="sub">Vidíš to, lebo si administrátor Hotlapu</p>
+  <h3>${$t("Administrácia")}</h3><p class="sub">${$t("Vidíš to, lebo si administrátor Hotlapu")}</p>
   <button class="btn primary" data-act="openNewTrack">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    Pridať trať</button>
-  <h2 style="margin:20px 0 10px">Žiadosti od jazdcov ${open.length?`<span class="tag new">${open.length}</span>`:''}</h2>
+    ${$t("Pridať trať")}</button>
+  <h2 style="margin:20px 0 10px">${$tf("Žiadosti od jazdcov {0}",open.length?`<span class="tag new">${open.length}</span>`:'')}</h2>
   <div class="card pad0">${open.length?open.map(r=>`
     <div class="row">
       <div class="main">
-        <div class="t">${r.kind==='track'?'Chýbajúca trať':'Zmena na trati'}</div>
+        <div class="t">${r.kind==='track'?$t("Chýbajúca trať"):$t("Zmena na trati")}</div>
         <div class="s">${esc(r.kind==='track'?(r.payload.name+(r.payload.city?' · '+r.payload.city:'')+(r.payload.country?' · '+countryName(r.payload.country):'')):r.payload.trackName)}</div>
         <div class="s">${esc(r.by)} · ${esc(r.date)}${r.payload.url?' · '+esc(r.payload.url):''}</div>
       </div>
       ${r.payload.newTrackId&&trackById(r.payload.newTrackId)
-        ? `<button class="tag new" data-act="approveTrack" data-a="${r.id}" data-b="${r.payload.newTrackId}">potvrdiť</button>
-           <button class="tag un" data-act="openMerge" data-a="${r.id}" data-b="${r.payload.newTrackId}">spojiť</button>`
-        : `<button class="tag new" data-act="resolveRequest" data-a="${r.id}" data-b="done">vybaviť</button>`}
-      <button class="tag un" data-act="resolveRequest" data-a="${r.id}" data-b="rejected">zamietnuť</button>
-    </div>`).join(''):`<div class="empty">Žiadne otvorené žiadosti.</div>`}</div>
-  <p class="hint">Hlásenia jazdcov nič nemenia samy — len ti ukážu, že sa niečo na trati zmenilo. Rozhoduješ ty.</p>`);
+        ? `<button class="tag new" data-act="approveTrack" data-a="${r.id}" data-b="${r.payload.newTrackId}">${$t("potvrdiť")}</button>
+           <button class="tag un" data-act="openMerge" data-a="${r.id}" data-b="${r.payload.newTrackId}">${$t("spojiť")}</button>`
+        : `<button class="tag new" data-act="resolveRequest" data-a="${r.id}" data-b="done">${$t("vybaviť")}</button>`}
+      <button class="tag un" data-act="resolveRequest" data-a="${r.id}" data-b="rejected">${$t("zamietnuť")}</button>
+    </div>`).join(''):`<div class="empty">${$t("Žiadne otvorené žiadosti.")}</div>`}</div>
+  <p class="hint">${$t("Hlásenia jazdcov nič nemenia samy — len ti ukážu, že sa niečo na trati zmenilo. Rozhoduješ ty.")}</p>`);
 }
 /* Zluc duplicitnu trat do spravnej: jazdy sa presunu, duplicita zmizne. */
 function mergeTracks(fromId,intoId){
@@ -1833,14 +1878,14 @@ function openMerge(reqId,fromId){
  if(!from||!isAdmin()) return;
  const others=S.tracks.filter(t=>t.id!==fromId);
  openSheet(`
-  <h3>Spojiť s existujúcou traťou</h3><p class="sub">${esc(from.name)} · ${esc(from.city)} · ${esc(countryName(from.country))}</p>
-  <p class="hint" style="margin-top:0;margin-bottom:14px">Jazdy z tejto trate sa presunú do vybranej a duplicita zmizne. Rekordy sa tým spoja, nestratia.</p>
-  ${others.length?`<label>Spojiť do</label>
+  <h3>${$t("Spojiť s existujúcou traťou")}</h3><p class="sub">${esc(from.name)} · ${esc(from.city)} · ${esc(countryName(from.country))}</p>
+  <p class="hint" style="margin-top:0;margin-bottom:14px">${$t("Jazdy z tejto trate sa presunú do vybranej a duplicita zmizne. Rekordy sa tým spoja, nestratia.")}</p>
+  ${others.length?`<label>${$t("Spojiť do")}</label>
   <select id="mgInto" class="field">${others.map(t=>`<option value="${t.id}">${esc(t.name)} · ${esc(t.city)}</option>`).join('')}</select>
-  <button class="btn primary" data-act="doMerge" data-a="${reqId}" data-b="${fromId}">Spojiť</button>`
-  :`<div class="banner">Nie je s čím spojiť — iná trať v Hotlape nie je.</div>`}
+  <button class="btn primary" data-act="doMerge" data-a="${reqId}" data-b="${fromId}">${$t("Spojiť")}</button>`
+  :`<div class="banner">${$t("Nie je s čím spojiť — iná trať v Hotlape nie je.")}</div>`}
   <div style="height:8px"></div>
-  <button class="btn ghost" data-act="adminPanel">Späť</button>`);
+  <button class="btn ghost" data-act="adminPanel">${$t("Späť")}</button>`);
 }
 function doMerge(reqId,fromId){
  const into=$('#mgInto').value;
@@ -1889,8 +1934,8 @@ function drawTracer(){
  const t=trackById(trace.tid);
  const d=smoothPath(trace.pts,trace.closed&&trace.pts.length>2);
  openSheet(`
-  <h3>Obkresliť tvar dráhy</h3><p class="sub">${esc(t.name)} · ${esc(t.city)}</p>
-  <p class="hint" style="margin-top:0;margin-bottom:12px">Nahraj plán dráhy alebo snímku z mapy a klikaj po trati. Appka z bodov spraví hladkú krivku. Prvý bod je štart a určuje, kde sa kreslí cieľová čiara a šípka smeru.</p>
+  <h3>${$t("Obkresliť tvar dráhy")}</h3><p class="sub">${esc(t.name)} · ${esc(t.city)}</p>
+  <p class="hint" style="margin-top:0;margin-bottom:12px">${$t("Nahraj plán dráhy alebo snímku z mapy a klikaj po trati. Appka z bodov spraví hladkú krivku. Prvý bod je štart a určuje, kde sa kreslí cieľová čiara a šípka smeru.")}</p>
   <div style="position:relative;background:#0D0D11;border:1px solid var(--line2);border-radius:var(--r2);overflow:hidden">
     ${trace.plan?`<img src="${trace.plan}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.42">`:''}
     <svg id="traceSvg" viewBox="0 0 360 240" style="width:100%;display:block;position:relative;touch-action:none;cursor:crosshair" data-act="tracePoint">
@@ -1902,17 +1947,17 @@ function drawTracer(){
   </div>
   <div class="facts" style="margin:10px 0 12px">
     <span>${trace.pts.length} ${pl(trace.pts.length,'bod','body','bodov')}</span>
-    <span>${trace.closed?'uzavretý okruh':'otvorená trasa'}</span>
+    <span>${trace.closed?$t("uzavretý okruh"):$t("otvorená trasa")}</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-    <button class="btn ghost" data-act="traceUndo">Späť o bod</button>
-    <button class="btn ghost" data-act="traceClear">Vymazať</button>
-    <button class="btn ghost" data-act="tracePlan">${trace.plan?'Zmeniť plán':'Nahrať plán'}</button>
-    <button class="btn ghost" data-act="toggleTraceClosed">${trace.closed?'Nechať otvorené':'Uzavrieť okruh'}</button>
+    <button class="btn ghost" data-act="traceUndo">${$t("Späť o bod")}</button>
+    <button class="btn ghost" data-act="traceClear">${$t("Vymazať")}</button>
+    <button class="btn ghost" data-act="tracePlan">${trace.plan?$t("Zmeniť plán"):$t("Nahrať plán")}</button>
+    <button class="btn ghost" data-act="toggleTraceClosed">${trace.closed?$t("Nechať otvorené"):$t("Uzavrieť okruh")}</button>
   </div>
-  <button class="btn primary" data-act="traceSave" ${trace.pts.length<3?'disabled':''}>Uložiť tvar dráhy</button>
+  <button class="btn primary" data-act="traceSave" ${trace.pts.length<3?'disabled':''}>${$t("Uložiť tvar dráhy")}</button>
   <div style="height:8px"></div>
-  <button class="btn ghost" data-act="openTrack" data-a="${trace.tid}">Zrušiť</button>`);
+  <button class="btn ghost" data-act="openTrack" data-a="${trace.tid}">${$t("Zrušiť")}</button>`);
 }
 function tracePoint(ev){
  const svg=$('#traceSvg'); if(!svg) return;
@@ -1928,7 +1973,7 @@ function tracePlan(){ $('#planInput').click() }
 function onPlan(e){
  const f=e.target.files&&e.target.files[0]; e.target.value='';
  if(!f) return;
- if(f.size>8*1024*1024){ alert('Obrázok je väčší než 8 MB.'); return }
+ if(f.size>8*1024*1024){ alert($t("Obrázok je väčší než 8 MB.")); return }
  const r=new FileReader();
  r.onload=()=>shrink(r.result,900,d=>{ trace.plan=d; drawTracer() });
  r.readAsDataURL(f);
@@ -1939,7 +1984,7 @@ function traceSave(){
  t.shapePts=trace.pts.map(p=>[p[0],p[1]]);
  t.shapePath=smoothPath(trace.pts,trace.closed);
  t.plan=trace.plan;
- if(!save()){ t.plan=''; save(); alert('Pamäť prehliadača je plná — tvar sa uložil, plán dráhy nie.'); }
+ if(!save()){ t.plan=''; save(); alert($t("Pamäť prehliadača je plná — tvar sa uložil, plán dráhy nie.")); }
  openTrack(trace.tid);
 }
 function clearShape(tid){
@@ -1950,22 +1995,22 @@ function clearShape(tid){
 /* ================= tracks ================= */
 function openNewTrack(){
  openSheet(`
-  <h3>Pridať trať</h3><p class="sub">${isAdmin()?'Zakladáš ju ako administrátor Hotlapu':'Kdekoľvek na svete'}</p>
-  ${isAdmin()?'':`<div class="banner"><b>Založíš ju hneď a môžeš tu zapisovať časy.</b> Zostane označená ako neoverená a bude držať len tvoje osobné časy. Pozrieme sa na ňu a buď ju potvrdíme, alebo spojíme s traťou, ktorú už máme.</div>`}
-  <label>Názov trate</label><input id="ntName" class="field" placeholder="napr. Kart Aréna Košice">
-  <label>Mesto</label><input id="ntCity" class="field" placeholder="napr. Košice">
-  <label>Krajina</label>
+  <h3>${$t("Pridať trať")}</h3><p class="sub">${isAdmin()?$t("Zakladáš ju ako administrátor Hotlapu"):$t("Kdekoľvek na svete")}</p>
+  ${isAdmin()?'':`<div class="banner"><b>${$t("Založíš ju hneď a môžeš tu zapisovať časy.")}</b> ${$t("Zostane označená ako neoverená a bude držať len tvoje osobné časy. Pozrieme sa na ňu a buď ju potvrdíme, alebo spojíme s traťou, ktorú už máme.")}</div>`}
+  <label>${$t("Názov trate")}</label><input id="ntName" class="field" placeholder="${$ta("napr. Kart Aréna Košice")}">
+  <label>${$t("Mesto")}</label><input id="ntCity" class="field" placeholder="${$ta("napr. Košice")}">
+  <label>${$t("Krajina")}</label>
   <select id="ntCountry" class="field">${countryOptions('SK')}</select>
-  <label>Smer jazdy</label>
-  <select id="ntDir" class="field"><option value="">Neviem, doplním neskôr</option><option value="cw">V smere hodinových ručičiek</option><option value="ccw">Proti smeru hodinových ručičiek</option></select>
-  <label>Dĺžka dráhy v metroch (nepovinné)</label>
-  <input id="ntLen" class="field mono" inputmode="numeric" placeholder="napr. 550">
-  <label>Typ</label>
-  <select id="ntIndoor" class="field"><option value="">Neviem</option><option value="1">Krytá hala</option><option value="0">Vonkajšia dráha</option></select>
-  <button class="btn primary" data-act="saveTrack">Pridať trať</button>
+  <label>${$t("Smer jazdy")}</label>
+  <select id="ntDir" class="field"><option value="">${$t("Neviem, doplním neskôr")}</option><option value="cw">${$t("V smere hodinových ručičiek")}</option><option value="ccw">${$t("Proti smeru hodinových ručičiek")}</option></select>
+  <label>${$t("Dĺžka dráhy v metroch (nepovinné)")}</label>
+  <input id="ntLen" class="field mono" inputmode="numeric" placeholder="${$ta("napr. 550")}">
+  <label>${$t("Typ")}</label>
+  <select id="ntIndoor" class="field"><option value="">${$t("Neviem")}</option><option value="1">${$t("Krytá hala")}</option><option value="0">${$t("Vonkajšia dráha")}</option></select>
+  <button class="btn primary" data-act="saveTrack">${$t("Pridať trať")}</button>
   <p class="hint">${isAdmin()
-    ? 'Údaje, ktoré tu zadáš, sú oficiálne. Prevádzkovateľ si trať môže neskôr prevziať a spravovať ju sám.'
-    : 'Oficiálny rebríček trate vznikne, až keď ju potvrdíme alebo si ju prevezme prevádzkovateľ. Dovtedy sú tvoje časy len tvoje.'}</p>`);
+    ? $t("Údaje, ktoré tu zadáš, sú oficiálne. Prevádzkovateľ si trať môže neskôr prevziať a spravovať ju sám.")
+    : $t("Oficiálny rebríček trate vznikne, až keď ju potvrdíme alebo si ju prevezme prevádzkovateľ. Dovtedy sú tvoje časy len tvoje.")}</p>`);
 }
 function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
 function saveTrack(){
@@ -1974,11 +2019,11 @@ function saveTrack(){
  if(!n){$('#ntName').style.borderColor='var(--red)';return}
  const dup=S.tracks.find(t=>norm(t.name)===norm(n) || (norm(t.city)===norm(c)&&norm(c)&&norm(t.name).includes(norm(n).slice(0,8))));
  if(dup){
-   openSheet(`<h3>Túto trať už máme</h3><p class="sub">${esc(dup.name)} · ${esc(dup.city)}</p>
-    <p class="hint" style="margin-top:0">Aby sa rekordy nerozpadli na dve miesta, trate sa nezakladajú druhýkrát. Ak je to iná dráha toho istého podniku, pridá ju prevádzkovateľ ako ďalšiu konfiguráciu.</p>
-    <button class="btn primary" data-act="openTrack" data-a="${dup.id}">Otvoriť existujúcu trať</button>
+   openSheet(`<h3>${$t("Túto trať už máme")}</h3><p class="sub">${esc(dup.name)} · ${esc(dup.city)}</p>
+    <p class="hint" style="margin-top:0">${$t("Aby sa rekordy nerozpadli na dve miesta, trate sa nezakladajú druhýkrát. Ak je to iná dráha toho istého podniku, pridá ju prevádzkovateľ ako ďalšiu konfiguráciu.")}</p>
+    <button class="btn primary" data-act="openTrack" data-a="${dup.id}">${$t("Otvoriť existujúcu trať")}</button>
     <div style="height:8px"></div>
-    <button class="btn ghost" data-act="openNewTrack">Späť na formulár</button>`);
+    <button class="btn ghost" data-act="openNewTrack">${$t("Späť na formulár")}</button>`);
    return;
  }
  const len=parseInt($('#ntLen').value)||null;
@@ -1993,21 +2038,21 @@ function saveTrack(){
 function claimTrack(id){
  const t=trackById(id);
  openSheet(`
-  <h3>Prevziať trať</h3><p class="sub">${esc(t.name)} · ${esc(t.city)}</p>
-  <p class="hint" style="margin-top:0;margin-bottom:16px">Prevádzkovateľ trate dostane vlastnú stránku s výsledkami, rekordmi dňa a týždňa a správu konfigurácií. Za 3 € mesačne, účtované raz ročne.</p>
-  <label>Pracovný e-mail na trati</label><input id="clMail" class="field" type="email" placeholder="info@trat.sk">
-  <button class="btn primary" data-act="sendClaim" data-a="${id}">Poslať overovací odkaz</button>
-  <p class="hint">Na e-mail uvedený na webe trate pošleme odkaz. Kto ho otvorí, stáva sa správcom trate — žiadne telefonáty ani zmluvy.</p>`);
+  <h3>${$t("Prevziať trať")}</h3><p class="sub">${esc(t.name)} · ${esc(t.city)}</p>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">${$t("Prevádzkovateľ trate dostane vlastnú stránku s výsledkami, rekordmi dňa a týždňa a správu konfigurácií. Za 3 € mesačne, účtované raz ročne.")}</p>
+  <label>${$t("Pracovný e-mail na trati")}</label><input id="clMail" class="field" type="email" placeholder="${$ta("info@trat.sk")}">
+  <button class="btn primary" data-act="sendClaim" data-a="${id}">${$t("Poslať overovací odkaz")}</button>
+  <p class="hint">${$t("Na e-mail uvedený na webe trate pošleme odkaz. Kto ho otvorí, stáva sa správcom trate — žiadne telefonáty ani zmluvy.")}</p>`);
 }
 function sendClaim(tid){
  const mail=($('#clMail').value||'').trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ $('#clMail').style.borderColor='var(--red)'; return }
  openSheet(`<div class="result"><div style="font-size:34px;color:var(--pb);margin-bottom:8px">✓</div>
-  <h3>Odkaz odoslaný</h3><p class="sub">Poslali sme ho na ${esc(mail)}. Kto ho otvorí, stáva sa správcom trate a jeho údaje o dráhe sú od tej chvíle oficiálne.</p></div>
-  <p class="hint">V tejto ukážke nie je e-mail pripojený. Tlačidlom nižšie si vyskúšaš, ako appka vyzerá očami prevádzkovateľa.</p>
-  <button class="btn primary" data-act="mockVerify" data-a="${tid}">Simulovať otvorenie odkazu</button>
+  <h3>${$t("Odkaz odoslaný")}</h3><p class="sub">${$tf("Poslali sme ho na {0}. Kto ho otvorí, stáva sa správcom trate a jeho údaje o dráhe sú od tej chvíle oficiálne.",esc(mail))}</p></div>
+  <p class="hint">${$t("V tejto ukážke nie je e-mail pripojený. Tlačidlom nižšie si vyskúšaš, ako appka vyzerá očami prevádzkovateľa.")}</p>
+  <button class="btn primary" data-act="mockVerify" data-a="${tid}">${$t("Simulovať otvorenie odkazu")}</button>
   <div style="height:8px"></div>
-  <button class="btn ghost" data-act="closeSheet">Zavrieť</button>`);
+  <button class="btn ghost" data-act="closeSheet">${$t("Zavrieť")}</button>`);
 }
 function mockVerify(tid){
  const t=trackById(tid); if(!t) return;
@@ -2020,17 +2065,17 @@ const canConnectFeed=t=>isManager(t);
 function toggleFeed(tid){
  const t=trackById(tid); if(!t||!canConnectFeed(t)) return;
  if(isLive(t)){ t.feed='none'; save(); openTrack(tid); return }
- openSheet(`<h3>Pripojiť časomieru</h3><p class="sub">${esc(t.name)}</p>
-  <p class="hint" style="margin-top:0">Po pripojení posiela časomiera výsledky do Hotlapu sama. Jazdci prestanú čokoľvek zapisovať — čas im pribudne hneď po jazde, aj s konfiguráciou dráhy, ktorú máš nastavenú ty. Pripája ju prevádzkovateľ, lebo prístup do časomiery má on.</p>
+ openSheet(`<h3>${$t("Pripojiť časomieru")}</h3><p class="sub">${esc(t.name)}</p>
+  <p class="hint" style="margin-top:0">${$t("Po pripojení posiela časomiera výsledky do Hotlapu sama. Jazdci prestanú čokoľvek zapisovať — čas im pribudne hneď po jazde, aj s konfiguráciou dráhy, ktorú máš nastavenú ty. Pripája ju prevádzkovateľ, lebo prístup do časomiery má on.")}</p>
   <div class="steps">
-    <div>Povieš nám, akú časomieru na trati máte.</div>
-    <div>Pripojíme ju — export zo systému, alebo zdieľaná výsledková obrazovka.</div>
-    <div>Jazdca spárujeme podľa mena na výsledkovej listine, ktoré má uložené v profile.</div>
+    <div>${$t("Povieš nám, akú časomieru na trati máte.")}</div>
+    <div>${$t("Pripojíme ju — export zo systému, alebo zdieľaná výsledková obrazovka.")}</div>
+    <div>${$t("Jazdca spárujeme podľa mena na výsledkovej listine, ktoré má uložené v profile.")}</div>
   </div>
-  <div class="banner">V tejto ukážke nie je nič pripojené. Tlačidlom nižšie uvidíš, ako appka vyzerá, keď časy chodia samé.</div>
-  <button class="btn primary" data-act="mockFeed" data-a="${tid}">Simulovať pripojenú časomieru</button>
+  <div class="banner">${$t("V tejto ukážke nie je nič pripojené. Tlačidlom nižšie uvidíš, ako appka vyzerá, keď časy chodia samé.")}</div>
+  <button class="btn primary" data-act="mockFeed" data-a="${tid}">${$t("Simulovať pripojenú časomieru")}</button>
   <div style="height:8px"></div>
-  <button class="btn ghost" data-act="openTrack" data-a="${tid}">Späť</button>`);
+  <button class="btn ghost" data-act="openTrack" data-a="${tid}">${$t("Späť")}</button>`);
 }
 function mockFeed(tid){
  const t=trackById(tid); if(!t||!canConnectFeed(t)) return;
@@ -2038,7 +2083,7 @@ function mockFeed(tid){
 }
 function releaseTrack(tid){
  const t=trackById(tid); if(!t) return;
- if(!confirm('Vzdať sa správcovstva tejto trate?')) return;
+ if(!confirm($t("Vzdať sa správcovstva tejto trate?"))) return;
  t.claimed=false; t.managedByMe=false; save(); openTrack(tid);
 }
 /* ================= jazdec a historia v databaze =================
@@ -2182,7 +2227,7 @@ async function cloudPull(){
      u.aliases=uni(rp.aliases,[],20); u.badges=uni(rp.badges,[],60);
      u.streak=rp.streak|0; u.lastWeek=rp.lastWeek||null; u.xp=rp.xp|0; u.elo=(rp.elo|0)||1200;
    }else{
-     if(u.name==='Jazdec'&&rp.name&&rp.name!=='Jazdec') u.name=cleanName(rp.name,20)||u.name;
+     if(isDefNm(u.name)&&rp.name&&!isDefNm(rp.name)) u.name=cleanName(rp.name,20)||u.name;
      u.aliases=uni(u.aliases,rp.aliases,20); u.badges=uni(u.badges,rp.badges,60);
      if(String(rp.lastWeek||'')>String(u.lastWeek||'')){ u.lastWeek=rp.lastWeek; u.streak=rp.streak|0 }
      // skore z dvoch zariadeni: sucet toho, co nesu jazdy, nikdy menej nez uz bolo
@@ -2230,14 +2275,14 @@ async function cloudWipe(){
  await fsReq(base,{method:'DELETE'});
 }
 function syncText(){
- if(!cloudOn()) return 'Jazdy a profil sú uložené len v tomto prehliadači.';
- if(!isLinked()) return 'Jazdy a profil sú zatiaľ len v tomto prehliadači. Keď ho vymažeš alebo zmeníš telefón, prídeš o ne. Po prihlásení cez Google alebo Facebook sa uložia do tvojho účtu.';
+ if(!cloudOn()) return $t("Jazdy a profil sú uložené len v tomto prehliadači.");
+ if(!isLinked()) return $t("Jazdy a profil sú zatiaľ len v tomto prehliadači. Keď ho vymažeš alebo zmeníš telefón, prídeš o ne. Po prihlásení cez Google alebo Facebook sa uložia do tvojho účtu.");
  const st=S.sync||{}; const n=Object.keys(st.sess||{}).filter(id=>String(st.sess[id]).charAt(0)!=='!').length;
  const caka=S.sessions.filter(x=>okDocId(x.id)&&!(st.sess||{})[x.id]).length;
- if(syncErr==='limit') return 'Dnešný limit ukladania je vyčerpaný ('+DAY_LIMIT+' zápisov na účet). '+(caka?nJazd(caka)+' čaká v prehliadači a uloží sa zajtra.':'Zvyšok sa uloží zajtra.');
- if(syncErr==='siet') return 'Jazdy sa ukladajú do tvojho účtu. Teraz nie je spojenie, '+(caka?nJazd(caka)+' čaká na uloženie a ':'')+'dorovná sa to samo.';
- if(caka) return 'Jazdy sa ukladajú do tvojho účtu. Ukladám '+nJazd(caka)+'…';
- return 'Jazdy a profil sú uložené v tvojom účte ('+nJazd(n)+'). Po prihlásení ich máš na každom zariadení.';
+ if(syncErr==='limit') return `${$tf("Dnešný limit ukladania je vyčerpaný ({0} zápisov na účet). {1}",DAY_LIMIT,caka?`${$tf("{0} čaká v prehliadači a uloží sa zajtra.",nJazd(caka))}`:$t("Zvyšok sa uloží zajtra."))}`;
+ if(syncErr==='siet') return `${$tf("Jazdy sa ukladajú do tvojho účtu. Teraz nie je spojenie, {0}dorovná sa to samo.",caka?`${$tf("{0} čaká na uloženie a",nJazd(caka))} `:'')}`;
+ if(caka) return `${$tf("Jazdy sa ukladajú do tvojho účtu. Ukladám {0}…",nJazd(caka))}`;
+ return `${$tf("Jazdy a profil sú uložené v tvojom účte ({0}). Po prihlásení ich máš na každom zariadení.",nJazd(n))}`;
 }
 
 /* ================= spolocne trate =================
@@ -2353,17 +2398,17 @@ function tracksSync(force){
 }
 function tracksText(){
  const st=S.tsync||{ids:{}}; const n=S.tracks.filter(t=>t.cloud).length, caka=S.tracks.filter(t=>okDocId(t.id)&&(!t.cloud||st.ids[t.id]!==trackHash(t))).length;
- if(tracksErr==='siet') return 'Bez spojenia. '+(caka?nTrat(caka)+' čaká na odoslanie.':'');
- if(tracksErr==='databaza') return 'Databáza zmenu odmietla. Skús to znova, a ak to potrvá, napíš mi.';
- if(tracksErr==='velka') return 'Jedna trať má príliš veľkú fotku a neodoslala sa. Vyber menšiu fotku.';
- if(caka) return 'Odosielam '+nTrat(caka)+'…';
- return nTrat(n)+' v spoločnej databáze, vidia ich všetci jazdci.';
+ if(tracksErr==='siet') return `${$tf("Bez spojenia. {0}",caka?`${$tf("{0} čaká na odoslanie.",nTrat(caka))}`:'')}`;
+ if(tracksErr==='databaza') return $t("Databáza zmenu odmietla. Skús to znova, a ak to potrvá, napíš mi.");
+ if(tracksErr==='velka') return $t("Jedna trať má príliš veľkú fotku a neodoslala sa. Vyber menšiu fotku.");
+ if(caka) return $tf("Odosielam {0}…",nTrat(caka));
+ return `${$tf("{0} v spoločnej databáze, vidia ich všetci jazdci.",nTrat(n))}`;
 }
 
 /* ================= admin: timy a jazdci =================
    Zoznamy cita a maze len ucet zo zoznamu adminov; vynucuju to pravidla databazy. */
 let admData={teams:[],riders:[]};
-const admErr=e=>alert((e&&e.status===403)?'Databáza to nedovolila. Na toto treba byť admin.':'Nepodarilo sa spojiť so serverom. Skús to znova.');
+const admErr=e=>alert((e&&e.status===403)?$t("Databáza to nedovolila. Na toto treba byť admin."):$t("Nepodarilo sa spojiť so serverom. Skús to znova."));
 async function admList(col){
  const out=[]; let tok='';
  for(let i=0;i<4;i++){
@@ -2375,33 +2420,33 @@ async function admList(col){
 }
 async function adminTeams(){
  if(!isAdmin()) return;
- openSheet(`<h3>Tímy</h3><p class="sub">Načítavam…</p>`);
+ openSheet(`<h3>${$t("Tímy")}</h3><p class="sub">${$t("Načítavam…")}</p>`);
  try{ admData.teams=await admList('teams') }catch(e){ closeSheet(); admErr(e); return }
  const T=admData.teams.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
- openSheet(`<h3>Tímy</h3><p class="sub">${T.length} v databáze</p>
+ openSheet(`<h3>${$t("Tímy")}</h3><p class="sub">${$tf("{0} v databáze",T.length)}</p>
   <div class="card pad0">${T.length?T.map(t=>`
    <div class="row rowlink" data-act="adminTeam" data-a="${esc(t._id)}" role="button" tabindex="0">
      <div class="main"><div class="t">${esc(t.name||'—')}</div>
-       <div class="s">kód ${esc(t.code||'—')} · ${Object.keys(t.members||{}).length} ${pl(Object.keys(t.members||{}).length,'člen','členovia','členov')} · ${esc(String(t.createdAt||'').slice(0,10))}</div></div>
+       <div class="s">${$tf("kód {0} · {1} {2} · {3}",esc(t.code||'—'),Object.keys(t.members||{}).length,pl(Object.keys(t.members||{}).length,'člen','členovia','členov'),esc(String(t.createdAt||'').slice(0,10)))}</div></div>
      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>`).join('')
-   :'<div class="empty">Zatiaľ žiadny tím.</div>'}</div>
-  <button class="btn ghost" data-act="closeSheet" style="margin-top:12px">Zavrieť</button>`);
+   :`<div class="empty">${$t("Zatiaľ žiadny tím.")}</div>`}</div>
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:12px">${$t("Zavrieť")}</button>`);
 }
 function adminTeam(id){
  const t=admData.teams.find(x=>x._id===id); if(!t||!isAdmin()) return;
  const mem=t.members||{}, uids=Object.keys(mem);
- openSheet(`<h3>${esc(t.name||'—')}</h3><p class="sub">kód ${esc(t.code||'—')} · založený ${esc(String(t.createdAt||'').slice(0,10))}</p>
+ openSheet(`<h3>${esc(t.name||'—')}</h3><p class="sub">${$tf("kód {0} · založený {1}",esc(t.code||'—'),esc(String(t.createdAt||'').slice(0,10)))}</p>
   <div class="card pad0">${uids.length?uids.map(u=>`
-   <div class="row"><div class="main"><div class="t">${esc((mem[u]||{}).name||'—')}${u===t.createdBy?' <span class="tag un">zakladateľ</span>':''}</div>
-     <div class="s">v tíme od ${esc(String((mem[u]||{}).joinedAt||'').slice(0,10))}</div></div>
-     <button class="tag un" data-act="adminKick" data-a="${esc(id)}" data-b="${esc(u)}">odstrániť</button></div>`).join('')
-   :'<div class="empty">Tím nemá členov.</div>'}</div>
-  <button class="btn ghost" data-act="adminDelTeam" data-a="${esc(id)}" style="margin-top:12px;color:var(--red)">Zmazať celý tím</button>
-  <button class="btn ghost" data-act="adminTeams" style="margin-top:8px">Späť na tímy</button>`);
+   <div class="row"><div class="main"><div class="t">${esc((mem[u]||{}).name||'—')}${u===t.createdBy?` <span class="tag un">${$t("zakladateľ")}</span>`:''}</div>
+     <div class="s">${$tf("v tíme od {0}",esc(String((mem[u]||{}).joinedAt||'').slice(0,10)))}</div></div>
+     <button class="tag un" data-act="adminKick" data-a="${esc(id)}" data-b="${esc(u)}">${$t("odstrániť")}</button></div>`).join('')
+   :`<div class="empty">${$t("Tím nemá členov.")}</div>`}</div>
+  <button class="btn ghost" data-act="adminDelTeam" data-a="${esc(id)}" style="margin-top:12px;color:var(--red)">${$t("Zmazať celý tím")}</button>
+  <button class="btn ghost" data-act="adminTeams" style="margin-top:8px">${$t("Späť na tímy")}</button>`);
 }
 async function adminKick(id,uid){
  const t=admData.teams.find(x=>x._id===id); if(!t||!isAdmin()) return;
- if(!confirm('Odstrániť jazdca „'+(((t.members||{})[uid]||{}).name||'—')+'“ z tímu „'+(t.name||'')+'“?')) return;
+ if(!confirm(`${$tf("Odstrániť jazdca „{0}“ z tímu „{1}“?",((t.members||{})[uid]||{}).name||'—',t.name||'')}`)) return;
  try{ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+uid),{method:'PATCH',body:JSON.stringify({fields:{}})}) }
  catch(e){ admErr(e); return }
  delete t.members[uid];
@@ -2410,7 +2455,7 @@ async function adminKick(id,uid){
 }
 async function adminDelTeam(id){
  const t=admData.teams.find(x=>x._id===id); if(!t||!isAdmin()) return;
- if(!confirm('Zmazať tím „'+(t.name||'')+'“ aj s jeho kódom?\n\nNedá sa to vrátiť.')) return;
+ if(!confirm(`${$tf("Zmazať tím „{0}“ aj s jeho kódom?\n\nNedá sa to vrátiť.",t.name||'')}`)) return;
  try{ await fsReq('teams/'+id,{method:'DELETE'}); if(okDocId(t.code)) await fsReq('codes/'+t.code,{method:'DELETE'}) }
  catch(e){ admErr(e); return }
  if(S.teamId===id) mirrorTeam(null);
@@ -2418,20 +2463,20 @@ async function adminDelTeam(id){
 }
 async function adminRiders(){
  if(!isAdmin()) return;
- openSheet(`<h3>Jazdci</h3><p class="sub">Načítavam…</p>`);
+ openSheet(`<h3>${$t("Jazdci")}</h3><p class="sub">${$t("Načítavam…")}</p>`);
  try{ admData.riders=await admList('riders') }catch(e){ closeSheet(); admErr(e); return }
  const R=admData.riders.slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
- openSheet(`<h3>Jazdci</h3><p class="sub">${R.length} s uloženým účtom · jazdci bez prihlásenia tu nie sú</p>
+ openSheet(`<h3>${$t("Jazdci")}</h3><p class="sub">${$tf("{0} s uloženým účtom · jazdci bez prihlásenia tu nie sú",R.length)}</p>
   <div class="card pad0">${R.length?R.map(r=>`
-   <div class="row"><div class="main"><div class="t">${esc(r.name||'—')}${r._id===myUid()?' <span class="tag un">ty</span>':''}</div>
-     <div class="s">${nJazd(r.rides|0)} · ${r.xp|0} XP${r.teamCode?' · tím '+esc(r.teamCode):''} · naposledy ${esc(String(r.updatedAt||'').slice(0,10))}</div></div>
-     ${r._id===myUid()?'':`<button class="tag un" data-act="adminDelRider" data-a="${esc(r._id)}">zmazať</button>`}</div>`).join('')
-   :'<div class="empty">Zatiaľ žiadny jazdec s účtom.</div>'}</div>
-  <button class="btn ghost" data-act="closeSheet" style="margin-top:12px">Zavrieť</button>`);
+   <div class="row"><div class="main"><div class="t">${esc(r.name||'—')}${r._id===myUid()?` <span class="tag un">${$t("ty")}</span>`:''}</div>
+     <div class="s">${$tf("{0} · {1} XP{2} · naposledy {3}",nJazd(r.rides|0),r.xp|0,r.teamCode?` ${$tf("· tím {0}",esc(r.teamCode))}`:'',esc(String(r.updatedAt||'').slice(0,10)))}</div></div>
+     ${r._id===myUid()?'':`<button class="tag un" data-act="adminDelRider" data-a="${esc(r._id)}">${$t("zmazať")}</button>`}</div>`).join('')
+   :`<div class="empty">${$t("Zatiaľ žiadny jazdec s účtom.")}</div>`}</div>
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:12px">${$t("Zavrieť")}</button>`);
 }
 async function adminDelRider(uid){
  const r=admData.riders.find(x=>x._id===uid); if(!r||!isAdmin()||uid===myUid()) return;
- if(!confirm('Zmazať jazdca „'+(r.name||'—')+'“ a všetky jeho jazdy z databázy?\n\nNedá sa to vrátiť. Jeho prihlasovací účet ostane, môže sa prihlásiť znova a začať odznova.')) return;
+ if(!confirm(`${$tf("Zmazať jazdca „{0}“ a všetky jeho jazdy z databázy?\n\nNedá sa to vrátiť. Jeho prihlasovací účet ostane, môže sa prihlásiť znova a začať odznova.",r.name||'—')}`)) return;
  try{
    for(let i=0;i<40;i++){
      const l=await fsReq('riders/'+uid+'/sessions?pageSize=300'); const docs=(l&&l.documents)||[];
@@ -2445,9 +2490,9 @@ async function adminDelRider(uid){
 /* admin: nazov, mesto a krajina trate, zmazanie trate */
 function deleteTrack(tid){
  const t=trackById(tid); if(!t||!isAdmin()) return;
- if(S.tracks.length<2){ alert('Poslednú trať zmazať nejde.'); return }
- if(S.sessions.some(x=>x.trackId===tid)){ alert('Na tejto trati máš zapísané jazdy. Zlúč ju s inou traťou, alebo najprv presuň jazdy.'); return }
- if(!confirm('Zmazať trať „'+t.name+'“ pre všetkých jazdcov?\n\nKto na nej má jazdy, tomu ostane ako vlastná neoverená trať.')) return;
+ if(S.tracks.length<2){ alert($t("Poslednú trať zmazať nejde.")); return }
+ if(S.sessions.some(x=>x.trackId===tid)){ alert($t("Na tejto trati máš zapísané jazdy. Zlúč ju s inou traťou, alebo najprv presuň jazdy.")); return }
+ if(!confirm(`${$tf("Zmazať trať „{0}“ pre všetkých jazdcov?\n\nKto na nej má jazdy, tomu ostane ako vlastná neoverená trať.",t.name)}`)) return;
  S.tracks=S.tracks.filter(x=>x.id!==tid); save(); closeSheet(); render();
 }
 
@@ -2468,10 +2513,10 @@ function jwtPayload(t){
  catch(e){ return null }
 }
 function startGoogle(){
- if(!googleOn()){ alert('Prihlásenie cez Google funguje len na projektargo.com/hotlap/app/.'); return }
+ if(!googleOn()){ alert($t("Prihlásenie cez Google funguje len na projektargo.com/hotlap/app/.")); return }
  const st={state:rnd(),nonce:rnd()};
  try{ sessionStorage.setItem(GKEY,JSON.stringify(st)) }
- catch(e){ alert('Prehliadač nedovolil uložiť stav prihlásenia. Skús to mimo súkromného režimu.'); return }
+ catch(e){ alert($t("Prehliadač nedovolil uložiť stav prihlásenia. Skús to mimo súkromného režimu.")); return }
  const q=new URLSearchParams({client_id:FB.googleClient,redirect_uri:FB.googleRedirect,response_type:'id_token',
    scope:'openid email profile',nonce:st.nonce,state:st.state,prompt:'select_account'});
  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q.toString());
@@ -2514,10 +2559,10 @@ async function acctSignIn(kind,post){
  const gmeno=cleanName(j.displayName||j.firstName||'',20), mail=String(j.email||'').slice(0,120);
  let menoZmenene=false;
  if(!S.user){
-   S.user={name:gmeno||'Jazdec',mail:mail,provider:kind,xp:0,elo:1200,streak:0,aliases:gmeno?[gmeno]:[],badges:[],lastWeek:null,photo:''};
+   S.user={name:gmeno||$t('Jazdec'),mail:mail,provider:kind,xp:0,elo:1200,streak:0,aliases:gmeno?[gmeno]:[],badges:[],lastWeek:null,photo:''};
  }else{
    S.user.provider=kind; S.user.mail=mail;
-   if(S.user.name==='Jazdec'&&gmeno){ S.user.name=gmeno; if(!S.user.aliases.includes(gmeno)) S.user.aliases.push(gmeno); menoZmenene=true }
+   if(isDefNm(S.user.name)&&gmeno){ S.user.name=gmeno; if(!S.user.aliases.includes(gmeno)) S.user.aliases.push(gmeno); menoZmenene=true }
  }
  S.user.uid=j.localId; save();
  if(linked){
@@ -2536,11 +2581,11 @@ async function acctSignIn(kind,post){
 }
 function googleChyba(e){
  const c=(e&&e.code)||'';
- if(/USER_DISABLED/.test(c)) return 'Tento účet je zablokovaný.';
- if(/NEED_CONFIRMATION/.test(c)) return 'Tento e-mail už v Hotlape patrí účtu, do ktorého sa prihlasuješ inak (napríklad cez Google). Prihlás sa tak ako prvýkrát.';
- if(/OPERATION_NOT_ALLOWED|INVALID_IDP_RESPONSE|INVALID_CREDENTIAL/.test(c)) return 'Prihlásenie bolo odmietnuté. Skús to znova, a ak to potrvá, napíš mi.';
- if(e&&e.status) return 'Prihlásenie sa nepodarilo dokončiť. Skús to znova.';
- return 'Nepodarilo sa spojiť so serverom. Skontroluj pripojenie a skús to znova.';
+ if(/USER_DISABLED/.test(c)) return $t("Tento účet je zablokovaný.");
+ if(/NEED_CONFIRMATION/.test(c)) return $t("Tento e-mail už v Hotlape patrí účtu, do ktorého sa prihlasuješ inak (napríklad cez Google). Prihlás sa tak ako prvýkrát.");
+ if(/OPERATION_NOT_ALLOWED|INVALID_IDP_RESPONSE|INVALID_CREDENTIAL/.test(c)) return $t("Prihlásenie bolo odmietnuté. Skús to znova, a ak to potrvá, napíš mi.");
+ if(e&&e.status) return $t("Prihlásenie sa nepodarilo dokončiť. Skús to znova.");
+ return $t("Nepodarilo sa spojiť so serverom. Skontroluj pripojenie a skús to znova.");
 }
 /* Navrat z Googlu: token je v casti adresy za mriezkou. Vrati true, ak prihlasenie prebehlo. */
 async function finishGoogle(){
@@ -2552,10 +2597,10 @@ async function finishGoogle(){
  const p=new URLSearchParams(h.replace(/^#/,''));
  let st=null; try{ st=JSON.parse(sessionStorage.getItem(GKEY)||'null'); sessionStorage.removeItem(GKEY) }catch(e){}
  try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){}
- if(p.get('error')){ if(p.get('error')!=='access_denied') alert('Google prihlásenie neprebehlo. Skús to znova.'); return false }
+ if(p.get('error')){ if(p.get('error')!=='access_denied') alert($t("Google prihlásenie neprebehlo. Skús to znova.")); return false }
  const idt=p.get('id_token'), pay=jwtPayload(idt);
  if(!st||!p.get('state')||p.get('state')!==st.state||!pay||pay.nonce!==st.nonce){
-   alert('Prihlásenie sa nepodarilo overiť. Skús to znova.'); return false }
+   alert($t("Prihlásenie sa nepodarilo overiť. Skús to znova.")); return false }
  try{ await googleSignIn(idt) }
  catch(e){ alert(googleChyba(e)); return false }
  $('#auth').classList.remove('on'); render();
@@ -2565,10 +2610,10 @@ async function finishGoogle(){
 const FKEY='hotlap.f';
 const facebookOn=()=>{ try{ return cloudOn()&&!!FB.fbApp&&(FB.fbLive||/[?&]fbtest(=|&|$)/.test(location.search||''))&&(location.origin+location.pathname).replace(/index\.html$/,'')===FB.googleRedirect }catch(e){ return false } };
 function startFacebook(){
- if(!facebookOn()){ alert('Prihlásenie cez Facebook funguje len na projektargo.com/hotlap/app/.'); return }
+ if(!facebookOn()){ alert($t("Prihlásenie cez Facebook funguje len na projektargo.com/hotlap/app/.")); return }
  const st={state:rnd()};
  try{ sessionStorage.setItem(FKEY,JSON.stringify(st)) }
- catch(e){ alert('Prehliadač nedovolil uložiť stav prihlásenia. Skús to mimo súkromného režimu.'); return }
+ catch(e){ alert($t("Prehliadač nedovolil uložiť stav prihlásenia. Skús to mimo súkromného režimu.")); return }
  const q=new URLSearchParams({client_id:FB.fbApp,redirect_uri:FB.googleRedirect,response_type:'token',scope:'public_profile,email',state:st.state});
  location.assign('https://www.facebook.com/dialog/oauth?'+q.toString());
 }
@@ -2577,11 +2622,11 @@ async function finishFacebook(h){
  let st=null; try{ st=JSON.parse(sessionStorage.getItem(FKEY)||'null'); sessionStorage.removeItem(FKEY) }catch(e){}
  try{ history.replaceState(null,'',location.pathname) }catch(e){}
  if(p.get('error_reason')||p.get('error')){
-   if(p.get('error_reason')!=='user_denied'&&p.get('error')!=='access_denied') alert('Facebook prihlásenie neprebehlo. Skús to znova.');
+   if(p.get('error_reason')!=='user_denied'&&p.get('error')!=='access_denied') alert($t("Facebook prihlásenie neprebehlo. Skús to znova."));
    return false }
  const at=p.get('access_token');
  if(!st||!p.get('state')||p.get('state')!==st.state||!at||!/^[A-Za-z0-9._-]{20,1000}$/.test(at)){
-   alert('Prihlásenie sa nepodarilo overiť. Skús to znova.'); return false }
+   alert($t("Prihlásenie sa nepodarilo overiť. Skús to znova.")); return false }
  try{ await acctSignIn('facebook','access_token='+encodeURIComponent(at)+'&providerId=facebook.com') }
  catch(e){ alert(googleChyba(e)); return false }
  $('#auth').classList.remove('on'); render();
@@ -2595,22 +2640,22 @@ function signedOut(){
 function authAction(){ if(isLinked()) logout(); else startGoogle() }
 function openPrivacy(){
  openSheet(`
-  <h3>Aké údaje Hotlap ukladá</h3><p class="sub">Stav k novembru 2026</p>
-  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Bez prihlásenia: len v tomto prehliadači</div>
-   <p class="hint" style="margin:0">Jazdy, časy, skóre, odznaky, prezývky a fotka jazdca. Na server sa neposielajú. Vymazaním dát prehliadača o ne prídeš.</p></div>
-  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">V databáze</div>
-   <p class="hint" style="margin:0">ID účtu. Ak si v tíme: názov tímu, tvoje meno v ňom a dátum pripojenia; vidia ich členovia tímu a správca Hotlapu. Databáza je v Európskej únii (Google Firebase).</p></div>
-  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Pri prihlásení cez Google alebo Facebook</div>
-   <p class="hint" style="margin:0">Meno a e-mail z tvojho Google alebo Facebook účtu; pri Facebooku aj ID účtu, e-mail len ak ho Facebook poskytne. Heslo Hotlap nevidí. Prihlasovaciu službu prevádzkuje Google (Firebase Authentication), pri Facebooku aj Meta; údaje spracúvajú aj mimo Európskej únie.</p>
-   <p class="hint" style="margin:8px 0 0">Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Fotka jazdca ostáva len v prehliadači.</p></div>
-  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Dobrovoľný príspevok</div>
-   <p class="hint" style="margin:0">Platíš priamo zo svojej banky prevodom alebo trvalým príkazom. Hotlap platbu nevidí a nespracúva žiadne platobné údaje. Príjemca uvidí na výpise to, čo k platbe pošle tvoja banka, zvyčajne meno a číslo účtu. Ťuknutie na „Už mám prispené“ si pamätá len tento prehliadač.</p></div>
-  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">Meranie používania</div>
-   <p class="hint" style="margin:0">Nástroj PostHog na serveroch v Európskej únii zaznamená len otvorenie appky. Nepoužíva cookies, nič neukladá do prehliadača, nenahráva obrazovku a nesleduje, na čo klikáš.</p></div>
-  <div class="card" style="margin-bottom:14px"><div class="t" style="font-weight:600;margin-bottom:4px">Vymazanie</div>
-   <p class="hint" style="margin:0">„Vymazať všetko“ v profile zmaže dáta v tomto prehliadači, jazdy a profil v databáze a odhlási ťa z tímu. O zmazanie samotného prihlasovacieho účtu (meno a e-mail z Googlu alebo Facebooku) napíš na toporcer.stefan@gmail.com. Prepojenie s Facebookom zrušíš aj vo Facebooku v nastaveniach, časť Aplikácie a webové stránky. Prevádzkovateľ: Štefan Toporcer.</p></div>
-  <p class="hint" style="margin:0 0 14px"><a href="../sukromie/" target="_blank" rel="noopener" style="color:var(--ink2)">Celé znenie na samostatnej stránke</a></p>
-  <button class="btn ghost" data-act="closeSheet">Zavrieť</button>`);
+  <h3>${$t("Aké údaje Hotlap ukladá")}</h3><p class="sub">${$t("Stav k novembru 2026")}</p>
+  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Bez prihlásenia: len v tomto prehliadači")}</div>
+   <p class="hint" style="margin:0">${$t("Jazdy, časy, skóre, odznaky, prezývky a fotka jazdca. Na server sa neposielajú. Vymazaním dát prehliadača o ne prídeš.")}</p></div>
+  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("V databáze")}</div>
+   <p class="hint" style="margin:0">${$t("ID účtu. Ak si v tíme: názov tímu, tvoje meno v ňom a dátum pripojenia; vidia ich členovia tímu a správca Hotlapu. Databáza je v Európskej únii (Google Firebase).")}</p></div>
+  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Pri prihlásení cez Google alebo Facebook")}</div>
+   <p class="hint" style="margin:0">${$t("Meno a e-mail z tvojho Google alebo Facebook účtu; pri Facebooku aj ID účtu, e-mail len ak ho Facebook poskytne. Heslo Hotlap nevidí. Prihlasovaciu službu prevádzkuje Google (Firebase Authentication), pri Facebooku aj Meta; údaje spracúvajú aj mimo Európskej únie.")}</p>
+   <p class="hint" style="margin:8px 0 0">${$t("Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Fotka jazdca ostáva len v prehliadači.")}</p></div>
+  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Dobrovoľný príspevok")}</div>
+   <p class="hint" style="margin:0">${$t("Platíš priamo zo svojej banky prevodom alebo trvalým príkazom. Hotlap platbu nevidí a nespracúva žiadne platobné údaje. Príjemca uvidí na výpise to, čo k platbe pošle tvoja banka, zvyčajne meno a číslo účtu. Ťuknutie na „Už mám prispené“ si pamätá len tento prehliadač.")}</p></div>
+  <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Meranie používania")}</div>
+   <p class="hint" style="margin:0">${$t("Nástroj PostHog na serveroch v Európskej únii zaznamená len otvorenie appky. Nepoužíva cookies, nič neukladá do prehliadača, nenahráva obrazovku a nesleduje, na čo klikáš.")}</p></div>
+  <div class="card" style="margin-bottom:14px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Vymazanie")}</div>
+   <p class="hint" style="margin:0">${$t("„Vymazať všetko“ v profile zmaže dáta v tomto prehliadači, jazdy a profil v databáze a odhlási ťa z tímu. O zmazanie samotného prihlasovacieho účtu (meno a e-mail z Googlu alebo Facebooku) napíš na toporcer.stefan@gmail.com. Prepojenie s Facebookom zrušíš aj vo Facebooku v nastaveniach, časť Aplikácie a webové stránky. Prevádzkovateľ: Štefan Toporcer.")}</p></div>
+  <p class="hint" style="margin:0 0 14px"><a href="../sukromie/" target="_blank" rel="noopener" style="color:var(--ink2)">${$t("Celé znenie na samostatnej stránke")}</a></p>
+  <button class="btn ghost" data-act="closeSheet">${$t("Zavrieť")}</button>`);
 }
 /* Opyta sa servera, ci je tento ucet admin. Ucet kvoli tomu nezaklada: kto ho nema, admin nie je. */
 async function cloudCheckAdmin(){
@@ -2626,16 +2671,16 @@ async function copyUid(){
  if(!uid&&cloudOn()){ try{ await fbAuth(); uid=myUid(); render() }catch(e){ alert(cloudChyba(e)); return } }
  if(!uid) return;
  const b=$('#pUidBtn');
- try{ await navigator.clipboard.writeText(uid); if(b){ b.textContent='skopírované'; setTimeout(()=>{ if(b) b.textContent='kopírovať' },1600) } }
- catch(e){ if(b) b.textContent='označ a skopíruj' }
+ try{ await navigator.clipboard.writeText(uid); if(b){ b.textContent=$t("skopírované"); setTimeout(()=>{ if(b) b.textContent=$t("kopírovať") },1600) } }
+ catch(e){ if(b) b.textContent=$t("označ a skopíruj") }
 }
 function addAlias(){
- const v=prompt('Pod akým ďalším menom ťa píšu na výsledky?');
+ const v=prompt($t("Pod akým ďalším menom ťa píšu na výsledky?"));
  if(v&&v.trim()){
    const a=v.trim().slice(0,20);
    if(!S.user.aliases.includes(a)) S.user.aliases.push(a);
    // kto pri registracii prezyvku preskocil, dostane prvu zadanu aj ako meno
-   if(S.user.name==='Jazdec'&&S.user.aliases.length===1) setMyName(a); else { save(); render() }
+   if(isDefNm(S.user.name)&&S.user.aliases.length===1) setMyName(a); else { save(); render() }
  }
 }
 /* Zmeni meno jazdca a prenesie ho aj do timu, ak v nejakom je. */
@@ -2651,13 +2696,13 @@ function setMyName(n){
  return true;
 }
 function editName(){
- const v=prompt('Ako sa máš volať v appke?',S.user.name==='Jazdec'?'':S.user.name);
+ const v=prompt($t("Ako sa máš volať v appke?"),isDefNm(S.user.name)?'':S.user.name);
  if(v&&v.trim()) setMyName(v);
 }
 
 /* ================= moje casy ================= */
 const MONTHS=['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'];
-function monthLabel(d){const x=new Date(d+'T12:00:00');return MONTHS[x.getMonth()]+' '+x.getFullYear()}
+function monthLabel(d){const x=new Date(d+'T12:00:00'); if(LANG!=='sk'){ try{ return new Intl.DateTimeFormat(LOC,{month:'long',year:'numeric'}).format(x) }catch(e){} } return MONTHS[x.getMonth()]+' '+x.getFullYear()}
 function byDateAsc(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1)}
 
 /* vsetky jazdy na tej istej drahe, triede a verzii, od najstarsej */
@@ -2684,7 +2729,7 @@ function progressChart(run,title){
  const bestI=ms.indexOf(lo);
  return `<div class="chart">
    <div class="ct"><span>${esc(title)}</span><b>${fmt(lo)}</b></div>
-   <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" fill="none" aria-label="Vývoj časov">
+   <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" fill="none" aria-label="${$ta("Vývoj časov")}">
      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
        <stop offset="0" stop-color="#FF2D2D" stop-opacity=".30"/><stop offset="1" stop-color="#FF2D2D" stop-opacity="0"/>
      </linearGradient></defs>
@@ -2694,7 +2739,7 @@ function progressChart(run,title){
         fill="${i===bestI?'#13E27B':'#09090B'}" stroke="${i===bestI?'#13E27B':'var(--red)'}" stroke-width="2"/>`).join('')}
    </svg>
    <div class="ct" style="margin:6px 4px 0"><span>${esc(run[0].date)}</span><span style="color:var(--ink3)">${esc(run[run.length-1].date)}</span></div>
-   <div style="font-size:10.5px;color:var(--ink3);margin:8px 4px 0;text-align:center">vyššie v grafe = rýchlejší čas</div>
+   <div style="font-size:10.5px;color:var(--ink3);margin:8px 4px 0;text-align:center">${$t("vyššie v grafe = rýchlejší čas")}</div>
  </div>`;
 }
 
@@ -2707,7 +2752,7 @@ function goHistory(tid){
  const a=$('#segMine'), b=$('#segBoard');
  if(a&&b){a.classList.add('on');b.classList.remove('on')}
  $('#paneMine').style.display=''; $('#paneBoard').style.display='none';
- $('#boardH2').textContent='Moje časy';
+ $('#boardH2').textContent=$t("Moje časy");
  renderMine();
 }
 let boardTab='mine';
@@ -2719,7 +2764,7 @@ function setTab(t,el){
  $('#paneMine').style.display = t==='mine'?'':'none';
  $('#paneBoard').style.display= t==='board'?'':'none';
  $('#paneTeam').style.display = t==='team'?'':'none';
- $('#boardH2').textContent = {mine:'Moje časy',board:'Rebríček',team:'Tím'}[t];
+ $('#boardH2').textContent = {mine:$t("Moje časy"),board:$t("Rebríček"),team:$t("Tím")}[t];
  render();
 }
 
@@ -2732,10 +2777,10 @@ function renderMine(){
  $('#mineStats').innerHTML=`
    <div class="tile"><b>${list.length}</b><span>${lJazd(list.length)}</span></div>
    <div class="tile"><b>${totalLaps(list)||'—'}</b><span>${lKol(totalLaps(list))}</span></div>
-   <div class="tile"><b class="${best?'is-pb':''}" style="font-size:17px">${best?fmt(best):'—'}</b><span>najlepší čas</span></div>`;
+   <div class="tile"><b class="${best?'is-pb':''}" style="font-size:17px">${best?fmt(best):'—'}</b><span>${$t("najlepší čas")}</span></div>`;
 
- $('#minePick').innerHTML=`<select class="field" data-chg="chgMineTrack" aria-label="Filter podľa trate">
-   <option value="">Všetky trate</option>
+ $('#minePick').innerHTML=`<select class="field" data-chg="chgMineTrack" aria-label="${$ta("Filter podľa trate")}">
+   <option value="">${$t("Všetky trate")}</option>
    ${S.tracks.map(t=>`<option value="${t.id}" ${t.id===mineTrack?'selected':''}>${esc(t.name)}</option>`).join('')}
  </select>`;
 
@@ -2743,12 +2788,12 @@ function renderMine(){
    const t=trackById(mineTrack);
    const run=list.filter(s=>!isArchived(s)).sort(byDateAsc);
    $('#mineChart').innerHTML = run.length>1
-     ? progressChart(run,'Vývoj tvojich časov')
-     : (list.length?`<p class="hint" style="margin:-2px 0 12px">Vývoj uvidíš po druhej jazde na tejto trati.</p>`:'');
+     ? progressChart(run,$t("Vývoj tvojich časov"))
+     : (list.length?`<p class="hint" style="margin:-2px 0 12px">${$t("Vývoj uvidíš po druhej jazde na tejto trati.")}</p>`:'');
  } else $('#mineChart').innerHTML='';
 
  if(!list.length){
-   $('#mineList').innerHTML=`<div class="empty">${mineTrack?'Na tejto trati zatiaľ nemáš jazdu.':'Zatiaľ žiadna jazda.<br>Zapíš prvú a začni zbierať časy.'}</div>`;
+   $('#mineList').innerHTML=`<div class="empty">${mineTrack?$t("Na tejto trati zatiaľ nemáš jazdu."):`${$t("Zatiaľ žiadna jazda.")}<br>${$t("Zapíš prvú a začni zbierať časy.")}`}</div>`;
    return;
  }
  const sorted=list.slice().sort((a,b)=>byDateAsc(b,a));
@@ -2760,21 +2805,21 @@ function renderMine(){
    const lay=t&&t.layouts.find(l=>l.id===s.layoutId);
    const cl=t&&t.classes.find(c=>c.id===s.classId);
    const arch=isArchived(s), d=deltaFor(s);
-   const dHtml = d===null ? `<span class="delta-s" style="color:var(--ink3)">prvá</span>`
+   const dHtml = d===null ? `<span class="delta-s" style="color:var(--ink3)">${$t("prvá")}</span>`
      : d<0 ? `<span class="delta-s is-pb">−${fmt(-d)}</span>`
      : d>0 ? `<span class="delta-s" style="color:var(--ink3)">+${fmt(d)}</span>`
            : `<span class="delta-s" style="color:var(--ink3)">0.000</span>`;
    out+=`<div class="row rowlink" data-act="openRide" data-a="${esc(s.id)}" role="button" tabindex="0">
      <div class="main">
-       <div class="t">${esc(t?t.name:'—')}${isCurrentBest(s)?' <span class="tag pb">rekord</span>':''}${arch?' <span class="tag un">stará dráha</span>':''}</div>
+       <div class="t">${esc(t?t.name:'—')}${isCurrentBest(s)?` <span class="tag pb">${$t("rekord")}</span>`:''}${arch?` <span class="tag un">${$t("stará dráha")}</span>`:''}</div>
        <div class="s">${esc(s.date)} · ${esc(lay?lay.name:'—')} · ${esc(cl?cl.name:'—')}</div>
-       <div class="s">${s.kart?'motokára '+esc(s.kart)+' · ':''}${s.laps?nKol(s.laps)+' · ':''}+${s.xp} XP${s.elo!=null?` · skóre ${s.elo>=0?'+':''}${s.elo}`:''}</div>
+       <div class="s">${$tf("{0}{1}+{2} XP{3}",s.kart?`${$tf("motokára {0} ·",esc(s.kart))} `:'',s.laps?nKol(s.laps)+' · ':'',s.xp,s.elo!=null?` ${$tf("· skóre {0}{1}",s.elo>=0?'+':'',s.elo)}`:'')}</div>
      </div>
      <div class="time ${isCurrentBest(s)?'is-pb':''}" ${arch?'style="opacity:.45"':''}>${fmt(s.bestMs)}</div>
      ${dHtml}</div>`;
  });
  $('#mineList').innerHTML=out;
- $('#mineH').textContent = mineTrack ? 'História na tejto trati' : 'História jázd';
+ $('#mineH').textContent = mineTrack ? $t("História na tejto trati") : $t("História jázd");
 }
 
 /* ================= leaderboard ================= */
@@ -2803,7 +2848,7 @@ function badgeIco(id){
 function heroArt(t){
  return `<div class="photo" style="background-image:url('${bgFor(t)}')"></div><div class="grad"></div>`
   + `<div class="shade"></div>`
-  + `<button class="camBtn" data-act="pickCover" data-a="${t.id}" title="Fotka trate" aria-label="Pridať fotku trate">
+  + `<button class="camBtn" data-act="pickCover" data-a="${t.id}" title="${$ta("Fotka trate")}" aria-label="${$ta("Pridať fotku trate")}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="14" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/></svg></button>`;
 }
 function trackFacts(t,lay){
@@ -2811,7 +2856,7 @@ function trackFacts(t,lay){
    <span>${dirIcon(lay.dir)} ${esc(dirLabel(lay.dir))}</span>
    ${lay.len?`<span>${lay.len} m</span>`:''}
    <span>${INDOOR(t.indoor)}</span>
-   ${lay.ver>1?`<span class="is-red">prestavaná · v${lay.ver}</span>`:''}
+   ${lay.ver>1?`<span class="is-red">${$tf("prestavaná · v{0}",lay.ver)}</span>`:''}
  </div>`;
 }
 function renderHero(){
@@ -2820,9 +2865,9 @@ function renderHero(){
    const t=S.tracks[0], lay=t.layouts[0];
    $('#heroCard').innerHTML=heroArt(t)+`
     <div class="in">
-      <div class="tagline">Začni tu</div>
-      <h1>Prvá jazda<br>čaká</h1>
-      <div class="sub" style="margin-bottom:0">Zapíš čas a Hotlap ti ukáže, kde stojíš medzi ostatnými.</div>
+      <div class="tagline">${$t("Začni tu")}</div>
+      <h1>${$t("Prvá jazda")}<br>${$t("čaká")}</h1>
+      <div class="sub" style="margin-bottom:0">${$t("Zapíš čas a Hotlap ti ukáže, kde stojíš medzi ostatnými.")}</div>
     </div>`;
    return;
  }
@@ -2831,7 +2876,7 @@ function renderHero(){
  const best=bestOnTrack(last.trackId,last.layoutId,last.classId);
  $('#heroCard').innerHTML=heroArt(t)+`
   <div class="in">
-    <div class="tagline">Tvoj rekord ${last.isPB?'<span class="live"><i></i>nový</span>':''}</div>
+    <div class="tagline">${$tf("Tvoj rekord {0}",last.isPB?`<span class="live"><i></i>${$t("nový")}</span>`:'')}</div>
     <div class="big is-pb">${fmt(best?best.bestMs:last.bestMs)}</div>
     <div class="sub" style="margin-top:8px;margin-bottom:0">${esc(t.name)} · ${esc(t.city)} ${cc(t.country)}</div>
     ${trackFacts(t,lay)}
@@ -2842,46 +2887,45 @@ function editFacts(tid){
  const t=trackById(tid), lay=t.layouts[0];
  const right=canEditFacts(t);
  if(right==='no'){
-   openSheet(`<h3>Opraviť údaje</h3><p class="sub">${esc(t.name)}</p>
+   openSheet(`<h3>${$t("Opraviť údaje")}</h3><p class="sub">${esc(t.name)}</p>
     <div class="banner">${hasManager(t)
-      ? '<b>Túto trať spravuje prevádzkovateľ.</b> Oficiálne údaje o dráhe mení len on. Ty môžeš nahlásiť, že niečo nesedí — hlásenie mu príde.'
-      : '<b>Zatiaľ si tu nejazdil.</b> Údaje môže doplniť jazdec, ktorý tu má aspoň jednu jazdu, kým si trať neprevezme prevádzkovateľ.'}</div>
-    ${hasManager(t)?`<button class="btn primary" data-act="reportChange" data-a="${tid}" data-b="${t.layouts[0].id}">Nahlásiť, že údaj nesedí</button>
+      ? `<b>${$t("Túto trať spravuje prevádzkovateľ.")}</b> ${$t("Oficiálne údaje o dráhe mení len on. Ty môžeš nahlásiť, že niečo nesedí — hlásenie mu príde.")}`
+      : `<b>${$t("Zatiaľ si tu nejazdil.")}</b> ${$t("Údaje môže doplniť jazdec, ktorý tu má aspoň jednu jazdu, kým si trať neprevezme prevádzkovateľ.")}`}</div>
+    ${hasManager(t)?`<button class="btn primary" data-act="reportChange" data-a="${tid}" data-b="${t.layouts[0].id}">${$t("Nahlásiť, že údaj nesedí")}</button>
     <div style="height:8px"></div>`:''}
-    <button class="btn ghost" data-act="openTrack" data-a="${tid}">Späť</button>`);
+    <button class="btn ghost" data-act="openTrack" data-a="${tid}">${$t("Späť")}</button>`);
    return;
  }
  openSheet(`
-  <h3>Opraviť údaje o trati</h3><p class="sub">${esc(t.name)} · ${esc(t.city)}</p>
-  <p class="hint" style="margin-top:0;margin-bottom:16px">${right==='manager'
-    ? 'Si správca tejto trate, takže tvoje údaje sú oficiálne a prepíšu to, čo doplnili jazdci.'
-    : 'Trať zatiaľ nemá správcu, preto údaje dopĺňajú jazdci, ktorí tu jazdili. Zostanú označené ako neoverené, kým si trať neprevezme prevádzkovateľ — ten ich môže kedykoľvek prepísať.'}
-   Oprava nezmaže žiadne rekordy. Na prestavbu dráhy, ktorá rekordy zneplatní, je samostatné hlásenie.</p>
-  ${right==='admin'?`<label>Názov trate</label>
+  <h3>${$t("Opraviť údaje o trati")}</h3><p class="sub">${esc(t.name)} · ${esc(t.city)}</p>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">${$tf("{0}\n   Oprava nezmaže žiadne rekordy. Na prestavbu dráhy, ktorá rekordy zneplatní, je samostatné hlásenie.",right==='manager'
+    ? $t("Si správca tejto trate, takže tvoje údaje sú oficiálne a prepíšu to, čo doplnili jazdci.")
+    : $t("Trať zatiaľ nemá správcu, preto údaje dopĺňajú jazdci, ktorí tu jazdili. Zostanú označené ako neoverené, kým si trať neprevezme prevádzkovateľ — ten ich môže kedykoľvek prepísať."))}</p>
+  ${right==='admin'?`<label>${$t("Názov trate")}</label>
   <input id="efName" class="field" maxlength="60" value="${esc(t.name)}">
-  <label>Mesto</label>
+  <label>${$t("Mesto")}</label>
   <input id="efCity" class="field" maxlength="60" value="${esc(t.city==='—'?'':t.city)}">
-  <label>Krajina</label>
+  <label>${$t("Krajina")}</label>
   <select id="efCountry" class="field">${countryOptions(t.country)}</select>
-  <label>Adresa <span class="opt">nepovinné</span></label>
-  <input id="efAddress" class="field" maxlength="120" placeholder="ulica, PSČ, obec" value="${esc(t.address||'')}">
-  <label>Krátky popis <span class="opt">nepovinné</span></label>
-  <input id="efNote" class="field" maxlength="120" placeholder="čím je trať zvláštna" value="${esc(t.note||'')}">`:''}
-  <label>Smer jazdy</label>
+  <label>${$t("Adresa")} <span class="opt">${$t("nepovinné")}</span></label>
+  <input id="efAddress" class="field" maxlength="120" placeholder="${$ta("ulica, PSČ, obec")}" value="${esc(t.address||'')}">
+  <label>${$t("Krátky popis")} <span class="opt">${$t("nepovinné")}</span></label>
+  <input id="efNote" class="field" maxlength="120" placeholder="${$ta("čím je trať zvláštna")}" value="${esc(t.note||'')}">`:''}
+  <label>${$t("Smer jazdy")}</label>
   <select id="efDir" class="field">
-    <option value="" ${!lay.dir?'selected':''}>Neviem</option>
-    <option value="cw" ${lay.dir==='cw'?'selected':''}>V smere hodinových ručičiek</option>
-    <option value="ccw" ${lay.dir==='ccw'?'selected':''}>Proti smeru hodinových ručičiek</option></select>
-  <label>Dĺžka dráhy v metroch</label>
-  <input id="efLen" class="field mono" inputmode="numeric" placeholder="neuvedená" value="${lay.len||''}">
-  <label>Typ dráhy</label>
+    <option value="" ${!lay.dir?'selected':''}>${$t("Neviem")}</option>
+    <option value="cw" ${lay.dir==='cw'?'selected':''}>${$t("V smere hodinových ručičiek")}</option>
+    <option value="ccw" ${lay.dir==='ccw'?'selected':''}>${$t("Proti smeru hodinových ručičiek")}</option></select>
+  <label>${$t("Dĺžka dráhy v metroch")}</label>
+  <input id="efLen" class="field mono" inputmode="numeric" placeholder="${$ta("neuvedená")}" value="${lay.len||''}">
+  <label>${$t("Typ dráhy")}</label>
   <select id="efIndoor" class="field">
-    <option value="" ${t.indoor===null?'selected':''}>Neviem</option>
-    <option value="1" ${t.indoor===true?'selected':''}>Krytá hala</option>
-    <option value="0" ${t.indoor===false?'selected':''}>Vonkajšia dráha</option></select>
-  <button class="btn primary" data-act="saveFacts" data-a="${tid}">Uložiť opravu</button>
-  <button class="btn ghost" data-act="openTrack" data-a="${tid}" style="margin-top:8px">Zrušiť</button>
-  ${right==='admin'?`<button class="btn ghost" data-act="deleteTrack" data-a="${tid}" style="margin-top:8px;color:var(--red)">Zmazať trať</button>`:''}`);
+    <option value="" ${t.indoor===null?'selected':''}>${$t("Neviem")}</option>
+    <option value="1" ${t.indoor===true?'selected':''}>${$t("Krytá hala")}</option>
+    <option value="0" ${t.indoor===false?'selected':''}>${$t("Vonkajšia dráha")}</option></select>
+  <button class="btn primary" data-act="saveFacts" data-a="${tid}">${$t("Uložiť opravu")}</button>
+  <button class="btn ghost" data-act="openTrack" data-a="${tid}" style="margin-top:8px">${$t("Zrušiť")}</button>
+  ${right==='admin'?`<button class="btn ghost" data-act="deleteTrack" data-a="${tid}" style="margin-top:8px;color:var(--red)">${$t("Zmazať trať")}</button>`:''}`);
 }
 function saveFacts(tid){
  const t=trackById(tid), lay=t.layouts[0];
@@ -2911,14 +2955,14 @@ function layoutEra(t,lay,ver){
 }
 function eraCard(t,lay,e){
  const obr=e.shapePath?art({shapePath:e.shapePath,shapePts:e.shapePts},'',220,147):circuit(t.shape,'',220,147);
- const obdobie=(e.from?esc(e.from):'od začiatku')+(e.now?' – dodnes':' – '+esc(e.to||''));
+ const obdobie=(e.from?esc(e.from):$t("od začiatku"))+(e.now?' – dodnes':' – '+esc(e.to||''));
  return `<div class="card" style="margin-bottom:12px">
-   <div class="t" style="font-weight:600;margin-bottom:2px">${e.now?'Dnešná dráha':'Staršia podoba dráhy'} · verzia ${e.ver}</div>
+   <div class="t" style="font-weight:600;margin-bottom:2px">${$tf("{0} · verzia {1}",e.now?$t("Dnešná dráha"):$t("Staršia podoba dráhy"),e.ver)}</div>
    <div class="s" style="margin-bottom:10px">${esc(lay.name)} · ${obdobie}</div>
    ${e.photo&&/^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(e.photo)?`<div style="height:120px;border-radius:12px;background:url('${e.photo}') center/cover;margin-bottom:10px"></div>`:''}
    <div style="display:flex;justify-content:center;color:${e.now?'var(--red)':'var(--ink2)'};padding:6px 0">${obr}</div>
-   <div class="s" style="text-align:center;margin-top:6px">${e.shapePath?'skutočný tvar dráhy':(e.now?'ilustračný tvar · skutočný ešte nie je obkreslený':'ilustračný tvar · táto staršia podoba nebola obkreslená')}</div>
-   <div class="s" style="text-align:center;margin-top:4px">${dirIcon(e.dir)} ${esc(dirLabel(e.dir))}${e.len?' · '+e.len+' m':' · dĺžka neuvedená'}</div>
+   <div class="s" style="text-align:center;margin-top:6px">${e.shapePath?$t("skutočný tvar dráhy"):(e.now?$t("ilustračný tvar · skutočný ešte nie je obkreslený"):$t("ilustračný tvar · táto staršia podoba nebola obkreslená"))}</div>
+   <div class="s" style="text-align:center;margin-top:4px">${dirIcon(e.dir)} ${esc(dirLabel(e.dir))}${e.len?' · '+e.len+' m':(" "+$t("· dĺžka neuvedená"))}</div>
  </div>`;
 }
 /* detail jednej jazdy: cas a draha, na akej sa isiel */
@@ -2931,20 +2975,20 @@ function openRide(sid){
  openSheet(`
   <h3 class="mono" style="font-size:30px">${fmt(x.bestMs)}</h3>
   <p class="sub">${esc(t.name)} · ${esc(x.date)}</p>
-  <div style="margin:-10px 0 14px">${isCurrentBest(x)?'<span class="tag pb">rekord</span> ':''}${stara?'<span class="tag un">stará dráha</span>':'<span class="tag ok">dnešná dráha</span>'}</div>
-  ${stara?`<div class="banner"><b>Túto jazdu si išiel na staršej podobe dráhy.</b> Odvtedy ju prestavali, preto sa tento čas s dnešnými neporovnáva.</div>`:''}
+  <div style="margin:-10px 0 14px">${isCurrentBest(x)?`<span class="tag pb">${$t("rekord")}</span> `:''}${stara?`<span class="tag un">${$t("stará dráha")}</span>`:`<span class="tag ok">${$t("dnešná dráha")}</span>`}</div>
+  ${stara?`<div class="banner"><b>${$t("Túto jazdu si išiel na staršej podobe dráhy.")}</b> ${$t("Odvtedy ju prestavali, preto sa tento čas s dnešnými neporovnáva.")}</div>`:''}
   ${eraCard(t,lay,e)}
   <div class="card pad0" style="margin-bottom:12px">
-    <div class="row"><div class="main"><div class="t">Trieda</div></div><div class="s">${esc(cl?cl.name:'—')}</div></div>
-    <div class="row"><div class="main"><div class="t">Najvyššia rýchlosť</div><div class="s">priemer najlepšieho kola</div></div><div class="s mono">${e.len?kmh(e.len,x.bestMs):'chýba dĺžka dráhy'}</div></div>
-    <div class="row"><div class="main"><div class="t">Kolá</div></div><div class="s">${x.laps?x.laps:'neuvedené'}</div></div>
-    <div class="row"><div class="main"><div class="t">Motokára</div></div><div class="s">${x.kart?esc(x.kart):'neuvedená'}</div></div>
-    <div class="row"><div class="main"><div class="t">Body</div></div><div class="s">+${x.xp|0} XP${x.elo!=null?' · skóre '+(x.elo>=0?'+':'')+x.elo:''}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Trieda")}</div></div><div class="s">${esc(cl?cl.name:'—')}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Najvyššia rýchlosť")}</div><div class="s">${$t("priemer najlepšieho kola")}</div></div><div class="s mono">${e.len?kmh(e.len,x.bestMs):$t("chýba dĺžka dráhy")}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Kolá")}</div></div><div class="s">${x.laps?x.laps:$t("neuvedené")}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Motokára")}</div></div><div class="s">${x.kart?esc(x.kart):$t("neuvedená")}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Body")}</div></div><div class="s">${$tf("+{0} XP{1}",x.xp|0,x.elo!=null?` ${$tf("· skóre {0}{1}",x.elo>=0?'+':'',x.elo)}`:'')}</div></div>
   </div>
   ${lapsCard(x,e.len)}
-  ${stara?`<h2 style="margin:16px 0 10px">Ako vyzerá dnes</h2>${eraCard(t,lay,layoutEra(t,lay,lay.ver||1))}`:''}
-  <button class="btn primary" data-act="openTrack" data-a="${t.id}">Otvoriť trať</button>
-  <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">Zavrieť</button>`);
+  ${stara?`<h2 style="margin:16px 0 10px">${$t("Ako vyzerá dnes")}</h2>${eraCard(t,lay,layoutEra(t,lay,lay.ver||1))}`:''}
+  <button class="btn primary" data-act="openTrack" data-a="${t.id}">${$t("Otvoriť trať")}</button>
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zavrieť")}</button>`);
 }
 /* podoba drahy v jednej verzii, otvorena z historie drahy */
 function openEra(tid,lid,ver){
@@ -2953,15 +2997,15 @@ function openEra(tid,lid,ver){
  const e=layoutEra(t,lay,+ver||1);
  const moje=S.sessions.filter(x=>x.trackId===t.id&&x.layoutId===lay.id&&(x.layVer||1)===e.ver).sort((a,b)=>a.bestMs-b.bestMs);
  openSheet(`
-  <h3>${esc(t.name)}</h3><p class="sub">${e.now?'dnešná dráha':'staršia podoba dráhy'} · verzia ${e.ver}</p>
+  <h3>${esc(t.name)}</h3><p class="sub">${$tf("{0} · verzia {1}",e.now?$t("dnešná dráha"):$t("staršia podoba dráhy"),e.ver)}</p>
   ${eraCard(t,lay,e)}
-  <h2 style="margin:16px 0 10px">Tvoje časy na tejto podobe</h2>
+  <h2 style="margin:16px 0 10px">${$t("Tvoje časy na tejto podobe")}</h2>
   <div class="card pad0" style="margin-bottom:12px">${moje.length?moje.slice(0,20).map((x,i)=>`
     <div class="row rowlink" data-act="openRide" data-a="${esc(x.id)}" role="button" tabindex="0">
       <div class="pos ${i===0?'p1':''}">${i+1}</div>
-      <div class="main"><div class="t">${esc(x.date)}</div><div class="s">${x.laps?nKol(x.laps):''}${x.kart?(x.laps?' · ':'')+'motokára '+esc(x.kart):''}</div></div>
-      <div class="time ${i===0&&e.now?'is-pb':''}">${fmt(x.bestMs)}</div></div>`).join(''):'<div class="empty">Na tejto podobe dráhy nemáš jazdu.</div>'}</div>
-  <button class="btn ghost" data-act="openTrack" data-a="${t.id}">Späť na trať</button>`);
+      <div class="main"><div class="t">${esc(x.date)}</div><div class="s">${x.laps?nKol(x.laps):''}${x.kart?`${$tf("{0}motokára {1}",x.laps?' · ':'',esc(x.kart))}`:''}</div></div>
+      <div class="time ${i===0&&e.now?'is-pb':''}">${fmt(x.bestMs)}</div></div>`).join(''):`<div class="empty">${$t("Na tejto podobe dráhy nemáš jazdu.")}</div>`}</div>
+  <button class="btn ghost" data-act="openTrack" data-a="${t.id}">${$t("Späť na trať")}</button>`);
 }
 
 /* ako trat vyzerala kedysi: verzia, obdobie, tvoj vtedajsi rekord */
@@ -2973,17 +3017,17 @@ function layoutTimeline(t,lay){
  const eras=[{ver:lay.ver,from:lay.since,to:null}]
    .concat((lay.history||[]).slice().reverse().map(h=>({ver:h.ver,from:h.from,to:h.to})));
  if(eras.length<2 && !(lay.history||[]).length && (lay.ver||1)===1) return '';
- return `<h2 style="margin:20px 0 10px">História dráhy</h2>
+ return `<h2 style="margin:20px 0 10px">${$t("História dráhy")}</h2>
  <div class="card pad0">${eras.map(e=>{
    const b=bestIn(e.ver), now=e.to===null;
    return `<div class="row rowlink" data-act="openEra" data-a="${t.id}" data-b="${lay.id}:${e.ver}" role="button" tabindex="0">
      <div class="pos ${now?'p1':''}">v${e.ver}</div>
-     <div class="main"><div class="t">${now?'Dnešná dráha':'Staršia podoba dráhy'}</div>
-       <div class="s">${e.from?esc(e.from):'od začiatku'} ${now?'– dodnes':'– '+esc(e.to||'')}</div>
-       ${now?'':'<div class="s">tieto časy sa s dnešnými neporovnávajú</div>'}</div>
+     <div class="main"><div class="t">${now?$t("Dnešná dráha"):$t("Staršia podoba dráhy")}</div>
+       <div class="s">${e.from?esc(e.from):$t("od začiatku")} ${now?'– dodnes':'– '+esc(e.to||'')}</div>
+       ${now?'':`<div class="s">${$t("tieto časy sa s dnešnými neporovnávajú")}</div>`}</div>
      <div class="time ${now&&b?'is-pb':''}" ${now?'':'style="opacity:.5"'}>${b?fmt(b):'—'}</div></div>`;
  }).join('')}</div>
- <p class="hint">Keď trať dráhu prestaví, Hotlap založí novú verziu a staré časy odloží sem. Nezmažú sa — len sa prestanú porovnávať s dnešnými, lebo by to nedávalo zmysel. Ťukni na verziu a uvidíš, ako dráha vtedy vyzerala.</p>`;
+ <p class="hint">${$t("Keď trať dráhu prestaví, Hotlap založí novú verziu a staré časy odloží sem. Nezmažú sa — len sa prestanú porovnávať s dnešnými, lebo by to nedávalo zmysel. Ťukni na verziu a uvidíš, ako dráha vtedy vyzerala.")}</p>`;
 }
 
 /* detail trate: tvar, smer jazdy, dlzka, verzia a hlasenie prestavby */
@@ -2999,77 +3043,77 @@ function openTrack(tid){
   ${logoFor(t)?`<div style="margin:-8px 0 16px">${logoHtml(t,46)}</div>`:''}
   ${t.note?`<p class="hint" style="margin:-8px 0 6px;color:var(--ink2)">${esc(t.note)}</p>`:''}
   ${t.address?`<p class="hint" style="margin:0 0 16px">${esc(t.address)}</p>`:(t.note?'<div style="height:10px"></div>':'')}
-  <div style="margin:-10px 0 14px">${factBadge(t)}${isManager(t)?' <span class="tag new">spravuješ ju</span>':''}</div>
+  <div style="margin:-10px 0 14px">${factBadge(t)}${isManager(t)?` <span class="tag new">${$t("spravuješ ju")}</span>`:''}</div>
   <div class="card pad0" style="position:relative;overflow:hidden;margin-bottom:12px">
     <div style="height:132px;background-image:url('${bgFor(t)}');background-size:cover;background-position:center"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.1),rgba(20,20,25,.96) 86%)"></div>
-    <button class="camBtn" style="position:absolute;right:10px;top:10px" data-act="pickCover" data-a="${t.id}" aria-label="Vlastná fotka trate">
+    <button class="camBtn" style="position:absolute;right:10px;top:10px" data-act="pickCover" data-a="${t.id}" aria-label="${$ta("Vlastná fotka trate")}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="14" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/></svg></button>
   </div>
   <div class="card" style="text-align:center;padding:14px 10px 8px">
     <span style="color:var(--red);display:block">${art(t,'',240,165)}</span>
     <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:-6px">
-      ${t.shapePath?'skutočný tvar dráhy':'ilustračný tvar · skutočný ešte nie je obkreslený'}</div>
+      ${t.shapePath?$t("skutočný tvar dráhy"):$t("ilustračný tvar · skutočný ešte nie je obkreslený")}</div>
     ${isAdmin()?`<div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn ghost" data-act="openTracer" data-a="${t.id}" style="padding:10px">${t.shapePath?'Prekresliť':'Obkresliť tvar'}</button>
-      ${t.shapePath?`<button class="btn ghost" data-act="clearShape" data-a="${t.id}" style="padding:10px">Zmazať tvar</button>`:''}
+      <button class="btn ghost" data-act="openTracer" data-a="${t.id}" style="padding:10px">${t.shapePath?$t("Prekresliť"):$t("Obkresliť tvar")}</button>
+      ${t.shapePath?`<button class="btn ghost" data-act="clearShape" data-a="${t.id}" style="padding:10px">${$t("Zmazať tvar")}</button>`:''}
     </div>`:''}
   </div>
   <div class="card pad0">
-    <div class="row"><div class="main"><div class="t">Smer jazdy</div>
-      <div class="s">${lay.dir?'takto sa na tejto dráhe jazdí':'doplň ho nižšie, ak si tu jazdil'}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Smer jazdy")}</div>
+      <div class="s">${lay.dir?$t("takto sa na tejto dráhe jazdí"):$t("doplň ho nižšie, ak si tu jazdil")}</div></div>
       <div style="color:${lay.dir?'var(--red)':'var(--ink3)'};display:flex;align-items:center;gap:7px;font-size:12px;flex:none">
         ${dirIcon(lay.dir)} ${esc(dirLabel(lay.dir))}</div></div>
-    <div class="row"><div class="main"><div class="t">Dĺžka dráhy</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Dĺžka dráhy")}</div></div>
       <div class="time" style="font-size:14px">${lay.len?lay.len+' m':'—'}</div></div>
-    <div class="row"><div class="main"><div class="t">Typ</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Typ")}</div></div>
       <div class="time" style="font-size:14px">${INDOOR(t.indoor)}</div></div>
-    <div class="row"><div class="main"><div class="t">Odkiaľ chodia časy</div>
-      <div class="s">${isLive(t)?'trať posiela výsledky automaticky':'zapisuješ ich sám, foto alebo ručne'}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Odkiaľ chodia časy")}</div>
+      <div class="s">${isLive(t)?$t("trať posiela výsledky automaticky"):$t("zapisuješ ich sám, foto alebo ručne")}</div></div>
       <div style="flex:none;display:flex;align-items:center;gap:6px;font-size:12px;color:${isLive(t)?'var(--pb)':'var(--ink3)'}">
         ${isLive(t)?'<span style="width:7px;height:7px;border-radius:50%;background:var(--pb);display:block"></span>':''}${esc(FEED[t.feed])}</div></div>
-    <div class="row"><div class="main"><div class="t">Verzia dráhy</div>
-      <div class="s">${lay.ver>1?('prestavaná '+(lay.since||'')):'pôvodná konfigurácia'}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Verzia dráhy")}</div>
+      <div class="s">${lay.ver>1?(`${$tf("prestavaná {0}",lay.since||'')}`):$t("pôvodná konfigurácia")}</div></div>
       <div class="time" style="font-size:14px">v${lay.ver}</div></div>
-    <div class="row"><div class="main"><div class="t">Tvoj rekord</div>
-      <div class="s">${nJazd(mine.length)} · ${nKol(totalLaps(mine))}${old.length?' · '+old.length+' na starej dráhe':''}</div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Tvoj rekord")}</div>
+      <div class="s">${nJazd(mine.length)} · ${nKol(totalLaps(mine))}${old.length?` ${$tf("· {0} na starej dráhe",old.length)}`:''}</div></div>
       <div class="time ${best?'is-pb':''}">${best?fmt(best):'—'}</div></div>
   </div>
-  ${progressChart(mine.slice().sort(byDateAsc),'Vývoj tvojich časov')}
+  ${progressChart(mine.slice().sort(byDateAsc),$t("Vývoj tvojich časov"))}
   ${layoutTimeline(t,lay)}
   <button class="btn ghost" data-act="goHistory" data-a="${t.id}">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
-    Všetky jazdy na tejto trati</button>
+    ${$t("Všetky jazdy na tejto trati")}</button>
   <div style="height:8px"></div>
   <button class="btn ghost" data-act="editFacts" data-a="${t.id}">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/></svg>
-    Opraviť údaje o trati</button>
+    ${$t("Opraviť údaje o trati")}</button>
   <div style="height:8px"></div>
   <button class="btn ghost" data-act="reportChange" data-a="${t.id}" data-b="${lay.id}">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8.5v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
-    Dráha sa zmenila</button>
+    ${$t("Dráha sa zmenila")}</button>
   <div style="height:8px"></div>
-  <button class="btn ghost" data-act="pickCover" data-a="${t.id}">${t.photo?'Zmeniť fotku trate':'Pridať fotku trate'}</button>
-  ${t.photo?`<button class="linkbtn" data-act="clearCover" data-a="${t.id}" style="text-align:center;width:100%">Odstrániť fotku</button>`:''}
+  <button class="btn ghost" data-act="pickCover" data-a="${t.id}">${t.photo?$t("Zmeniť fotku trate"):$t("Pridať fotku trate")}</button>
+  ${t.photo?`<button class="linkbtn" data-act="clearCover" data-a="${t.id}" style="text-align:center;width:100%">${$t("Odstrániť fotku")}</button>`:''}
   ${isAdmin()?`<div style="height:8px"></div>
-  <button class="btn ghost" data-act="pickLogo" data-a="${t.id}">${logoFor(t)?'Zmeniť logo trate':'Pridať logo trate'}</button>
-  ${logoFor(t)?`<button class="linkbtn" data-act="clearLogo" data-a="${t.id}" style="text-align:center;width:100%">Odstrániť logo</button>`:''}`:''}
+  <button class="btn ghost" data-act="pickLogo" data-a="${t.id}">${logoFor(t)?$t("Zmeniť logo trate"):$t("Pridať logo trate")}</button>
+  ${logoFor(t)?`<button class="linkbtn" data-act="clearLogo" data-a="${t.id}" style="text-align:center;width:100%">${$t("Odstrániť logo")}</button>`:''}`:''}
   <div style="height:8px"></div>
   ${canConnectFeed(t) ? `<button class="btn ${isLive(t)?'ghost':'primary'}" data-act="toggleFeed" data-a="${t.id}">
        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h3l2.5-6 3 12 2.5-6h3"/></svg>
-       ${isLive(t)?'Odpojiť časomieru':'Pripojiť časomieru trate'}</button><div style="height:8px"></div>`:''}
+       ${isLive(t)?$t("Odpojiť časomieru"):$t("Pripojiť časomieru trate")}</button><div style="height:8px"></div>`:''}
   ${isManager(t)
-    ? `<button class="btn ghost" data-act="releaseTrack" data-a="${t.id}">Vzdať sa správcovstva</button>`
+    ? `<button class="btn ghost" data-act="releaseTrack" data-a="${t.id}">${$t("Vzdať sa správcovstva")}</button>`
     : hasManager(t)
-      ? `<div class="banner"><b>Trať má správcu.</b> Oficiálne údaje a prestavbu mení len prevádzkovateľ.</div>`
-      : `<button class="btn primary" data-act="claimTrack" data-a="${t.id}">Som prevádzkovateľ, prevziať trať</button>`}
+      ? `<div class="banner"><b>${$t("Trať má správcu.")}</b> ${$t("Oficiálne údaje a prestavbu mení len prevádzkovateľ.")}</div>`
+      : `<button class="btn primary" data-act="claimTrack" data-a="${t.id}">${$t("Som prevádzkovateľ, prevziať trať")}</button>`}
   <div class="card" style="margin-top:14px">
-    <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:10px">Kto čo smie</div>
-    <div class="quest"><div class="q"><div class="qt">Zapísať vlastný čas</div><div class="qs">ktorýkoľvek jazdec</div></div></div>
-    <div class="quest"><div class="q"><div class="qt">Založiť trať ako miesto</div><div class="qs">jazdec, ale zostane neoverená</div></div></div>
-    <div class="quest"><div class="q"><div class="qt">Oficiálne údaje o dráhe</div><div class="qs">${hasManager(t)?'len prevádzkovateľ':'zatiaľ dopĺňajú jazdci, prevádzkovateľ ich prepíše'}</div></div></div>
-    <div class="quest"><div class="q"><div class="qt">Potvrdiť prestavbu</div><div class="qs">${hasManager(t)?'len prevádzkovateľ':'zhoda troch jazdcov'}</div></div></div>
-    <div class="quest"><div class="q"><div class="qt">Oficiálny rebríček trate</div><div class="qs">${isOfficial(t)?'áno, trať je overená':'nie, zatiaľ len osobné časy'}</div></div></div>
+    <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:10px">${$t("Kto čo smie")}</div>
+    <div class="quest"><div class="q"><div class="qt">${$t("Zapísať vlastný čas")}</div><div class="qs">${$t("ktorýkoľvek jazdec")}</div></div></div>
+    <div class="quest"><div class="q"><div class="qt">${$t("Založiť trať ako miesto")}</div><div class="qs">${$t("jazdec, ale zostane neoverená")}</div></div></div>
+    <div class="quest"><div class="q"><div class="qt">${$t("Oficiálne údaje o dráhe")}</div><div class="qs">${hasManager(t)?$t("len prevádzkovateľ"):$t("zatiaľ dopĺňajú jazdci, prevádzkovateľ ich prepíše")}</div></div></div>
+    <div class="quest"><div class="q"><div class="qt">${$t("Potvrdiť prestavbu")}</div><div class="qs">${hasManager(t)?$t("len prevádzkovateľ"):$t("zhoda troch jazdcov")}</div></div></div>
+    <div class="quest"><div class="q"><div class="qt">${$t("Oficiálny rebríček trate")}</div><div class="qs">${isOfficial(t)?$t("áno, trať je overená"):$t("nie, zatiaľ len osobné časy")}</div></div></div>
   </div>`);
 }
 
@@ -3080,20 +3124,21 @@ function render(){
 
  $('#hName').textContent=u.name;
  $('#pName').textContent=u.name;
+ { const ls=$('#langSel'); if(ls&&!ls.dataset.ok){ ls.innerHTML=langOptions(); ls.dataset.ok='1' } }
  try{ supRender() }catch(e){ console.warn('podpora',e) }
  const pm=$('#pMail'); pm.textContent=u.mail||''; pm.style.display=u.mail?'':'none';
  { const tk=fbTok||fbLoadTok(), uid=u.uid||(tk&&tk.uid)||'';
-   $('#pUid').textContent=uid||'vznikne pri prvom tíme alebo po stlačení tlačidla';
-   $('#pUidBtn').textContent=uid?'kopírovať':'vytvoriť'; }
+   $('#pUid').textContent=uid||$t("vznikne pri prvom tíme alebo po stlačení tlačidla");
+   $('#pUidBtn').textContent=uid?$t("kopírovať"):$t("vytvoriť"); }
  $('#syncHint').textContent=syncText(); $('#syncBtn').style.display=(cloudOn()&&!isLinked())?'':'none';
  $('#syncBtnFb').style.display=(facebookOn()&&!isLinked())?'':'none';
- { const g=isLinked(); $('#pProv').textContent=isFacebook()?'Facebook':isGoogle()?'Google':'Bez účtu';
-   const pb=$('#pProvBtn'); pb.textContent=g?'odhlásiť':'prihlásiť cez Google'; pb.style.display=cloudOn()?'':'none'; }
+ { const g=isLinked(); $('#pProv').textContent=isFacebook()?'Facebook':isGoogle()?'Google':$t("Bez účtu");
+   const pb=$('#pProvBtn'); pb.textContent=g?$t("odhlásiť"):$t("prihlásiť cez Google"); pb.style.display=cloudOn()?'':'none'; }
  $('#pAliases').textContent=u.aliases.length?u.aliases.join(', '):'—';
- $('#hLevel').textContent='Level '+lvl+' · '+LEVELS[lvl-1];
+ $('#hLevel').textContent=$tf("Level {0} · {1}",lvl,LEVELS[lvl-1]);
  $('#hElo').textContent=u.elo;
  $('#hGhost').textContent=lvl;
- $('#streakChip').innerHTML='séria <b>'+u.streak+'</b>';
+ $('#streakChip').innerHTML=`${$t("séria")} <b>${u.streak}</b>`;
 
  $('#avatarBox').innerHTML = (u.photo
     ? `<img src="${u.photo}" alt="">`
@@ -3102,7 +3147,7 @@ function render(){
 
  const inLvl=u.xp-levelFloor(lvl), need=500;
  $('#xpNow').textContent=u.xp+' XP';
- $('#xpNext').textContent= lvl>=LEVELS.length ? 'najvyšší level' : (need-inLvl)+' XP do levelu '+(lvl+1);
+ $('#xpNext').textContent= lvl>=LEVELS.length ? $t("najvyšší level") : `${$tf("{0} XP do levelu {1}",need-inLvl,lvl+1)}`;
  $('#xpFill').style.width=Math.min(100,inLvl/need*100)+'%';
 
  const nR=S.sessions.length, nT=new Set(S.sessions.map(s=>s.trackId)).size;
@@ -3113,22 +3158,22 @@ function render(){
  renderHero();
 
  $('#trackCta').innerHTML =
-   (isAdmin()?'':`<div class="banner"><b>Trať tu chýba?</b> Založ ju — kdekoľvek na svete. Hneď si na nej vieš zapisovať časy. Zostane neoverená, kým ju nepotvrdíme alebo si ju neprevezme prevádzkovateľ.</div>`)
+   (isAdmin()?'':`<div class="banner"><b>${$t("Trať tu chýba?")}</b> ${$t("Založ ju — kdekoľvek na svete. Hneď si na nej vieš zapisovať časy. Zostane neoverená, kým ju nepotvrdíme alebo si ju neprevezme prevádzkovateľ.")}</div>`)
    + `<button class="btn ${isAdmin()?'primary':'ghost'}" data-act="openNewTrack">
        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-       Pridať trať kdekoľvek na svete</button>`;
+       ${$t("Pridať trať kdekoľvek na svete")}</button>`;
 
  const live=liveTracks();
  $('#feedCard').innerHTML = live.length
   ? `<div class="card" style="border-color:rgba(19,226,123,.28);background:linear-gradient(160deg,rgba(19,226,123,.07),transparent);margin-bottom:10px">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="width:9px;height:9px;border-radius:50%;background:var(--pb);flex:none;box-shadow:0 0 12px rgba(19,226,123,.8)"></span>
-        <div style="flex:1"><div style="font-weight:700;font-size:14.5px">Časy chodia samé</div>
-        <div class="s" style="color:var(--ink3);font-size:12px">${live.map(t=>esc(t.name)).join(', ')} ${pl(live.length,'posiela','posielajú','posiela')} výsledky priamo do Hotlapu</div></div>
+        <div style="flex:1"><div style="font-weight:700;font-size:14.5px">${$t("Časy chodia samé")}</div>
+        <div class="s" style="color:var(--ink3);font-size:12px">${$tf("{0} {1} výsledky priamo do Hotlapu",live.map(t=>esc(t.name)).join(', '),pl(live.length,'posiela','posielajú','posiela'))}</div></div>
       </div></div>`
   : `<div class="card" style="margin-bottom:10px">
-      <div style="font-weight:700;font-size:14.5px;margin-bottom:3px">Zatiaľ žiadna trať neposiela časy</div>
-      <div class="hint" style="margin:0">Kým trať nie je pripojená, zapisuješ čas sám — odfotením výsledkovej listiny alebo ručne. Keď sa trať pripojí, prestaneš zapisovať úplne.</div>
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:3px">${$t("Zatiaľ žiadna trať neposiela časy")}</div>
+      <div class="hint" style="margin:0">${$t("Kým trať nie je pripojená, zapisuješ čas sám — odfotením výsledkovej listiny alebo ručne. Keď sa trať pripojí, prestaneš zapisovať úplne.")}</div>
      </div>`;
  $('#addBtn').className = live.length?'btn ghost':'btn primary';
 
@@ -3153,20 +3198,20 @@ function render(){
 
  const tracksDone=new Set(S.sessions.map(s=>s.trackId)).size;
  const q=[
-  {t:'Zapíš jazdu tento týždeň',s:u.lastWeek===weekKey(today())?'splnené':'nesplnené',x:50},
-  {t:'Prekonaj vlastný rekord',s:S.sessions.slice(0,3).some(s=>s.isPB)?'splnené':'nesplnené',x:100},
-  {t:'Jazdi na trati, kde si ešte nebol',s:nTrat(tracksDone)+' '+zo(S.tracks.length)+' '+S.tracks.length,x:150}
+  {t:$t("Zapíš jazdu tento týždeň"),s:u.lastWeek===weekKey(today())?$t("splnené"):$t("nesplnené"),x:50},
+  {t:$t("Prekonaj vlastný rekord"),s:S.sessions.slice(0,3).some(s=>s.isPB)?$t("splnené"):$t("nesplnené"),x:100},
+  {t:$t("Jazdi na trati, kde si ešte nebol"),s:LANG==='sk'?nTrat(tracksDone)+' '+zo(S.tracks.length)+' '+S.tracks.length:$tf("{0} z {1}",nTrat(tracksDone),S.tracks.length),x:150}
  ];
- $('#quests').innerHTML=q.map(i=>`<div class="quest"><div class="q"><div class="qt">${i.t}</div><div class="qs">${i.s}</div></div><div class="qx">+${i.x} XP</div></div>`).join('');
+ $('#quests').innerHTML=q.map(i=>`<div class="quest"><div class="q"><div class="qt">${i.t}</div><div class="qs">${i.s}</div></div><div class="qx">${$tf("+{0} XP",i.x)}</div></div>`).join('');
 
  $('#recent').innerHTML = S.sessions.length ? S.sessions.slice(0,6).map(s=>{
    const t=trackById(s.trackId), arch=isArchived(s);
    return `<div class="row rowlink" data-act="openRide" data-a="${esc(s.id)}" role="button" tabindex="0">
      <span style="color:var(--red);flex:none;opacity:.8">${art(t,'trackmini')}</span>
-     <div class="main"><div class="t">${esc(t?t.name:'—')}${isCurrentBest(s)?' <span class="tag pb">rekord</span>':''}${arch?' <span class="tag un">stará dráha</span>':''}</div>
-     <div class="s">${t?cc(t.country):''}${s.date}${s.laps?' · '+nKol(s.laps):''} · +${s.xp} XP</div></div>
+     <div class="main"><div class="t">${esc(t?t.name:'—')}${isCurrentBest(s)?` <span class="tag pb">${$t("rekord")}</span>`:''}${arch?` <span class="tag un">${$t("stará dráha")}</span>`:''}</div>
+     <div class="s">${$tf("{0}{1}{2} · +{3} XP",t?cc(t.country):'',s.date,s.laps?' · '+nKol(s.laps):'',s.xp)}</div></div>
      <div class="time ${isCurrentBest(s)?'is-pb':''}" ${arch?'style="opacity:.45"':''}>${fmt(s.bestMs)}</div></div>`;
- }).join('') : `<div class="empty">Zatiaľ žiadna jazda.<br>Zapíš prvú a začni zbierať skóre.</div>`;
+ }).join('') : `<div class="empty">${$t("Zatiaľ žiadna jazda.")}<br>${$t("Zapíš prvú a začni zbierať skóre.")}</div>`;
 
  const adm=isAdmin();
  $('#admH').style.display = adm?'':'none';
@@ -3175,20 +3220,20 @@ function render(){
    const open=openRequests().length;
    $('#admCard').innerHTML=`
     <div class="row rowlink" data-act="adminPanel" role="button" tabindex="0">
-      <div class="main"><div class="t">Žiadosti od jazdcov</div>
-        <div class="s">${open?'čakajú na vybavenie':'nič nové'}</div></div>
+      <div class="main"><div class="t">${$t("Žiadosti od jazdcov")}</div>
+        <div class="s">${open?$t("čakajú na vybavenie"):$t("nič nové")}</div></div>
       ${open?`<span class="tag new">${open}</span>`:'<span class="tag un">0</span>'}
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>
     <div class="row rowlink" data-act="openNewTrack" role="button" tabindex="0">
-      <div class="main"><div class="t">Pridať trať</div>
-        <div class="s">${nTrat(S.tracks.length)} v Hotlape · ${S.tracks.filter(x=>x.shapePath).length} ${pl(S.tracks.filter(x=>x.shapePath).length,'obkreslená','obkreslené','obkreslených')}</div></div>
+      <div class="main"><div class="t">${$t("Pridať trať")}</div>
+        <div class="s">${$tf("{0} v Hotlape · {1} {2}",nTrat(S.tracks.length),S.tracks.filter(x=>x.shapePath).length,pl(S.tracks.filter(x=>x.shapePath).length,'obkreslená','obkreslené','obkreslených'))}</div></div>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>
-    <div class="row"><div class="main"><div class="t">Trate v databáze</div><div class="s" id="admTracks">${esc(tracksText())}</div></div></div>
+    <div class="row"><div class="main"><div class="t">${$t("Trate v databáze")}</div><div class="s" id="admTracks">${esc(tracksText())}</div></div></div>
     <div class="row rowlink" data-act="adminTeams" role="button" tabindex="0">
-      <div class="main"><div class="t">Tímy</div><div class="s">zoznam, členovia, mazanie</div></div>
+      <div class="main"><div class="t">${$t("Tímy")}</div><div class="s">${$t("zoznam, členovia, mazanie")}</div></div>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>
     <div class="row rowlink" data-act="adminRiders" role="button" tabindex="0">
-      <div class="main"><div class="t">Jazdci</div><div class="s">zoznam účtov, mazanie</div></div>
+      <div class="main"><div class="t">${$t("Jazdci")}</div><div class="s">${$t("zoznam účtov, mazanie")}</div></div>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>`;
  }
 
@@ -3207,8 +3252,8 @@ function render(){
      ${thumb}
      <div class="main"><div class="t">${esc(t.name)}</div>
      ${logoFor(t)?`<div style="margin:5px 0 4px">${logoHtml(t,20)}</div>`:''}
-     <div class="s" style="margin:3px 0">${factBadge(t)}${isLive(t)?' <span class="tag ok">časy chodia samé</span>':''}</div>
-     <div class="s">${cc(t.country)}${esc(t.city)} · ${INDOOR(t.indoor)} · ${nJazd(mine.length)}${lay.ver>1?' · <span class="is-red">prestavaná</span>':''}</div>
+     <div class="s" style="margin:3px 0">${factBadge(t)}${isLive(t)?` <span class="tag ok">${$t("časy chodia samé")}</span>`:''}</div>
+     <div class="s">${cc(t.country)}${esc(t.city)} · ${INDOOR(t.indoor)} · ${nJazd(mine.length)}${lay.ver>1?` · <span class="is-red">${$t("prestavaná")}</span>`:''}</div>
      <div class="s">${dirIcon(lay.dir)} ${esc(dirLabel(lay.dir))}${lay.len?' · '+lay.len+' m':''}</div></div>
      <div class="time ${best?'is-pb':''}" style="font-size:14px">${best?fmt(best):'—'}</div>
      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg>
@@ -3227,23 +3272,23 @@ function myOverallBest(){
  const t=trackById(b.trackId);
  return {ms:b.bestMs,at:t?t.name:'—'};
 }
-const GLOBAL_NOTE='Celkové poradie je podľa bodov, lebo čas kola sa medzi traťami porovnať nedá — 40 sekúnd v krátkej hale nie je to isté čo 40 sekúnd na dlhom okruhu. Najlepší čas je preto pri každom jazdcovi uvedený aj s traťou, kde padol.';
+const GLOBAL_NOTE=$t("Celkové poradie je podľa bodov, lebo čas kola sa medzi traťami porovnať nedá — 40 sekúnd v krátkej hale nie je to isté čo 40 sekúnd na dlhom okruhu. Najlepší čas je preto pri každom jazdcovi uvedený aj s traťou, kde padol.");
 
 function renderTeam(){
  const t=myTeam();
  if(!t){
    $('#paneTeam').innerHTML=`
     <div class="card">
-      <div style="font-weight:700;font-size:16px;margin-bottom:4px">Jazdiť s kamarátmi</div>
-      <p class="hint" style="margin:0 0 14px">Tím je skupina 2 až 8 jazdcov. Vidíte si navzájom časy, máte spoločný rekord na každej trati a môžete vyzvať iný tím na súboj.</p>
-      <label>Názov tímu</label>
-      <input id="tmName" class="field" placeholder="napr. Nedeľní hrdinovia" maxlength="24">
-      <button class="btn primary" data-act="doCreateTeam">Založiť tím</button>
-      <div class="or">alebo sa pridaj k existujúcemu</div>
-      <label>Kód tímu</label>
-      <input id="tmCode" class="field mono" placeholder="5 znakov" maxlength="5" style="text-transform:uppercase">
-      <button class="btn ghost" data-act="doJoinTeam">Pripojiť sa</button>
-      <p class="hint" style="margin-top:10px">Kód funguje aj z iného telefónu — pošli ho kamarátovi a zadá ho sem.</p>
+      <div style="font-weight:700;font-size:16px;margin-bottom:4px">${$t("Jazdiť s kamarátmi")}</div>
+      <p class="hint" style="margin:0 0 14px">${$t("Tím je skupina 2 až 8 jazdcov. Vidíte si navzájom časy, máte spoločný rekord na každej trati a môžete vyzvať iný tím na súboj.")}</p>
+      <label>${$t("Názov tímu")}</label>
+      <input id="tmName" class="field" placeholder="${$ta("napr. Nedeľní hrdinovia")}" maxlength="24">
+      <button class="btn primary" data-act="doCreateTeam">${$t("Založiť tím")}</button>
+      <div class="or">${$t("alebo sa pridaj k existujúcemu")}</div>
+      <label>${$t("Kód tímu")}</label>
+      <input id="tmCode" class="field mono" placeholder="${$ta("5 znakov")}" maxlength="5" style="text-transform:uppercase">
+      <button class="btn ghost" data-act="doJoinTeam">${$t("Pripojiť sa")}</button>
+      <p class="hint" style="margin-top:10px">${$t("Kód funguje aj z iného telefónu — pošli ho kamarátovi a zadá ho sem.")}</p>
     </div>`;
    return;
  }
@@ -3266,83 +3311,83 @@ function renderTeam(){
     <div class="row1">
       <div style="min-width:0;flex:1">
         <div class="dname">${esc(t.name)}</div>
-        <div class="dsub">${t.members.length} ${pl(t.members.length,'jazdec','jazdci','jazdcov')} · kód <b class="mono" style="color:var(--red)">${esc(t.code)}</b></div>
+        <div class="dsub">${$tf("{0} {1} · kód",t.members.length,pl(t.members.length,'jazdec','jazdci','jazdcov'))} <b class="mono" style="color:var(--red)">${esc(t.code)}</b></div>
       </div>
     </div>
-    <p class="hint" style="margin:12px 0 0">${stary ? 'Tento tím vznikol ešte predtým, než mal Hotlap spoločnú databázu, takže existuje len v tomto prehliadači a nikto sa k nemu nepripojí.' : 'Pošli kód kamarátovi, zadá ho pri pripojení k tímu.'}</p>
-    ${stary ? `<button class="btn primary" data-act="znovaTim" style="width:100%;margin-top:12px">Založiť tím znova, nech funguje</button>` : ''}
+    <p class="hint" style="margin:12px 0 0">${stary ? $t("Tento tím vznikol ešte predtým, než mal Hotlap spoločnú databázu, takže existuje len v tomto prehliadači a nikto sa k nemu nepripojí.") : $t("Pošli kód kamarátovi, zadá ho pri pripojení k tímu.")}</p>
+    ${stary ? `<button class="btn primary" data-act="znovaTim" style="width:100%;margin-top:12px">${$t("Založiť tím znova, nech funguje")}</button>` : ''}
   </div>
 
-  <h2>Kto je najrýchlejší</h2>
+  <h2>${$t("Kto je najrýchlejší")}</h2>
   <div class="card pad0">${perMember.map((m,i)=>`
     <div class="row">
       <div class="pos ${i===0?'p1':''}">${i+1}</div>
-      <div class="main"><div class="t">${esc(m.n)}${m.ja?' <span class="tag new">ty</span>':''}</div>
+      <div class="main"><div class="t">${esc(m.n)}${m.ja?` <span class="tag new">${$t("ty")}</span>`:''}</div>
         <div class="s">${nJazd(m.rides)}</div></div>
       <div class="time ${i===0?'is-pb':''}">${m.best?fmt(m.best):'—'}</div></div>`).join('')}</div>
-  <p class="hint">Členov tímu vidíš naživo z databázy. Časy sa zatiaľ ukladajú v prehliadači každého jazdca, takže v tomto zozname vidíš len svoje — spoločné budú hneď v ďalšom kroku.</p>
+  <p class="hint">${$t("Členov tímu vidíš naživo z databázy. Časy sa zatiaľ ukladajú v prehliadači každého jazdca, takže v tomto zozname vidíš len svoje — spoločné budú hneď v ďalšom kroku.")}</p>
 
-  ${tracks.length?`<h2>Najrýchlejšia motokára</h2>${tracks.map(tid=>{
+  ${tracks.length?`<h2>${$t("Najrýchlejšia motokára")}</h2>${tracks.map(tid=>{
     const t2=trackById(tid), ks=kartStats(tid);
     if(!ks.length) return '';
     return `<div class="card pad0" style="margin-bottom:10px">
       <div class="monthrow">${esc(t2?t2.name:'—')}</div>
       ${ks.slice(0,4).map((k,i)=>`<div class="row">
         <div class="pos ${i===0?'p1':''}">${esc(k.kart)}</div>
-        <div class="main"><div class="t">Motokára ${esc(k.kart)}</div><div class="s">${nJazd(k.n)}</div></div>
+        <div class="main"><div class="t">${$tf("Motokára {0}",esc(k.kart))}</div><div class="s">${nJazd(k.n)}</div></div>
         <div class="time ${i===0?'is-pb':''}">${fmt(k.ms)}</div></div>`).join('')}</div>`;
   }).join('')}
-  <p class="hint" style="margin-top:-2px">Zapisuj číslo motokáry pri jazde a uvidíš, ktorá na trati naozaj ide.</p>`
-  :`<h2>Najrýchlejšia motokára</h2><div class="card"><p class="hint" style="margin:0">Pri zapisovaní jazdy vyplň číslo motokáry. Po niekoľkých jazdách uvidíš, ktoré motokáry na trati idú a ktoré nie.</p></div>`}
+  <p class="hint" style="margin-top:-2px">${$t("Zapisuj číslo motokáry pri jazde a uvidíš, ktorá na trati naozaj ide.")}</p>`
+  :`<h2>${$t("Najrýchlejšia motokára")}</h2><div class="card"><p class="hint" style="margin:0">${$t("Pri zapisovaní jazdy vyplň číslo motokáry. Po niekoľkých jazdách uvidíš, ktoré motokáry na trati idú a ktoré nie.")}</p></div>`}
 
-  <h2>Súboj tím proti tímu <a data-act="openNewDuel">Vyzvať →</a></h2>
+  <h2>${$t("Súboj tím proti tímu")} <a data-act="openNewDuel">${$t("Vyzvať →")}</a></h2>
   <div id="duelList">${duels.length?duels.map(d=>duelCard(d)).join(''):`
-    <div class="card"><p class="hint" style="margin:0">Zatiaľ žiadny súboj. Vyzvi iný tím na jednu trať alebo na všetky naraz.</p></div>`}</div>
+    <div class="card"><p class="hint" style="margin:0">${$t("Zatiaľ žiadny súboj. Vyzvi iný tím na jednu trať alebo na všetky naraz.")}</p></div>`}</div>
 
   <div class="card" style="margin-top:12px">
-    <button class="btn ghost" data-act="doLeaveTeam">Opustiť tím</button>
+    <button class="btn ghost" data-act="doLeaveTeam">${$t("Opustiť tím")}</button>
   </div>`;
 }
 async function doCreateTeam(){
  const n=($('#tmName').value||'').trim();
  if(!n){ $('#tmName').style.borderColor='var(--red)'; return }
  if(!cloudOn()){ createTeam(n); render(); return }
- const b=$('[data-act="doCreateTeam"]'); if(b){b.disabled=true;b.textContent='Zakladám…'}
+ const b=$('[data-act="doCreateTeam"]'); if(b){b.disabled=true;b.textContent=$t("Zakladám…")}
  try{ mirrorTeam(await cloudCreateTeam(n)); render() }
- catch(e){ alert(cloudChyba(e)); if(b){b.disabled=false;b.textContent='Založiť tím'} }
+ catch(e){ alert(cloudChyba(e)); if(b){b.disabled=false;b.textContent=$t("Založiť tím")} }
 }
 async function doJoinTeam(){
  if(cloudOn()){
-   const b=$('[data-act="doJoinTeam"]'); if(b){b.disabled=true;b.textContent='Pripájam…'}
+   const b=$('[data-act="doJoinTeam"]'); if(b){b.disabled=true;b.textContent=$t("Pripájam…")}
    try{
      const r=await cloudJoinTeam($('#tmCode').value);
-     if(r==='nenajdeny'){ alert('Tím s týmto kódom neexistuje. Skontroluj, či si kód prepísal presne — päť znakov, veľké písmená.'); }
-     else if(r==='plny'){ alert('Tím je plný, má už 8 jazdcov.'); }
+     if(r==='nenajdeny'){ alert($t("Tím s týmto kódom neexistuje. Skontroluj, či si kód prepísal presne — päť znakov, veľké písmená.")); }
+     else if(r==='plny'){ alert($t("Tím je plný, má už 8 jazdcov.")); }
      else { mirrorTeam(r); render(); return }
    }catch(e){ alert(cloudChyba(e)) }
-   if(b){b.disabled=false;b.textContent='Pripojiť sa'}
+   if(b){b.disabled=false;b.textContent=$t("Pripojiť sa")}
    return;
  }
  const r=joinTeam($('#tmCode').value);
- if(r==='nenajdeny'){ alert('Tím s týmto kódom neexistuje. Skontroluj, či si kód prepísal presne.'); return }
- if(r==='plny'){ alert('Tím je plný, má už 8 jazdcov.'); return }
+ if(r==='nenajdeny'){ alert($t("Tím s týmto kódom neexistuje. Skontroluj, či si kód prepísal presne.")); return }
+ if(r==='plny'){ alert($t("Tím je plný, má už 8 jazdcov.")); return }
  render();
 }
 async function znovaTim(){
  const t=myTeam(); if(!t) return;
- const b=$('[data-act="znovaTim"]'); if(b){b.disabled=true;b.textContent='Zakladám…'}
+ const b=$('[data-act="znovaTim"]'); if(b){b.disabled=true;b.textContent=$t("Zakladám…")}
  try{
    const novy=await cloudCreateTeam(t.name);
    mirrorTeam(novy);
    render();
-   alert('Hotovo. Tím má nový kód '+novy.code+' a ten už funguje aj z iného telefónu.');
+   alert(`${$tf("Hotovo. Tím má nový kód {0} a ten už funguje aj z iného telefónu.",novy.code)}`);
  }catch(e){
    alert(cloudChyba(e));
-   if(b){b.disabled=false;b.textContent='Založiť tím znova, nech funguje'}
+   if(b){b.disabled=false;b.textContent=$t("Založiť tím znova, nech funguje")}
  }
 }
 async function doLeaveTeam(){
- if(!confirm('Naozaj chceš opustiť tím?')) return;
+ if(!confirm($t("Naozaj chceš opustiť tím?"))) return;
  if(!cloudOn()){ leaveTeam(); render(); return }
  try{ await cloudLeaveTeam(); mirrorTeam(null); render() }
  catch(e){ alert(cloudChyba(e)) }
@@ -3360,18 +3405,18 @@ function duelCard(d){
  const lead = (myScore!==null&&opScore!==null) ? (myScore<opScore?'vedieš':myScore>opScore?'prehrávaš':'remíza') : null;
  const tr = d.trackId?trackById(d.trackId):null;
  return `<div class="card pad0" style="margin-bottom:10px">
-   <div class="monthrow">${live?'<span class="is-pb">prebieha</span>':done?'ukončený':'začne '+esc(d.from)} · ${tr?esc(tr.name):'všetky trate'} · do ${esc(d.to)}</div>
+   <div class="monthrow">${$tf("{0} · {1} · do {2}",live?`<span class="is-pb">${$t("prebieha")}</span>`:done?$t("ukončený"):`${$tf("začne {0}",esc(d.from))}`,tr?esc(tr.name):$t("všetky trate"),esc(d.to))}</div>
    <div class="row">
      <div class="main"><div class="t">${esc(myTeamN.name)}${mineIsA?'':''}</div>
-       <div class="s">${r.n?nJazd(mineIsA?r.ridersA:r.ridersB)+' sa ráta '+r.n:'zatiaľ bez času'}</div></div>
+       <div class="s">${r.n?`${$tf("{0} sa ráta {1}",nJazd(mineIsA?r.ridersA:r.ridersB),r.n)}`:$t("zatiaľ bez času")}</div></div>
      <div class="time ${lead==='vedieš'?'is-pb':''}">${myScore!==null?myScore.toFixed(3):'—'}</div></div>
    <div class="row">
      <div class="main"><div class="t">${esc(opTeam.name)}</div>
-       <div class="s">${r.n?nJazd(mineIsA?r.ridersB:r.ridersA)+' sa ráta '+r.n:'zatiaľ bez času'}</div></div>
+       <div class="s">${r.n?`${$tf("{0} sa ráta {1}",nJazd(mineIsA?r.ridersB:r.ridersA),r.n)}`:$t("zatiaľ bez času")}</div></div>
      <div class="time ${lead==='prehrávaš'?'is-red':''}">${opScore!==null?opScore.toFixed(3):'—'}</div></div>
-   ${lead?`<div class="row"><div class="main"><div class="t ${lead==='vedieš'?'is-pb':lead==='prehrávaš'?'is-red':''}">${done?(lead==='vedieš'?'Vyhrali ste':lead==='prehrávaš'?'Prehrali ste':'Remíza'):(lead==='vedieš'?'Vediete':lead==='prehrávaš'?'Prehrávate':'Remíza')}</div>
-     <div class="s">nižšie číslo vyhráva · 1.000 = najrýchlejší čas súboja</div></div></div>`:''}
-   <div class="row"><button class="tag un" data-act="duelRules" data-a="${d.id}" style="margin-left:auto">ako sa to počíta</button></div>
+   ${lead?`<div class="row"><div class="main"><div class="t ${lead==='vedieš'?'is-pb':lead==='prehrávaš'?'is-red':''}">${done?(lead==='vedieš'?$t("Vyhrali ste"):lead==='prehrávaš'?$t("Prehrali ste"):$t("Remíza")):(lead==='vedieš'?$t("Vediete"):lead==='prehrávaš'?$t("Prehrávate"):$t("Remíza"))}</div>
+     <div class="s">${$t("nižšie číslo vyhráva · 1.000 = najrýchlejší čas súboja")}</div></div></div>`:''}
+   <div class="row"><button class="tag un" data-act="duelRules" data-a="${d.id}" style="margin-left:auto">${$t("ako sa to počíta")}</button></div>
  </div>`;
 }
 function duelRules(id){
@@ -3379,43 +3424,43 @@ function duelRules(id){
  const r=duelResult(d); if(!r) return;
  const rows=Object.entries(r.R).sort((a,b)=>a[1].ratio-b[1].ratio);
  openSheet(`
-  <h3>Ako sa súboj počíta</h3><p class="sub">${esc(r.A.name)} proti ${esc(r.B.name)}</p>
-  <p class="hint" style="margin-top:0;margin-bottom:14px">Časy z rôznych tratí sa porovnať nedajú, preto sa neporovnávajú sekundy, ale <b style="color:var(--ink2)">odstup od najrýchlejšieho</b>. Na každej dráhe a triede sa nájde najrýchlejší čas súboja, ten dostane 1.000, a každý ďalistek sa k nemu pomerom.</p>
+  <h3>${$t("Ako sa súboj počíta")}</h3><p class="sub">${$tf("{0} proti {1}",esc(r.A.name),esc(r.B.name))}</p>
+  <p class="hint" style="margin-top:0;margin-bottom:14px">${$t("Časy z rôznych tratí sa porovnať nedajú, preto sa neporovnávajú sekundy, ale")} <b style="color:var(--ink2)">${$t("odstup od najrýchlejšieho")}</b>${$t(". Na každej dráhe a triede sa nájde najrýchlejší čas súboja, ten dostane 1.000, a každý ďalší sa s ním porovná pomerom.")}</p>
   <div class="steps">
-    <div>Z každého jazdca sa berie jeho najlepší pomer, nie všetky jazdy.</div>
-    <div>Skore tímu je priemer pomerov jeho jazdcov.</div>
-    <div>Ráta sa toľko jazdcov, koľko ich nastúpilo za menší tím — teraz ${r.n||0}. Väčší tím teda nevyhrá počtom ľudí.</div>
-    <div>Nižšie číslo vyhráva. 1.080 znamená o 8 % pomalší než najrýchlejší čas súboja.</div>
+    <div>${$t("Z každého jazdca sa berie jeho najlepší pomer, nie všetky jazdy.")}</div>
+    <div>${$t("Skóre tímu je priemer pomerov jeho jazdcov.")}</div>
+    <div>${$tf("Ráta sa toľko jazdcov, koľko ich nastúpilo za menší tím — teraz {0}. Väčší tím teda nevyhrá počtom ľudí.",r.n||0)}</div>
+    <div>${$t("Nižšie číslo vyhráva. 1.080 znamená o 8 % pomalší než najrýchlejší čas súboja.")}</div>
   </div>
-  ${rows.length?`<h2 style="margin-top:18px">Jazdci v súboji</h2>
+  ${rows.length?`<h2 style="margin-top:18px">${$t("Jazdci v súboji")}</h2>
   <div class="card pad0">${rows.map(([n,v],i)=>`<div class="row">
     <div class="pos ${i===0?'p1':''}">${i+1}</div>
-    <div class="main"><div class="t">${esc(n)}${n===S.user.name?' <span class="tag new">ty</span>':''}</div>
-      <div class="s">${v.ride?fmt(v.ride.bestMs)+' · '+esc((trackById(v.ride.trackId)||{}).name||'')+(v.ride.kart?' · motokára '+esc(v.ride.kart):''):'ukážkový súper'}</div></div>
+    <div class="main"><div class="t">${esc(n)}${n===S.user.name?` <span class="tag new">${$t("ty")}</span>`:''}</div>
+      <div class="s">${v.ride?fmt(v.ride.bestMs)+' · '+esc((trackById(v.ride.trackId)||{}).name||'')+(v.ride.kart?` ${$tf("· motokára {0}",esc(v.ride.kart))}`:''):$t("ukážkový súper")}</div></div>
     <div class="time ${i===0?'is-pb':''}" style="font-size:15px">${v.ratio.toFixed(3)}</div></div>`).join('')}</div>`:''}
-  <button class="btn ghost" data-act="closeSheet" style="margin-top:14px">Zavrieť</button>`);
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:14px">${$t("Zavrieť")}</button>`);
 }
 function openNewDuel(){
  const t=myTeam(); if(!t) return;
  const from=today();
  const d2=new Date(); d2.setDate(d2.getDate()+7);
  openSheet(`
-  <h3>Vyzvať tím na súboj</h3><p class="sub">${esc(t.name)}</p>
-  <label>Proti komu</label>
-  <input id="duOpp" class="field" placeholder="názov súperovho tímu" maxlength="24" value="Mazáci z Bratislavy">
-  <label>Kde sa jazdí</label>
+  <h3>${$t("Vyzvať tím na súboj")}</h3><p class="sub">${esc(t.name)}</p>
+  <label>${$t("Proti komu")}</label>
+  <input id="duOpp" class="field" placeholder="${$ta("názov súperovho tímu")}" maxlength="24" value="Mazáci z Bratislavy">
+  <label>${$t("Kde sa jazdí")}</label>
   <select id="duTrack" class="field">
-    <option value="">Všetky trate — porovnávajú sa odstupy</option>
+    <option value="">${$t("Všetky trate — porovnávajú sa odstupy")}</option>
     ${S.tracks.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
   </select>
-  <label>Od</label><input id="duFrom" class="field" type="date" value="${from}">
-  <label>Do</label><input id="duTo" class="field" type="date" value="${ymd(d2)}">
-  <button class="btn primary" data-act="saveDuel">Založiť súboj</button>
-  <p class="hint">Kým nie je pripojená databáza, súper je ukážkový — uvidíš na ňom, ako výpočet funguje. Po pripojení sa vyzve skutočný tím kódom.</p>`);
+  <label>${$t("Od")}</label><input id="duFrom" class="field" type="date" value="${from}">
+  <label>${$t("Do")}</label><input id="duTo" class="field" type="date" value="${ymd(d2)}">
+  <button class="btn primary" data-act="saveDuel">${$t("Založiť súboj")}</button>
+  <p class="hint">${$t("Kým nie je pripojená databáza, súper je ukážkový — uvidíš na ňom, ako výpočet funguje. Po pripojení sa vyzve skutočný tím kódom.")}</p>`);
 }
 function saveDuel(){
  const me=myTeam(); if(!me) return;
- const nm=($('#duOpp').value||'').trim()||'Súperi';
+ const nm=($('#duOpp').value||'').trim()||$t("Súperi");
  const from=$('#duFrom').value||today(), to=$('#duTo').value||today();
  if(to<from){ $('#duTo').style.borderColor='var(--red)'; return }
  let opp=(S.teams||[]).find(x=>x.name===nm&&x.id!==me.id);
@@ -3442,12 +3487,12 @@ function renderBoard(){
                best:mb?mb.ms:null,at:mb?mb.at:null}].sort((a,b)=>b.v-a.v);
    $('#board').innerHTML=all.map((r,i)=>`<div class="row" ${r.me?'style="background:linear-gradient(90deg,rgba(255,45,45,.12),transparent)"':''}>
      <div class="pos ${i===0?'p1':''}">${i+1}</div>
-     <div class="main"><div class="t">${esc(r.n)}${r.me?' <span class="tag new">ty</span>':''}</div>
+     <div class="main"><div class="t">${esc(r.n)}${r.me?` <span class="tag new">${$t("ty")}</span>`:''}</div>
        <div class="s">${esc(r.s)}</div>
-       <div class="s">${r.best?`<span class="is-pb mono" style="font-weight:700">${fmt(r.best)}</span> · ${esc(r.at)}`:'zatiaľ žiadny čas'}</div></div>
+       <div class="s">${r.best?`<span class="is-pb mono" style="font-weight:700">${fmt(r.best)}</span> · ${esc(r.at)}`:$t("zatiaľ žiadny čas")}</div></div>
      <div style="flex:none;text-align:right">
        <div class="time ${i===0?'is-red':''}">${r.v}</div>
-       <div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:700">bodov</div>
+       <div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:700">${$t("bodov")}</div>
      </div></div>`).join('');
    return;
  }
@@ -3471,16 +3516,16 @@ function renderBoard(){
  const list=S.rivals.slice(0,5).map((r,i)=>({n:r.n,v:base+i*680+(i%2?250:0),me:false,s:'—'}));
  if(myBest!==null) list.push({n:u.name,v:myBest,me:true,s:nJazd(mine.length)});
  list.sort((a,b)=>a.v-b.v);
- $('#board').innerHTML=(isOfficial(bt)?'':`<div class="monthrow">neoficiálny · trať zatiaľ nemá správcu</div>`)
+ $('#board').innerHTML=(isOfficial(bt)?'':`<div class="monthrow">${$t("neoficiálny · trať zatiaľ nemá správcu")}</div>`)
    +list.map((r,i)=>rowFor(r,i,fmt(r.v))).join('')
-   +(myBest===null?`<div class="empty" style="padding:18px 0">Na tejto konfigurácii ešte nemáš čas.</div>`:'');
- $('#boardNote').textContent=`Porovnáva sa len ${blay.name} · ${bcls?bcls.name:''}${blay.ver>1?' · verzia '+blay.ver:''}. Iná dráha alebo iná trieda motokáry je iný rebríček, lebo tie časy sa porovnať nedajú.`;
+   +(myBest===null?`<div class="empty" style="padding:18px 0">${$t("Na tejto konfigurácii ešte nemáš čas.")}</div>`:'');
+ $('#boardNote').textContent=`${$tf("Porovnáva sa len {0} · {1}{2}. Iná dráha alebo iná trieda motokáry je iný rebríček, lebo tie časy sa porovnať nedajú.",blay.name,bcls?bcls.name:'',blay.ver>1?' · verzia '+blay.ver:'')}`;
 }
 
 function rowFor(r,i,val){
  return `<div class="row" ${r.me?'style="background:linear-gradient(90deg,rgba(255,45,45,.12),transparent)"':''}>
    <div class="pos ${i===0?'p1':''}">${i+1}</div>
-   <div class="main"><div class="t">${esc(r.n)}${r.me?' <span class="tag new">ty</span>':''}</div><div class="s">${esc(r.s)}</div></div>
+   <div class="main"><div class="t">${esc(r.n)}${r.me?` <span class="tag new">${$t("ty")}</span>`:''}</div><div class="s">${esc(r.s)}</div></div>
    <div class="time ${i===0?'is-red':''}">${val}</div></div>`;
 }
 
@@ -3549,6 +3594,7 @@ const ACT={
  onPlan:(el,a,b,ev)=>onPlan(ev),
  addAlias:()=>addAlias(),
  copyUid:()=>copyUid(),
+ setLang:(el)=>setLang(el),
  supKind:(el,a)=>{ if(!SUP_SUMY[a]) return; sup.kind=a; sup.amt=SUP_DEF[a]; sup.custom=''; supRender(true) },
  supAmt:(el,a)=>{ const n=+a; if(!SUP_SUMY[sup.kind].includes(n)) return; sup.amt=n; sup.custom=''; supRender(true) },
  supOwn:(el)=>supOwnLive(el),
@@ -3628,11 +3674,11 @@ render=function(){
 function showBreak(){
  const el=$('#s-home');
  if(el) el.innerHTML=`<div class="wrap"><div class="card" style="margin-top:20px">
-   <div style="font-weight:700;font-size:16px;margin-bottom:6px">Niečo sa pokazilo</div>
-   <p class="hint" style="margin:0 0 14px">Uložené dáta v tomto prehliadači sa nepodarilo načítať. Tvoje zapísané časy sa pravdepodobne dajú zachrániť — skús appku najprv načítať znova.</p>
-   <button class="btn primary" data-act="reloadPage">Načítať znova</button>
+   <div style="font-weight:700;font-size:16px;margin-bottom:6px">${$t("Niečo sa pokazilo")}</div>
+   <p class="hint" style="margin:0 0 14px">${$t("Uložené dáta v tomto prehliadači sa nepodarilo načítať. Tvoje zapísané časy sa pravdepodobne dajú zachrániť — skús appku najprv načítať znova.")}</p>
+   <button class="btn primary" data-act="reloadPage">${$t("Načítať znova")}</button>
    <div style="height:8px"></div>
-   <button class="btn ghost" data-act="wipe">Začať s čistými dátami</button></div></div>`;
+   <button class="btn ghost" data-act="wipe">${$t("Začať s čistými dátami")}</button></div></div>`;
  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));
  if(el) el.classList.add('on');
 }
