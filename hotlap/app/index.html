@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-Rwrkui8QD789uQB9LDljHHQp2cvTr5hYwE1GKWlMyoU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-kydm9VpiUGgHuSnPjP9XGIPUaYeJHi6mpjl34Ioc6Ug='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-IOf/tLf4nkE/uIHF2yqlVG8Di4dWQeZ0/o38pP1dJ08=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-8XGbyyL8M650ujMmhqTIDxiogT+rs+ig2BWtF0pL/hE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=4"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=5"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -441,6 +441,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
           <button data-act="setBoard" data-a="track">Podľa trate</button>
         </div>
         <div id="boardTrackPick"></div>
+        <div id="boardPeriodPick"></div>
         <div class="card pad0" id="board"></div>
         <p class="hint" id="boardNote"></p>
       </div>
@@ -802,8 +803,10 @@ const BADGES=[
  {id:'r10',     nm:$t("Desať jázd"),  d:$t("Zapíš 10 jázd")},
  {id:'streak3', nm:$t("Séria 3"),     d:$t("Jazdi tri týždne po sebe")},
  {id:'abroad',  nm:$t("Za hranicou"), d:$t("Jazdi v inej krajine")},
- {id:'hot',     nm:'Hotlap',      d:$t("Najrýchlejší čas na trati")},
- {id:'lvl5',    nm:$t("Level 5"),     d:$t("Dosiahni level 5")}
+ {id:'hot',     nm:'Hotlap',      d:$t("Tvoj najlepší čas na trati po aspoň 3 jazdách")},
+ {id:'lvl5',    nm:$t("Level 5"),     d:$t("Dosiahni level 5")},
+ {id:'king',    nm:$t("Kráľ trate"),  d:$t("Drž rekord trate v Hotlape")},
+ {id:'month',   nm:$t("Najrýchlejší mesiaca"), d:$t("Skonči mesiac s najlepším časom na trati")}
 ];
 const LEVELS=[$t("Nováčik"),$t("Jazdec"),$t("Pretekár"),$t("Špecialista"),$t("Expert"),$t("Majster"),$t("Legenda")];
 
@@ -1387,6 +1390,8 @@ function manualBlock(){
   <input id="dBest" class="field mono" inputmode="decimal" placeholder="${$ta("napr. 42.812 alebo 1:02.45")}" value="${preBest?(preBest/1000).toFixed(3):''}">
   <label>${$t("Číslo motokáry (nepovinné)")}</label>
   <input id="dKart" class="field mono" inputmode="numeric" placeholder="${$ta("napr. 7")}" maxlength="3" value="${pre?esc(pre.kart):''}">
+  <label>${$t("Typ motokáry (nepovinné)")}</label>
+  <input id="dKartType" class="field" maxlength="30" autocomplete="off" placeholder="${$ta("napr. Sodi RT10 · 390 cm³")}">
   <label>${$t("Počet kôl (nepovinné)")}</label>
   <input id="dLaps" class="field mono" inputmode="numeric" placeholder="${$ta("napr. 12")}" value="${pre&&pre.lapTimes.length?pre.lapTimes.length:''}">
   <label>${$t("Dátum")}</label>
@@ -1398,7 +1403,42 @@ function manualBlock(){
   <p class="hint">${$t("Čas zapíš ako 42.812, 42,812 alebo 1:02.45 — Hotlap si to prepočíta sám. Keď vypíšeš časy všetkých kôl (oddelené medzerou), najlepšie kolo a počet kôl sa vezmú z nich.")}</p>`;
 }
 
-function saveRide(){
+/* ---- odmeny za cas ----
+   Rekord trate = najlepsi cas jazdcov Hotlapu na oficialnej trati, drahe (a jej verzii) a triede motokar.
+   Verejne najlepsie casy su v bests/<obdobie>~<konfiguracia>~<ucet>, obdobie je 'all' alebo 'RRRR-MM'. */
+const cfgKey=(tid,lid,ver,cid)=>[tid,lid,ver||1,cid].join('~');
+const monthOf=d=>String(d||'').slice(0,7);
+function prevMonth(m){ const y=+m.slice(0,4), mo=+m.slice(5,7); return mo===1?(y-1)+'-12':y+'-'+String(mo-1).padStart(2,'0') }
+/* osobny rekord: 50 az 200 XP podla toho, o kolko percent sa jazdec zlepsil (1 % = 100 XP) */
+function pbBonus(prev,ms){ return Math.max(50,Math.min(200,Math.round(50+5000*(prev-ms)/prev))) }
+/* vyrovnane kola: aspon 5 kol a viac nez polovica z nich do 3 % od najlepsieho */
+function steadyLaps(L){ if(!Array.isArray(L)||L.length<5) return false; const b=Math.min(...L); return L.filter(t=>t<=b*1.03).length*2>L.length }
+/* rec = aktualny rekord {ms,uid} alebo null. Rekord od ineho jazdca (alebo prvy cas vobec) = +300; blizko cudzieho rekordu = +75 / +40 */
+function recordBonus(ms,rec,me){
+ if(!rec||ms<rec.ms) return (rec&&rec.uid===me)?null:{xp:300,why:$t("Rekord trate"),king:true};
+ if(rec.uid===me) return null;
+ const p=(ms-rec.ms)/rec.ms;
+ if(p<=0.02) return {xp:75,why:$t("Blízko rekordu (do 2 %)")};
+ if(p<=0.05) return {xp:40,why:$t("Blízko rekordu (do 5 %)")};
+ return null;
+}
+const bestsId=d=>String(d&&d.name||'').split('/').pop();
+async function bestsRun(where){
+ const body={structuredQuery:{from:[{collectionId:'bests'}],where:where.length>1?{compositeFilter:{op:'AND',filters:where}}:where[0],limit:500}};
+ const h={'Content-Type':'application/json'}, tk=fbTok||fbLoadTok();
+ if(tk&&tk.idToken&&tk.exp>Date.now()+60000) h.Authorization='Bearer '+tk.idToken;
+ const r=await fetch(FSURL().replace(/\/$/,'')+':runQuery',{method:'POST',headers:h,body:JSON.stringify(body)});
+ if(!r.ok){ const e=new Error('databaza'); e.status=r.status; throw e }
+ const a=await r.json();
+ return (Array.isArray(a)?a:[]).filter(x=>x&&x.document).map(x=>{ const o=fsDoc(x.document); if(o) o._id=bestsId(x.document); return o })
+   .filter(o=>o&&o.ms>0).sort((a,b)=>a.ms-b.ms||String(a.date).localeCompare(String(b.date))||String(a.at).localeCompare(String(b.at)));
+}
+const eqF=(f,v)=>({fieldFilter:{field:{fieldPath:f},op:'EQUAL',value:{stringValue:String(v)}}});
+const bestsBoard=(key,period)=>bestsRun([eqF('key',key),eqF('period',period)]);
+const bestsOf=uid=>bestsRun([eqF('uid',uid)]);
+let rideSaving=false;
+async function saveRide(){
+ if(rideSaving) return;
  const el=$('#dBest'), ll=$('#dLapList');
  const lapTimes=ll?parseLaps(ll.value):[];
  if(lapTimes===null){ ll.style.borderColor='var(--red)'; ll.focus(); return; }
@@ -1406,23 +1446,37 @@ function saveRide(){
  if(ms===null||ms<8000||ms>600000){ el.style.borderColor='var(--red)'; el.focus(); return; }
  const laps=lapTimes.length||Math.max(0,Math.min(999,parseInt($('#dLaps').value)||0))||null;
  const kart=($('#dKart').value||'').trim().slice(0,3)||null;
+ const kartType=cleanName(($('#dKartType')||{}).value||'',30)||null;
  const date=$('#dDate').value||today();
  if(lapTimes.length&&S.sessions.some(s=>s.trackId===draft.trackId&&s.date===date&&s.bestMs===ms&&Array.isArray(s.lapTimes)&&s.lapTimes.join()===lapTimes.join())){
    alert($t("Táto jazda už je zapísaná.")); closeSheet(); return; }
  const t=trackById(draft.trackId);
  const lay=t.layouts.find(l=>l.id===draft.layoutId);
  const layVer=lay?lay.ver:1;
+ const dr={trackId:draft.trackId,layoutId:draft.layoutId,classId:draft.classId};
+ // rekord trate: len oficialna trat a prihlaseny jazdec (len jeho casy idu do rebricka); bez spojenia sa bonus neda overit
+ let rec=null, recOk=false, recNote='';
+ if(isOfficial(t)&&cloudOn()&&isLinked()){
+   const b=$('[data-act="saveRide"]'); rideSaving=true; if(b) b.disabled=true;
+   try{ const L=await Promise.race([bestsBoard(cfgKey(dr.trackId,dr.layoutId,layVer,dr.classId),'all'),
+          new Promise((_,j)=>setTimeout(()=>j(new Error('cas')),5000))]); rec=L[0]||null; recOk=true }
+   catch(e){ recNote=$t("Rekord trate sa teraz nedal overiť, lebo nie je spojenie. Čas sa do rebríčka započíta po pripojení.") }
+   rideSaving=false; if(b) b.disabled=false;
+ }else if(isOfficial(t)&&cloudOn()) recNote=$t("Do rebríčka trate a rekordov sa rátajú časy prihlásených jazdcov. Prihlás sa cez Google alebo Facebook.");
 
- const prior=S.sessions.filter(s=>s.trackId===draft.trackId&&s.layoutId===draft.layoutId&&s.classId===draft.classId&&(s.layVer||1)===layVer);
+ const prior=S.sessions.filter(s=>s.trackId===dr.trackId&&s.layoutId===dr.layoutId&&s.classId===dr.classId&&(s.layVer||1)===layVer);
  const prevBest=prior.length?Math.min(...prior.map(s=>s.bestMs)):null;
  const isPB=prevBest===null||ms<prevBest;
- const firstOnTrack=!S.sessions.some(s=>s.trackId===draft.trackId);
+ const firstOnTrack=!S.sessions.some(s=>s.trackId===dr.trackId);
  const newCountry=!S.sessions.some(s=>{const x=trackById(s.trackId);return x&&x.country===t.country});
 
  let xp=50, why=[[$t("Jazda zapísaná"),50]];
- if(isPB&&prevBest!==null){xp+=100;why.push([$t("Osobný rekord"),100])}
+ if(isPB&&prevBest!==null){ const pb=pbBonus(prevBest,ms); xp+=pb; why.push([$t("Osobný rekord"),pb]) }
+ const rb=recOk?recordBonus(ms,rec,myUid()):null;
+ if(rb){ xp+=rb.xp; why.push([rb.why,rb.xp]) }
  if(firstOnTrack){xp+=150;why.push([$t("Nová trať"),150])}
  if(laps&&laps>=10){xp+=25;why.push([$t("10 a viac kôl"),25])}
+ if(steadyLaps(lapTimes)){xp+=25;why.push([$t("Vyrovnané kolá"),25])}
 
  const wk=weekKey(date);
  if(S.user.lastWeek!==wk&&!(S.user.lastWeek&&wk<S.user.lastWeek)){   // spatne dopisana starsia jazda seriu nemeni
@@ -1441,13 +1495,16 @@ function saveRide(){
  S.user.xp+=xp;
  const lvlAfter=levelOf(S.user.xp);
 
- S.sessions.unshift({id:'s'+Date.now(),trackId:draft.trackId,layoutId:draft.layoutId,layVer,
-                     classId:draft.classId,date,bestMs:ms,laps,kart,isPB,xp,elo:d});
+ let sid=Date.now(); while(S.sessions.some(s=>s.id==='s'+sid)) sid++;      // dve jazdy v tej istej milisekunde nesmu mat rovnake ID
+ S.sessions.unshift({id:'s'+sid,trackId:dr.trackId,layoutId:dr.layoutId,layVer,
+                     classId:dr.classId,date,bestMs:ms,laps,kart,isPB,xp,elo:d});
  if(lapTimes.length) S.sessions[0].lapTimes=lapTimes;
+ if(kartType) S.sessions[0].kartType=kartType;
 
- const gained=grantBadges({isPB:isPB&&prevBest!==null,newCountry,lvl:lvlAfter});
+ const gained=grantBadges({isPB:isPB&&prevBest!==null,newCountry,lvl:lvlAfter,king:!!(rb&&rb.king)});
+ for(const k in boardCache) delete boardCache[k];
  save();
- showResult(S.sessions[0],{why,xp,prevBest,isPB,d,levelUp:lvlAfter>lvlBefore,lvlAfter,gained});
+ showResult(S.sessions[0],{why,xp,prevBest,isPB,d,levelUp:lvlAfter>lvlBefore,lvlAfter,gained,recNote});
 }
 
 function grantBadges(ctx){
@@ -1460,6 +1517,7 @@ function grantBadges(ctx){
  if(S.user.streak>=3) give('streak3');
  if(ctx.newCountry&&new Set(S.sessions.map(s=>{const t=trackById(s.trackId);return t?t.country:''})).size>=2) give('abroad');
  if(ctx.lvl>=5) give('lvl5');
+ if(ctx.king) give('king');
  const f=S.sessions[0];
  const best=bestOnTrack(f.trackId,f.layoutId,f.classId);
  if(best&&best.id===f.id&&S.sessions.filter(s=>s.trackId===f.trackId).length>=3) give('hot');
@@ -1497,6 +1555,7 @@ function showResult(ses,r){
     <div class="lbl">${esc(t.name)} · ${esc(t.city)}</div>
     ${deltaHtml}
     <div class="gain">${$tf("+{0} XP &nbsp;·&nbsp; skóre {1}{2}",r.xp,r.d>=0?'+':'',r.d)}</div>
+    ${r.recNote?`<p class="hint" style="margin:8px 0 0">${esc(r.recNote)}</p>`:''}
     ${r.levelUp?`<div class="unlocked" style="justify-content:center;text-align:center"><div>
        <div style="font-weight:700;color:var(--red)">${$tf("Level {0} · {1}",r.lvlAfter,esc(LEVELS[r.lvlAfter-1]))}</div>
        <div class="hint" style="margin:0">${$t("Postúpil si o úroveň")}</div></div></div>`:''}
@@ -2242,7 +2301,7 @@ function sessDoc(x){
    trackName:cleanName(t.name,60),trackCity:cleanName(t.city,60),trackCountry:String(t.country||'').slice(0,2),
    layoutName:cleanName(lay.name,40),className:cleanName(cl.name,40)};
 }
-function sessDocFull(x){ const d=sessDoc(x), L=cleanLaps(x.lapTimes); if(L) d.lapTimes=L; return d }
+function sessDocFull(x){ const d=sessDoc(x), L=cleanLaps(x.lapTimes); if(L) d.lapTimes=L; const k=cleanName(x.kartType||'',30); if(k) d.kartType=k; return d }
 function riderDoc(){
  const u=S.user, lt=(S.teams||[])[0];
  return {name:dbMeno(u.name),aliases:(u.aliases||[]).slice(0,20).map(a=>cleanName(a,20)).filter(Boolean),
@@ -2356,6 +2415,7 @@ async function cloudPull(){
    const x={id:id,trackId:d.trackId,layoutId:d.layoutId,layVer:d.layVer||1,classId:d.classId||'c1',date:d.date||today(),bestMs:d.bestMs,
      laps:d.laps||null,kart:d.kart||null,isPB:!!d.isPB,xp:d.xp|0,elo:d.elo|0};
    const kola=cleanLaps(d.lapTimes); if(kola) x.lapTimes=kola;
+   const kt=cleanName(d.kartType||'',30); if(kt) x.kartType=kt;
    S.sessions.push(x); nove.push(id); pridane++;
  }
  // jazdy, ktore si prehliadac pamata ako ulozene, ale v databaze nie su, sa ulozia znova
@@ -2385,6 +2445,70 @@ async function cloudPull(){
  pulledFor=t.uid; saveQuiet();
  return true;
 }
+/* Verejne najlepsie casy jazdca: za kazdu drahu a triedu oficialnej trate najlepsi cas celkovo, tento a minuly mesiac.
+   Zverejni sa len jazda, ktora uz je v databaze (pravidla to overia). Cas, ktory admin skryl, databaza odmietne;
+   vtedy sa vezme dalsi najlepsi. */
+async function publishBests(){
+ if(!syncOn()) return 0;
+ const t=await fbAuth(); if(!syncOn()) return 0;
+ const st=syncState(t.uid); if(!st.bests) st.bests={}; if(!st.hid) st.hid={};
+ const m0=monthOf(today()), m1=prevMonth(m0); let n=0;
+ // co je naozaj zverejnene (admin mohol cas skryt, ine zariadenie mohlo zapisat iny)
+ const vonku={}; for(const b of await bestsOf(t.uid)) vonku[b._id]=b;
+ for(let pas=0;pas<4;pas++){
+   const want={};
+   for(const s of S.sessions){
+     const tr=trackById(s.trackId); if(!isOfficial(tr)||isArchived(s)||st.hid[s.id]) continue;
+     const h=st.sess[s.id]; if(!h||String(h).charAt(0)==='!') continue;
+     const key=cfgKey(s.trackId,s.layoutId,s.layVer,s.classId);
+     for(const p of ['all',monthOf(s.date)]){
+       if(p!=='all'&&p!==m0&&p!==m1) continue;
+       const id=p+'~'+key+'~'+t.uid, c=want[id];
+       if(!c||s.bestMs<c.s.bestMs||(s.bestMs===c.s.bestMs&&s.date<c.s.date)) want[id]={p,key,s};
+     }
+   }
+   let skryte=0;
+   for(const id in want){
+     const {p,key,s}=want[id];
+     const d={period:p,key,track:s.trackId,uid:t.uid,name:dbMeno(S.user.name),ms:s.bestMs,date:s.date,sid:s.id,
+              kart:String(s.kart||'').slice(0,3),kartType:cleanName(s.kartType||'',30),at:''};
+     const h=JSON.stringify(d), v=vonku[id];
+     if(st.bests[id]===h&&v&&v.sid===s.id&&v.ms===s.bestMs&&v.name===d.name) continue;
+     d.at=new Date().toISOString();
+     try{ await fsReq('bests/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({fields:fsFields(d)})}); st.bests[id]=h; vonku[id]=Object.assign({},d); n++ }
+     catch(e){
+       if(!(e&&e.status===403)) throw e;
+       // odmietnutie: ak cas skryl admin, vezme sa dalsi najlepsi; inak sa skusi pri dalsom dorovnani znova
+       if(await fsReq('hidden/'+encodeURIComponent(t.uid+'~'+s.id))){ st.hid[s.id]=1; skryte++ }
+     }
+   }
+   if(!skryte) break;
+ }
+ if(n){ for(const k in boardCache) delete boardCache[k]; saveQuiet() }
+ return n;
+}
+/* Raz za den: Kral trate plati, kym jazdec drzi aspon jeden rekord; Najrychlejsi mesiaca dostane,
+   kto skoncil minuly mesiac na prvom mieste. */
+async function bestsBadges(){
+ if(!syncOn()) return false;
+ const t=await fbAuth(); const st=syncState(t.uid), dnesD=today();
+ if(st.badgeDay===dnesD) return false;
+ const m1=prevMonth(monthOf(dnesD)), moje=await bestsOf(t.uid);
+ let king=false, month=false;
+ for(const b of moje){
+   if(b.period!=='all'&&b.period!==m1) continue;
+   if(b.period==='all'&&king) continue;
+   if(b.period===m1&&month) continue;
+   const L=await bestsBoard(b.key,b.period), top=L[0];
+   if(top&&top.uid===t.uid){ if(b.period==='all') king=true; else month=true }
+ }
+ const B=S.user.badges; let zmena=false;
+ if(king&&!B.includes('king')){ B.push('king'); zmena=true }
+ if(!king&&B.includes('king')){ B.splice(B.indexOf('king'),1); zmena=true }
+ if(month&&!B.includes('month')){ B.push('month'); zmena=true }
+ st.badgeDay=dnesD; saveQuiet();
+ return zmena;
+}
 /* Jedno dorovnanie naraz; dalsie poziadavky pocas neho sa zlucia do jedneho opakovania. */
 function cloudSync(){
  if(!syncOn()) return Promise.resolve(false);
@@ -2395,7 +2519,11 @@ function cloudSync(){
    if(!tk||pulledFor!==tk.uid) zmena=await cloudPull();
    const n=await cloudPush();
    try{ await claimName() }catch(e){}
-   return zmena||n>0;
+   let nb=0, zb=false;
+   try{ nb=await publishBests() }catch(e){}
+   try{ zb=await bestsBadges() }catch(e){}
+   if(zb){ try{ await cloudPush() }catch(e){} }
+   return zmena||n>0||nb>0||zb;
  };
  const pr=run().then(v=>{ syncErr=''; return v },e=>{ syncErr=(e&&e.limit)?'limit':(e&&e.status)?'databaza':'siet'; return false })
    .then(v=>{ const again=pr.again; syncBusy=null; if(again) return cloudSync(); try{ render() }catch(e){} return v });
@@ -2409,6 +2537,7 @@ function scheduleSync(){
 /* Zmaze jazdy a profil z databazy (pri "Vymazat vsetko"). */
 async function cloudWipe(){
  const t=await fbAuth(); const base='riders/'+t.uid;
+ for(const b of await bestsOf(t.uid)) await fsReq('bests/'+encodeURIComponent(b._id),{method:'DELETE'});
  for(let i=0;i<40;i++){
    const r=await fsReq(base+'/sessions?pageSize=300'); const docs=(r&&r.documents)||[];
    if(!docs.length) break;
@@ -2635,6 +2764,7 @@ async function adminDelRider(uid){
      for(const d of docs) await fsReq('riders/'+uid+'/sessions/'+String(d.name).split('/').pop(),{method:'DELETE'});
    }
    await fsReq('riders/'+uid,{method:'DELETE'});
+   for(const b of await bestsOf(uid)) await fsReq('bests/'+encodeURIComponent(b._id),{method:'DELETE'});
    const nk=nameKey(r.name||'');
    if(nk&&await nameOwner(nk,true)===uid) await fsReq('names/'+encodeURIComponent(nk),{method:'DELETE'});
  }catch(e){ admErr(e); return }
@@ -2803,7 +2933,7 @@ function openPrivacy(){
    <p class="hint" style="margin:0">${$t("ID účtu. Ak si v tíme: názov tímu, tvoje meno v ňom a dátum pripojenia; vidia ich členovia tímu a správca Hotlapu. Databáza je v Európskej únii (Google Firebase).")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Pri prihlásení cez Google alebo Facebook")}</div>
    <p class="hint" style="margin:0">${$t("Meno a e-mail z tvojho Google alebo Facebook účtu; pri Facebooku aj ID účtu, e-mail len ak ho Facebook poskytne. Heslo Hotlap nevidí. Prihlasovaciu službu prevádzkuje Google (Firebase Authentication), pri Facebooku aj Meta; údaje spracúvajú aj mimo Európskej únie.")}</p>
-   <p class="hint" style="margin:8px 0 0">${$t("Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Fotka jazdca ostáva len v prehliadači.")}</p></div>
+   <p class="hint" style="margin:8px 0 0">${$t("Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Výnimkou je rebríček oficiálnych tratí: tvoja prezývka, najlepší čas na každej dráhe a triede, dátum tej jazdy a motokára sú viditeľné pre všetkých. Fotka jazdca ostáva len v prehliadači.")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Dobrovoľný príspevok")}</div>
    <p class="hint" style="margin:0">${$t("Platíš priamo zo svojej banky prevodom alebo trvalým príkazom. Hotlap platbu nevidí a nespracúva žiadne platobné údaje. Príjemca uvidí na výpise to, čo k platbe pošle tvoja banka, zvyčajne meno a číslo účtu. Ťuknutie na „Už mám prispené“ si pamätá len tento prehliadač.")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Meranie používania")}</div>
@@ -2976,7 +3106,7 @@ function renderMine(){
      <div class="main">
        <div class="t">${esc(t?t.name:'—')}${isCurrentBest(s)?` <span class="tag pb">${$t("rekord")}</span>`:''}${arch?` <span class="tag un">${$t("stará dráha")}</span>`:''}</div>
        <div class="s">${esc(s.date)} · ${esc(lay?lay.name:'—')} · ${esc(cl?cl.name:'—')}</div>
-       <div class="s">${$tf("{0}{1}+{2} XP{3}",s.kart?`${$tf("motokára {0} ·",esc(s.kart))} `:'',s.laps?nKol(s.laps)+' · ':'',s.xp,s.elo!=null?` ${$tf("· skóre {0}{1}",s.elo>=0?'+':'',s.elo)}`:'')}</div>
+       <div class="s">${$tf("{0}{1}{2}+{3} XP{4}",s.kartType?esc(s.kartType)+' · ':'',s.kart?`${$tf("motokára {0} ·",esc(s.kart))} `:'',s.laps?nKol(s.laps)+' · ':'',s.xp,s.elo!=null?` ${$tf("· skóre {0}{1}",s.elo>=0?'+':'',s.elo)}`:'')}</div>
      </div>
      <div class="time ${isCurrentBest(s)?'is-pb':''}" ${arch?'style="opacity:.45"':''}>${fmt(s.bestMs)}</div>
      ${dHtml}</div>`;
@@ -2986,7 +3116,29 @@ function renderMine(){
 }
 
 /* ================= leaderboard ================= */
-let boardMode='global', boardTrack=null, boardLayout='', boardClass='';
+let boardMode='global', boardTrack=null, boardLayout='', boardClass='', boardPeriod='all';
+const boardCache={};
+function setBoardPeriod(p){ boardPeriod=p==='month'?'month':'all'; render() }
+function loadBoard(ck,key,period){
+ const c=boardCache[ck];
+ if(c&&(c.busy||Date.now()-c.at<60000)) return;
+ boardCache[ck]={busy:true,at:Date.now(),list:c&&c.list,err:false};
+ bestsBoard(key,period).then(L=>{ boardCache[ck]={list:L,at:Date.now(),err:false} },
+   ()=>{ boardCache[ck]={list:c&&c.list,at:Date.now(),err:true} }).then(()=>{ try{ render() }catch(e){} });
+}
+/* admin: cas skryje z rebricka (jazdec ho ma dalej vo svojej historii) */
+async function adminHideBest(a){
+ if(!isAdmin()) return;
+ const i=String(a).indexOf('~'), uid=String(a).slice(0,i), sid=String(a).slice(i+1);
+ if(!uid||!sid) return;
+ if(!confirm($t("Skryť tento čas z rebríčka?\n\nJazdec ho ďalej uvidí vo svojej histórii, ale do rebríčka ani rekordu trate sa už nezapočíta."))) return;
+ try{
+   await fsReq('hidden/'+encodeURIComponent(uid+'~'+sid),{method:'PATCH',body:JSON.stringify({fields:fsFields({at:new Date().toISOString()})})});
+   for(const b of await bestsOf(uid)) if(b.sid===sid) await fsReq('bests/'+encodeURIComponent(b._id),{method:'DELETE'});
+ }catch(e){ admErr(e); return }
+ for(const k in boardCache) delete boardCache[k];
+ render();
+}
 function setBoard(m,el){
  boardMode=m;
  document.querySelectorAll('#boardSeg button').forEach(b=>b.classList.remove('on'));
@@ -3003,7 +3155,9 @@ function badgeIco(id){
   streak3:`<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/>`,
   abroad:`<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>`,
   hot:`<path d="M4 18l4-9 4 5 3-7 5 11"/>`,
-  lvl5:`<path d="M4 20V9m5 11V4m5 16v-8m5 8V7"/>`
+  lvl5:`<path d="M4 20V9m5 11V4m5 16v-8m5 8V7"/>`,
+  king:`<path d="M4 17 3 8l5 4 4-7 4 7 5-4-1 9Z"/><path d="M5 20h14"/>`,
+  month:`<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9.5 15 1.8 1.8L15 13"/>`
  };
  return `<svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round">${m[id]||m.first}</svg>`;
 }
@@ -3146,6 +3300,7 @@ function openRide(sid){
     <div class="row"><div class="main"><div class="t">${$t("Najvyššia rýchlosť")}</div><div class="s">${$t("priemer najlepšieho kola")}</div></div><div class="s mono">${e.len?kmh(e.len,x.bestMs):$t("chýba dĺžka dráhy")}</div></div>
     <div class="row"><div class="main"><div class="t">${$t("Kolá")}</div></div><div class="s">${x.laps?x.laps:$t("neuvedené")}</div></div>
     <div class="row"><div class="main"><div class="t">${$t("Motokára")}</div></div><div class="s">${x.kart?esc(x.kart):$t("neuvedená")}</div></div>
+    ${x.kartType?`<div class="row"><div class="main"><div class="t">${$t("Typ motokáry")}</div></div><div class="s">${esc(x.kartType)}</div></div>`:''}
     <div class="row"><div class="main"><div class="t">${$t("Body")}</div></div><div class="s">${$tf("+{0} XP{1}",x.xp|0,x.elo!=null?` ${$tf("· skóre {0}{1}",x.elo>=0?'+':'',x.elo)}`:'')}</div></div>
   </div>
   ${lapsCard(x,e.len)}
@@ -3656,7 +3811,7 @@ function saveDuel(){
 function renderBoard(){
  const u=S.user;
  if(boardMode==='global'){
-   htm('#boardTrackPick').innerHTML='';
+   htm('#boardTrackPick').innerHTML=''; htm('#boardPeriodPick').innerHTML='';
    $('#boardNote').textContent=GLOBAL_NOTE;
    const mb=myOverallBest();
    const all=[...S.rivals.map(r=>{const t=trackById(r.at);
@@ -3687,25 +3842,47 @@ function renderBoard(){
      bt.layouts.map(l=>`<option value="${l.id}" ${l.id===boardLayout?'selected':''}>${esc(l.name)}</option>`).join('')}</select>`:'')
   +(bt.classes.length>1?`<select class="field" data-chg="chgBoardClass">${
      bt.classes.map(c=>`<option value="${c.id}" ${c.id===boardClass?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:'');
- const mine=S.sessions.filter(s=>s.trackId===boardTrack&&s.layoutId===boardLayout&&
-                                 s.classId===boardClass&&!isArchived(s));
- const myBest=mine.length?Math.min(...mine.map(s=>s.bestMs)):null;
- const base=48000+(boardTrack.charCodeAt(1)%7)*1400+(boardLayout.charCodeAt(1)%3)*900;
- const list=S.rivals.slice(0,5).map((r,i)=>({n:r.n,v:base+i*680+(i%2?250:0),me:false,s:'—'}));
- if(myBest!==null) list.push({n:u.name,v:myBest,me:true,s:nJazd(mine.length)});
- list.sort((a,b)=>a.v-b.v);
- htm('#board').innerHTML=(isOfficial(bt)?'':`<div class="monthrow">${$t("neoficiálny · trať zatiaľ nemá správcu")}</div>`)
-   +list.map((r,i)=>rowFor(r,i,fmt(r.v))).join('')
-   +(myBest===null?`<div class="empty" style="padding:18px 0">${$t("Na tejto konfigurácii ešte nemáš čas.")}</div>`:'');
+ const ofic=isOfficial(bt), mesiac=boardPeriod==='month';
+ htm('#boardPeriodPick').innerHTML=ofic?`<div class="seg">
+     <button class="${mesiac?'':'on'}" data-act="setBoardPeriod" data-a="all">${$t("Najlepšie časy")}</button>
+     <button class="${mesiac?'on':''}" data-act="setBoardPeriod" data-a="month">${$t("Tento mesiac")}</button></div>`:'';
+ const m0=monthOf(today());
+ const mine=S.sessions.filter(s=>s.trackId===boardTrack&&s.layoutId===boardLayout&&s.classId===boardClass&&!isArchived(s)
+                                 &&(!ofic||!mesiac||monthOf(s.date)===m0));
+ const myBest=mine.length?mine.reduce((a,s)=>s.bestMs<a.bestMs?s:a):null;
+ const kartTxt=r=>[r.kartType?esc(r.kartType):'',r.kart?`${$tf("motokára {0}",esc(r.kart))}`:''].filter(Boolean).join(' · ');
+ const riadok=(r,i,me,tag,extra)=>`<div class="row" ${me?'style="background:linear-gradient(90deg,rgba(255,45,45,.12),transparent)"':''}>
+   <div class="pos ${i===0?'p1':''}">${i+1}</div>
+   <div class="main"><div class="t">${esc(r.name)}${me?` <span class="tag new">${$t("ty")}</span>`:''}</div>${tag?`<div class="s">${tag}</div>`:''}
+     <div class="s">${[kartTxt(r),esc(r.date||'')].filter(Boolean).join(' · ')}</div></div>
+   <div style="flex:none;text-align:right"><div class="time ${i===0?'is-red':''}">${fmt(r.ms)}</div>${extra||''}</div></div>`;
+ let html='';
+ if(!ofic||!cloudOn()){
+   html=(ofic?'':`<div class="monthrow">${$t("neoficiálny · trať zatiaľ nemá správcu")}</div>`)
+     +(myBest?riadok({name:u.name,ms:myBest.bestMs,date:myBest.date,kart:myBest.kart,kartType:myBest.kartType},0,true,'')
+       :`<div class="empty" style="padding:18px 0">${$t("Na tejto konfigurácii ešte nemáš čas.")}</div>`);
+ }else{
+   const key=cfgKey(boardTrack,boardLayout,blay.ver,boardClass), period=mesiac?m0:'all', ck=period+'|'+key;
+   loadBoard(ck,key,period);
+   const c=boardCache[ck]||{}, L=c.list, ja=myUid();
+   if(!L){
+     html=c.err?`<div class="empty" style="padding:18px 0">${$t("Rebríček sa nepodarilo načítať. Skontroluj pripojenie.")}</div>`
+               :`<div class="empty" style="padding:18px 0">${$t("Načítavam rebríček…")}</div>`;
+   }else{
+     const top=mesiac?$t("najrýchlejší mesiaca"):$t("Kráľ trate");
+     html=L.slice(0,50).map((r,i)=>riadok(r,i,!!ja&&r.uid===ja,i===0?`<span class="tag pb">${esc(top)}</span>`:'',
+       isAdmin()?`<button class="tag" style="margin-top:4px" data-act="adminHideBest" data-a="${esc(r.uid+'~'+r.sid)}">${$t("skryť")}</button>`:'')).join('')
+       +(L.length?'':`<div class="empty" style="padding:18px 0">${mesiac?$t("Tento mesiac tu zatiaľ nikto nejazdil."):$t("Na tejto konfigurácii zatiaľ nikto nemá čas.")}</div>`);
+     if(myBest&&!(ja&&L.some(r=>r.uid===ja)))
+       html+=`<div class="monthrow">${isLinked()?$t("tvoj čas sa do rebríčka pridá po uložení do účtu"):$t("tvoj čas sa do rebríčka započíta po prihlásení")}</div>`
+         +riadok({name:u.name,ms:myBest.bestMs,date:myBest.date,kart:myBest.kart,kartType:myBest.kartType},L.filter(r=>r.ms<=myBest.bestMs).length,true,'');
+     if(c.err) html+=`<div class="monthrow">${$t("nepodarilo sa obnoviť, zobrazené sú posledné načítané časy")}</div>`;
+   }
+ }
+ htm('#board').innerHTML=html;
  $('#boardNote').textContent=`${$tf("Porovnáva sa len {0} · {1}{2}. Iná dráha alebo iná trieda motokáry je iný rebríček, lebo tie časy sa porovnať nedajú.",blay.name,bcls?bcls.name:'',blay.ver>1?' · verzia '+blay.ver:'')}`;
 }
 
-function rowFor(r,i,val){
- return `<div class="row" ${r.me?'style="background:linear-gradient(90deg,rgba(255,45,45,.12),transparent)"':''}>
-   <div class="pos ${i===0?'p1':''}">${i+1}</div>
-   <div class="main"><div class="t">${esc(r.n)}${r.me?` <span class="tag new">${$t("ty")}</span>`:''}</div><div class="s">${esc(r.s)}</div></div>
-   <div class="time ${i===0?'is-red':''}">${val}</div></div>`;
-}
 
 /* ================= obsluha udalosti =================
    Ziadne inline onclick: obsah webu bezi pod CSP, ktora inline obsluhu
@@ -3735,6 +3912,8 @@ const ACT={
  stepTrack:()=>stepTrack(),
  stepTime:()=>stepTime(),
  saveRide:()=>saveRide(),
+ setBoardPeriod:(el,a)=>setBoardPeriod(a),
+ adminHideBest:(el,a)=>adminHideBest(a),
  closeSheet:()=>closeSheet(),
  openTrack:(el,a)=>openTrack(a),
  openNewTrack:()=>openNewTrack(),
