@@ -2,7 +2,7 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-PaBaGYpglZH8dkVDWwaab/j+MT4UB+Itr/WIVoz2QeE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hotlap · Deine Rundenzeiten von jeder Strecke an einem Ort</title>
@@ -69,6 +69,30 @@ nav .links{margin-inline-start:auto;display:flex;gap:22px;font-size:14.5px}
 nav .links a{color:var(--ink2)}
 nav .links a:hover{color:var(--ink);text-decoration:none}
 @media(max-width:720px){nav .links{display:none}}
+/* vyber jazyka v hornej liste: bez JavaScriptu funguje ako rozbalovaci zoznam (details), skript ho len zavrie klikom vedla alebo Esc */
+.lng{position:relative;flex:none}
+.lng summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--line2);
+  border-radius:999px;background:rgba(255,255,255,.045);color:var(--ink2);font:700 12.5px/1 'JetBrains Mono',ui-monospace,monospace;
+  letter-spacing:.06em;cursor:pointer;user-select:none;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.lng summary::-webkit-details-marker{display:none}
+.lng summary::marker{content:''}
+.lng summary:hover,.lng[open] summary{color:var(--ink);border-color:rgba(255,45,45,.55)}
+.lng summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.lng summary svg{width:16px;height:16px;flex:none}
+.lng summary .chev{width:11px;height:11px;transition:transform .2s var(--ease)}
+.lng[open] summary .chev{transform:rotate(180deg)}
+.lng-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:60;list-style:none;min-width:212px;
+  max-height:min(72vh,540px);overflow:auto;padding:6px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r);
+  box-shadow:0 24px 60px -18px rgba(0,0,0,.85)}
+.lng-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;padding:0 12px;
+  border-radius:var(--r2);color:var(--ink2);font-size:15px;text-decoration:none}
+.lng-menu a:hover,.lng-menu a:focus-visible{background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none}
+.lng-menu a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.lng-menu .cd{font:700 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;color:var(--ink3)}
+.lng-menu a[aria-current]{color:var(--ink);font-weight:700}
+.lng-menu a[aria-current] .cd{color:var(--red)}
+@media(max-width:720px){.lng{margin-inline-start:auto}}
+@media(prefers-reduced-motion:no-preference){.lng[open] .lng-menu{animation:lngIn .18s var(--ease)}@keyframes lngIn{from{opacity:0;transform:translateY(-4px)}}}
 /* lista je prilepena hore, takze skok z navigacie musi zastavit pod nou */
 section[id]{scroll-margin-top:74px}
 
@@ -184,6 +208,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <nav><div class="wrap">
   <a href="https://projektargo.com/hotlap/de/" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M13 3 5 14h6l-2 7 9-12h-6l1-6Z"/></svg></span>HOTLAP</a>
   <div class="links"><a href="#how">So funktioniert es</a><a href="#xp">XP und Level</a><a href="#teams">Teams und Duelle</a><a href="#plans">Preis</a><a href="#tracks">Für Bahnen</a></div>
+  <details class="lng"><summary aria-label="Sprache: Deutsch" title="Sprache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>DE</span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary>
+    <ul class="lng-menu"><li><a href="https://projektargo.com/hotlap/" hreflang="en" lang="en"><span class="nm">English</span><span class="cd" aria-hidden="true">EN</span></a></li><li><a href="https://projektargo.com/hotlap/sk/" hreflang="sk" lang="sk"><span class="nm">Slovensky</span><span class="cd" aria-hidden="true">SK</span></a></li><li><a href="https://projektargo.com/hotlap/de/" hreflang="de" lang="de" aria-current="page"><span class="nm">Deutsch</span><span class="cd" aria-hidden="true">DE</span></a></li><li><a href="https://projektargo.com/hotlap/fr/" hreflang="fr" lang="fr"><span class="nm">Français</span><span class="cd" aria-hidden="true">FR</span></a></li><li><a href="https://projektargo.com/hotlap/es/" hreflang="es" lang="es"><span class="nm">Español</span><span class="cd" aria-hidden="true">ES</span></a></li><li><a href="https://projektargo.com/hotlap/it/" hreflang="it" lang="it"><span class="nm">Italiano</span><span class="cd" aria-hidden="true">IT</span></a></li><li><a href="https://projektargo.com/hotlap/pl/" hreflang="pl" lang="pl"><span class="nm">Polski</span><span class="cd" aria-hidden="true">PL</span></a></li><li><a href="https://projektargo.com/hotlap/el/" hreflang="el" lang="el"><span class="nm">Ελληνικά</span><span class="cd" aria-hidden="true">EL</span></a></li><li><a href="https://projektargo.com/hotlap/ru/" hreflang="ru" lang="ru"><span class="nm">Русский</span><span class="cd" aria-hidden="true">RU</span></a></li><li><a href="https://projektargo.com/hotlap/ar/" hreflang="ar" lang="ar"><span class="nm">العربية</span><span class="cd" aria-hidden="true">AR</span></a></li><li><a href="https://projektargo.com/hotlap/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="nm">中文</span><span class="cd" aria-hidden="true">ZH</span></a></li><li><a href="https://projektargo.com/hotlap/hi/" hreflang="hi" lang="hi"><span class="nm">हिन्दी</span><span class="cd" aria-hidden="true">HI</span></a></li></ul></details>
 </div></nav>
 
 <header>
@@ -417,5 +443,11 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <div class="wrap" style="margin-top:22px;font-size:13.5px"><a href="https://projektargo.com/hotlap/" hreflang="en" lang="en">English</a> · <a href="https://projektargo.com/hotlap/sk/" hreflang="sk" lang="sk">Slovensky</a> · <a href="https://projektargo.com/hotlap/fr/" hreflang="fr" lang="fr">Français</a> · <a href="https://projektargo.com/hotlap/es/" hreflang="es" lang="es">Español</a> · <a href="https://projektargo.com/hotlap/it/" hreflang="it" lang="it">Italiano</a> · <a href="https://projektargo.com/hotlap/pl/" hreflang="pl" lang="pl">Polski</a> · <a href="https://projektargo.com/hotlap/el/" hreflang="el" lang="el">Ελληνικά</a> · <a href="https://projektargo.com/hotlap/ru/" hreflang="ru" lang="ru">Русский</a> · <a href="https://projektargo.com/hotlap/ar/" hreflang="ar" lang="ar">العربية</a> · <a href="https://projektargo.com/hotlap/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a> · <a href="https://projektargo.com/hotlap/hi/" hreflang="hi" lang="hi">हिन्दी</a></div>
 </footer>
 
+<script>
+/* vyber jazyka hore: zavriet klikom mimo zoznamu alebo klavesom Esc */
+(function(){var d=document.querySelector('details.lng');if(!d)return;
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});})();
+</script>
 </body>
 </html>
