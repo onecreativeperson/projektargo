@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-NTskdWMkmEQGkKsWMY6BLhSyiSTr2fkYpi9pMyXioBo=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-XRY3p9rLJMtydf3TvoHwVzyNXsM3UHNo3JsqHMdxVp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Label Desk · Free EED Label Preview for your data centre</title>
+<meta name="description" content="Free EED Label Preview for one data centre of 500 kW or more: PUE, WUE, REF, ERF and LEEF from your annual totals, the A–G class under the new EU rating scheme and the fields you are missing. By e-mail within 2 working days.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/dc-label-desk/">
+<meta property="og:title" content="DC Label Desk · Know your PUE and WUE class before the label does">
+<meta property="og:description" content="For data centres of 500 kW or more in the EU. Free EED Label Preview from your annual totals, by e-mail within 2 working days.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="DC Label Desk · Know your PUE and WUE class before the label does">
+<meta property="og:url" content="https://projektargo.com/dc-label-desk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E7E9E4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "DC Label Desk", "url": "https://projektargo.com/dc-label-desk/", "serviceType": "Orientation check of data centre KPIs and rating classes under the EU Energy Efficiency Directive", "description": "Free EED Label Preview for one data centre of 500 kW or more: PUE, WUE, REF, ERF and LEEF from your annual totals, the A–G class under the new EU rating scheme and the fields you are missing. By e-mail within 2 working days.", "inLanguage": "en", "areaServed": "EU", "provider": {"@type": "Person", "name": "Stefan Toporcer"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Get the free EED Label Preview"}}</script>
+<style>
+/* DC Label Desk – the data hall raised floor: pale 600 mm floor tiles with perforated cold-aisle tiles, a black 1U rack faceplate whose A–G status LEDs light up the PUE and WUE class, rack-unit numbering down the side of every section and a commissioning sheet as the output. */
+:root{
+  --floor:#E7E9E4;--tile:#D2D6CE;--ink:#121619;--muted:#454C52;--paper:#FBFCF9;
+  --rack:#16191C;--rack2:#22272B;--screw:#5B636A;--on:#2F6F0C;--lime:#9BE15D;
+  --A:#0B8A3E;--B:#4CA43A;--C:#A6C437;--D:#F2D22B;--E:#F0A12A;--F:#E5662A;--G:#D3262B;
+  --rad:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background-color:var(--floor);
+  background-image:linear-gradient(var(--tile) 1px,transparent 1px),linear-gradient(90deg,var(--tile) 1px,transparent 1px);
+  background-size:60px 60px;line-height:1.6;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.mi{font-family:Michroma,"Plus Jakarta Sans",sans-serif;font-weight:400;letter-spacing:.01em}
+section{scroll-margin-top:84px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,22,25,.96);color:#EEF1EC;border-bottom:3px solid var(--on)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-family:Michroma,sans-serif;font-size:14px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(155,225,93,.18)}
+.nav nav{display:flex;align-items:center;gap:22px;font-size:14px}
+.nav nav a.l{text-decoration:none;opacity:.85}
+.nav nav a.l:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-block;background:var(--on);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:var(--rad);border:2px solid var(--on);font-size:15px;line-height:1.3}
+.btn:hover{background:#245708;border-color:#245708}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--D);outline-offset:3px}
+.nav .btn{padding:9px 14px;font-size:14px}
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.eyebrow{font-family:Michroma,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow b{background:var(--ink);color:var(--lime);padding:3px 8px;font-weight:400}
+.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.15;margin:18px 0 20px}
+.nw{white-space:nowrap}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--D) 62%)}
+.lede{font-size:18px;color:#262C31;max-width:36em}
+.cta-row{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin-top:30px}
+.tlink{font-weight:600;text-underline-offset:4px}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+/* rack faceplate motif */
+.rack{background:var(--rack);border-radius:4px;padding:14px;box-shadow:0 18px 0 -8px rgba(18,22,25,.18);color:#E9EDE6;position:relative}
+.rack:before,.rack:after{content:"";position:absolute;top:10px;bottom:10px;width:10px;background:repeating-linear-gradient(var(--rack2) 0 10px,#0c0e10 10px 14px)}
+.rack:before{left:4px}.rack:after{right:4px}
+.unit{background:var(--rack2);margin:0 12px 10px;border-radius:2px;padding:14px 16px 16px;position:relative;border-top:1px solid #343a3f}
+.unit:last-child{margin-bottom:0}
+.unit .tag{font-family:Michroma,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#A9B2B8;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.unit .val{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px;flex-wrap:wrap}
+.unit .val strong{font-family:Michroma,sans-serif;font-size:30px;font-weight:400;color:#fff}
+.unit .val span{font-size:13px;color:#C2CAD0}
+.leds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.led{text-align:center;font-family:Michroma,sans-serif;font-size:11px;padding:6px 0 5px;border-radius:2px;background:#101315;color:#6E777E;border-bottom:3px solid #2b3135}
+.led.on{color:#121619;font-weight:400}
+.led.on.d{background:var(--D);border-color:#b99d10}
+.led.on.c{background:var(--C);border-color:#7d9520}
+.unit.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px}
+.unit.mini div{font-size:12px;color:#C2CAD0}
+.unit.mini b{display:block;font-family:Michroma,sans-serif;font-weight:400;color:#fff;font-size:16px}
+.cap{font-size:12px;color:var(--muted);margin-top:10px;text-align:right}
+/* rack-unit sections */
+.ru{position:relative;padding:80px 0}
+.ru .wrap{display:grid;grid-template-columns:70px minmax(0,1fr);gap:28px}
+.ruler{font-family:Michroma,sans-serif;font-size:11px;color:var(--muted);border-right:2px solid var(--ink);padding-right:12px;text-align:right;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--tile) 29px 30px)}
+.ruler span{display:block}
+.kicker{font-family:Michroma,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--on);font-weight:400}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.25;margin:10px 0 26px}
+.dark{background:var(--ink);color:#EEF1EC}
+.dark .ruler{color:#9AA3A9;border-color:var(--lime);background:repeating-linear-gradient(transparent 0 29px,#262c31 29px 30px)}
+.dark .kicker{color:var(--lime)}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.fact{background:var(--paper);padding:24px 24px 20px}
+.fact .big{font-family:Michroma,sans-serif;font-size:34px;line-height:1.1;display:block;margin-bottom:10px}
+.fact p{font-size:16px}
+.fact small{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.fact.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start;background:#F4F6EF}
+/* scales */
+.scale{margin-bottom:34px}
+.scale h3{font-size:16px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.bar div{padding:12px 6px 10px;color:#121619;font-size:13px;line-height:1.3;border-radius:2px}
+.bar div b{font-family:Michroma,sans-serif;font-weight:400;font-size:20px;display:block}
+.bar .A{background:var(--A);color:#fff}.bar .B{background:var(--B);color:#121619}.bar .C{background:var(--C)}.bar .D{background:var(--D)}.bar .E{background:var(--E)}.bar .F{background:var(--F);color:#121619}.bar .G{background:var(--G);color:#fff}
+.formula{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.formula span{border:1px solid #3c444a;padding:6px 10px;font-size:14px;border-radius:2px}
+.dark small{color:#AEB7BD}
+/* steps along cable tray */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;counter-reset:s}
+.steps:before{content:"";position:absolute;left:0;right:0;top:22px;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 20px)}
+.steps li{position:relative;padding:58px 24px 0 0;counter-increment:s}
+.steps li:before{content:counter(s);position:absolute;top:4px;left:0;width:42px;height:42px;display:grid;place-items:center;background:var(--on);color:#fff;font-family:Michroma,sans-serif;border:4px solid var(--floor)}
+.steps h3{font-size:16px;margin-bottom:8px}
+/* output sheet */
+.sheet{background:var(--paper);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:28px;max-width:900px}
+.sheet .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+.sheet .hd b{font-family:Michroma,sans-serif;font-weight:400}
+.stamp{font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--G);border:2px solid var(--G);padding:3px 8px;text-transform:uppercase;align-self:flex-start}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:18px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #C9CEC6;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;min-width:26px;text-align:center;font-family:Michroma,sans-serif;font-size:12px;padding:2px 6px;border-radius:2px}
+.chip.D{background:var(--D)}.chip.C{background:var(--C)}
+.sheet h3{font-size:14px;margin:18px 0 8px}
+.sheet ul{padding-left:20px;font-size:15px}
+.sheet li{margin-bottom:4px}
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;max-width:980px}
+.pcard{padding:30px;border:2px solid var(--ink)}
+.pcard:first-child{background:var(--paper)}
+.pcard:last-child{background:#1E2428;color:#EEF1EC;transform:translateY(28px);border-color:var(--lime)}
+.eur{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800}
+.pcard .amt{font-family:Michroma,sans-serif;font-size:34px;display:block;margin:10px 0 4px}
+.pcard .per{font-size:14px;opacity:.85}
+.pcard ul{margin:16px 0 0 18px;font-size:15px}
+.why{margin-top:56px;max-width:46em;font-size:15px;color:var(--muted)}
+/* faq */
+details{border-top:2px solid var(--ink);padding:18px 0;max-width:860px}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:Michroma,sans-serif}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;max-width:46em}
+/* privacy & footer */
+.priv p{max-width:52em;margin-bottom:12px;font-size:15px}
+.priv h3{font-size:15px;margin:20px 0 8px}
+footer{background:var(--ink);color:#C9D0D5;padding:40px 0 48px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+.finale{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;border:2px solid var(--ink);background:var(--paper);padding:30px}
+.finale p{max-width:38em}
+@media (prefers-reduced-motion:no-preference){
+  .led.on{animation:blink 2.4s ease-in-out 1}
+  @keyframes blink{0%,30%{filter:brightness(.4)}35%{filter:brightness(1.2)}100%{filter:none}}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .fact.wide{grid-template-columns:minmax(0,1fr)}
+  .price{grid-template-columns:minmax(0,1fr)}
+  .pcard:last-child{transform:none}
+  .why{margin-top:24px}
+}
+@media (max-width:640px){
+  body{font-size:16px;background-size:40px 40px}
+  .wrap{padding:0 16px}
+  .nav nav a.l{display:none}
+  .brand{font-size:12px}
+  .nav .btn{padding:8px 10px;font-size:13px}
+  .hero{padding:40px 0 48px}
+  .lede{font-size:17px}
+  .ru{padding:52px 0}
+  .ru .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .ruler{display:none}
+  .unit .val strong{font-size:24px}
+  .leds{gap:3px}
+  .led{font-size:10px}
+  .bar{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bar div b{font-size:17px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:26px}
+  .steps:before{left:19px;right:auto;top:0;bottom:0;width:6px;height:auto;background:repeating-linear-gradient(var(--ink) 0 14px,transparent 14px 20px)}
+  .steps li{padding:4px 0 0 62px}
+  .sheet{padding:18px;box-shadow:6px 6px 0 var(--ink)}
+  table{font-size:14px}
+  th,td{padding:7px 6px}
+  td.n{white-space:normal}
+  .fact .big{font-size:28px}
+  .pcard{padding:22px}
+  .finale{padding:22px}
+}
+@media (max-width:360px){
+  .nav .btn{font-size:12px;padding:7px 8px}
+  .brand{font-size:11px;gap:6px}
+  .unit.mini{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>DC Label Desk</a>
+    <nav aria-label="Main">
+      <a class="l" href="#why">Why now</a>
+      <a class="l" href="#classes">Classes</a>
+      <a class="l" href="#output">Example</a>
+      <a class="l" href="#early">Early access</a>
+      <a class="btn" href="https://tally.so/r/kb6aOM?ref=site-nav">Free preview</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><b>EED Art. 12</b><span>Data centres from 500 kW</span></p>
+      <h1>Your PUE and WUE are getting a <em>letter from <span class="nw">A to G</span></em>.</h1>
+      <p class="lede">Send the annual totals you already collect for the European database. We calculate PUE, WUE, REF, ERF and LEEF, show the class each would get under the EU rating scheme the Commission adopted on 21 September 2026, and list the fields you are still missing. Free for one data centre, by e-mail within 2 working days.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://tally.so/r/kb6aOM?ref=site-hero">Get the free EED Label Preview</a>
+        <a class="tlink" href="#output">See an example output</a>
+      </div>
+      <p class="note">No payment, no obligation. Orientation only, not an audit or legal advice.</p>
+    </div>
+    <div>
+      <div class="rack" role="img" aria-label="Illustrative rack faceplate: PUE 1.42 lights class D, WUE 0.31 lights class C">
+        <div class="unit">
+          <div class="tag"><span>U41 · PUE</span><span>EDC ÷ EIT</span></div>
+          <div class="val"><strong>1.42</strong><span>9,800 MWh ÷ 6,900 MWh</span></div>
+          <div class="leds" aria-hidden="true"><span class="led">A</span><span class="led">B</span><span class="led">C</span><span class="led on d">D</span><span class="led">E</span><span class="led">F</span><span class="led">G</span></div>
+        </div>
+        <div class="unit">
+          <div class="tag"><span>U40 · WUE</span><span>freshwater ÷ EIT</span></div>
+          <div class="val"><strong>0.31</strong><span>2,150 m³ ÷ 6,900 MWh</span></div>
+          <div class="leds" aria-hidden="true"><span class="led">A</span><span class="led">B</span><span class="led on c">C</span><span class="led">D</span><span class="led">E</span><span class="led">F</span><span class="led">G</span></div>
+        </div>
+        <div class="unit mini" aria-hidden="true">
+          <div>REF<b>0.51</b></div><div>ERF<b>0.00</b></div><div>LEEF<b>0.51</b></div>
+        </div>
+      </div>
+      <p class="cap">Illustrative example, 800 kW colocation data centre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ru" id="why">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>38U</span><span>37U</span><span>36U</span><span>35U</span><span>34U</span><span>33U</span><span>32U</span><span>31U</span></div>
+    <div>
+      <p class="kicker">Why now</p>
+      <h2>The reporting duty is two years old. The classes are new.</h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="big">≥ 500 kW</span>
+          <p>Operators of data centres with an installed IT power demand of at least 500 kW report their information and KPIs to the European database, via a national scheme where one exists, by 15 May every year.</p>
+          <small>Delegated Regulation (EU) 2024/1364, Art. 1 and Art. 3</small>
+        </div>
+        <div class="fact">
+          <span class="big">36%</span>
+          <p>In the first reporting period 770 data centres reported, around 36% of those estimated to fall under the requirement. Six Member States reported none. The Commission says it will accelerate enforcement.</p>
+          <small>Commission report COM(2026) 500, 21 September 2026</small>
+        </div>
+        <div class="fact wide">
+          <span class="big">1.64 vs 1.36</span>
+          <div>
+            <p>Smaller data centres of 500–1,000 kW report an average PUE of 1.64, against an EU average of 1.36. The Commission is also opening a public consultation on minimum performance standards for data centres.</p>
+            <small>Commission report COM(2026) 500, 21 September 2026</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ru dark" id="classes">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>30U</span><span>29U</span><span>28U</span><span>27U</span><span>26U</span><span>25U</span><span>24U</span><span>23U</span></div>
+    <div>
+      <p class="kicker">The rating scheme</p>
+      <h2>Seven classes for PUE, seven for WUE.</h2>
+      <div class="scale">
+        <h3>PUE = total energy ÷ IT energy</h3>
+        <div class="bar">
+          <div class="A"><b>A</b>≤ 1.15</div><div class="B"><b>B</b>≤ 1.25</div><div class="C"><b>C</b>≤ 1.35</div><div class="D"><b>D</b>≤ 1.5</div><div class="E"><b>E</b>≤ 1.7</div><div class="F"><b>F</b>≤ 1.9</div><div class="G"><b>G</b>&gt; 1.9</div>
+        </div>
+      </div>
+      <div class="scale">
+        <h3>WUE = freshwater input (m³) ÷ IT energy (MWh)</h3>
+        <div class="bar">
+          <div class="A"><b>A</b>≤ 0.1</div><div class="B"><b>B</b>≤ 0.2</div><div class="C"><b>C</b>≤ 0.4</div><div class="D"><b>D</b>≤ 0.6</div><div class="E"><b>E</b>≤ 0.8</div><div class="F"><b>F</b>≤ 1.0</div><div class="G"><b>G</b>&gt; 1.0</div>
+        </div>
+      </div>
+      <p>The scheme also defines a label for each data centre, with the PUE and WUE classes, the energy breakdown, cooling degree days, grid flexibility, waste heat reuse readiness and a QR code assigned by the European database. It adds a new indicator, LEEF, the share of low-emission energy.</p>
+      <div class="formula"><span>REF = renewables ÷ total</span><span>ERF = reused heat ÷ total</span><span>LEEF = low-emission energy ÷ total</span></div>
+      <p style="margin-top:18px"><small>Annexes I–III to Commission Delegated Regulation C(2026) 3472, 21 September 2026</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="ru" id="how">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>22U</span><span>21U</span><span>20U</span><span>19U</span><span>18U</span><span>17U</span></div>
+    <div>
+      <p class="kicker">How it works</p>
+      <h2>Three steps, no site visit.</h2>
+      <ol class="steps">
+        <li><h3>Send your totals</h3><p>A two-page form: installed IT power, total and IT energy, water, energy sources and reused heat for one calendar year.</p></li>
+        <li><h3>We run the numbers</h3><p>KPIs with the official formulas, the class on each scale and five plausibility checks against your inputs.</p></li>
+        <li><h3>You get the preview</h3><p>An e-mail within 2 working days with the results, the missing fields and three measures that would move your class most.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ru" id="output">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>16U</span><span>15U</span><span>14U</span><span>13U</span><span>12U</span><span>11U</span><span>10U</span><span>9U</span></div>
+    <div>
+      <p class="kicker">What you get</p>
+      <h2>An EED Label Preview, one sheet per data centre.</h2>
+      <div class="sheet">
+        <div class="hd"><b>EED Label Preview · DC-01</b><span class="stamp">Illustrative example</span></div>
+        <table>
+          <thead><tr><th>Indicator</th><th>Value</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td>PUE (EDC ÷ EIT)</td><td class="n">9,800,000 ÷ 6,900,000 = 1.42</td><td><span class="chip D">D</span></td></tr>
+            <tr><td>WUE (freshwater ÷ EIT)</td><td class="n">2,150 m³ ÷ 6,900 MWh = 0.31</td><td><span class="chip C">C</span></td></tr>
+            <tr><td>REF (renewables ÷ EDC)</td><td class="n">5,000,000 ÷ 9,800,000 = 0.51</td><td>–</td></tr>
+            <tr><td>ERF (reused heat ÷ EDC)</td><td class="n">0</td><td>–</td></tr>
+          </tbody>
+        </table>
+        <h3>Plausibility checks</h3>
+        <ul>
+          <li>PUE between 1.0 and 3.0: passed.</li>
+          <li>EIT measured at UPS output: matches the standard measurement point.</li>
+          <li>Water: total and freshwater given as equal. Check whether any input is not freshwater.</li>
+        </ul>
+        <h3>Fields the rating scheme asks for that are missing</h3>
+        <ul>
+          <li>Freshwater input (WIN-FRE) metered separately.</li>
+          <li>Nuclear energy split (ENUC-GOO, ENUC-PPA, ENUC-OS) for LEEF.</li>
+          <li>Waste heat reuse readiness and grid flexibility.</li>
+        </ul>
+        <h3>Three measures with the biggest effect</h3>
+        <ul>
+          <li>PUE from 1.42 to 1.35 moves you from D to C: here that means about 485 MWh less non-IT energy a year.</li>
+          <li>Meter freshwater separately: WUE counts only freshwater, so a non-fresh source can lower the figure.</li>
+          <li>Cover the remaining 4,800 MWh of grid electricity with Guarantees of Origin to raise REF and LEEF.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ru dark" id="early">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>8U</span><span>7U</span><span>6U</span><span>5U</span><span>4U</span><span>3U</span></div>
+    <div>
+      <p class="kicker">Early access</p>
+      <h2>For teams that want it handled every year.</h2>
+      <div class="price" style="color:var(--ink)">
+        <div class="pcard">
+          <span class="mi">EED Annual Pack</span>
+          <span class="amt">590 <span class="eur">€</span></span>
+          <span class="per">set-up per data centre, excl. VAT</span>
+          <ul><li>Annual report ready to enter in the European database or your national scheme by 15 May</li><li>All KPIs and classes recalculated</li></ul>
+        </div>
+        <div class="pcard">
+          <span class="mi">DC Label Watch</span>
+          <span class="amt">169 <span class="eur">€</span></span>
+          <span class="per">per month, excl. VAT</span>
+          <ul><li>Monthly KPIs and class tracking</li><li>Alerts when the rules change, including the planned minimum performance standards</li></ul>
+        </div>
+      </div>
+      <p class="why" style="color:#C9D0D5">Why this price: the annual report is mandatory every 15 May, and under the rating scheme each data centre's PUE and WUE get a class on a label. No payment is taken now; tell us in the form if you want early access.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ru" id="faq">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>2U</span><span>1U</span></div>
+    <div>
+      <p class="kicker">FAQ</p>
+      <h2>Questions operators ask</h2>
+      <details><summary>Does the reporting duty apply to us?</summary><p>It applies to operators of data centres with an installed IT power demand of at least 500 kW. Each data centre at a different location reports separately. If you are below that, the preview still shows where you stand.</p></details>
+      <details><summary>Which year should we use?</summary><p>The report covers the calendar year before the reporting year. Use the totals of one full calendar year, for example the year you reported in May 2026.</p></details>
+      <details><summary>Is this an audit or a submission for us?</summary><p>No. The free preview is an orientation calculation from the figures you send. It does not check your meters, does not submit anything and is not legal advice.</p></details>
+      <details><summary>What if we do not meter water or heat reuse?</summary><p>Leave the field empty. The preview marks the indicator as missing and tells you what the scheme expects to be measured.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ru priv" id="privacy">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"><span>0U</span></div>
+    <div>
+      <p class="kicker">Privacy</p>
+      <h2>Your data</h2>
+      <p>DC Label Desk is operated by Štefan Toporcer, an individual based in Slovakia (not a registered company). Contact: <a href="mailto:toporcer.stefan@gmail.com">toporcer.stefan@gmail.com</a></p>
+      <p>The form collects your work e-mail, company, website, name, country, role and the data centre figures you enter. They are used only to prepare and send your EED Label Preview and, if you ask for it, information about early access.</p>
+      <p>Tools used: Tally (form), Gmail (e-mail) and Anthropic Claude (preparing the output). Data is kept for 12 months. You can ask for access to your data or for its deletion by e-mail at any time.</p>
+      <p><b>Analytics.</b> This site counts visits and clicks with PostHog (EU servers) in cookieless mode: nothing is stored on your device and IP addresses are anonymised. It is used only to see how the page is used, not to identify you.</p>
+      <p>The output is for orientation only and is not legal or professional advice.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ru" style="padding-top:0">
+  <div class="wrap">
+    <div></div>
+    <div class="finale">
+      <p><b>One data centre, one sheet, two working days.</b> Know your PUE and WUE class before anyone else reads it on a label.</p>
+      <a class="btn" href="https://tally.so/r/kb6aOM?ref=site-footer">Get the free EED Label Preview</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>DC Label Desk · operated by Štefan Toporcer · <a href="#privacy">Privacy</a></span>
+    <a href="https://projektargo.com/">Projekt Argo</a>
+  </div>
+</footer>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
