@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-gaAZBLQcRKmnyCIUUS+OThmefYEP+GlrKpH7dlsQ3eY=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-XRY3p9rLJMtydf3TvoHwVzyNXsM3UHNo3JsqHMdxVp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGSA Desk · ADR 2027 impact sheet for every client of a safety adviser</title>
+<meta name="description" content="Free ADR 2027 Client Impact Sheet for external dangerous goods safety advisers (DGSA): what ADR 2027 may change for up to 5 clients, the 30 June 2027 transition date and an annual report outline for your country.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/dgsa-desk/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/dgsa-desk/">
+<link rel="alternate" hreflang="sk" href="https://projektargo.com/dgsa-desk-sk/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/dgsa-desk/">
+<meta property="og:title" content="DGSA Desk · Every client, checked against ADR 2027">
+<meta property="og:description" content="For external dangerous goods safety advisers. Describe up to 5 clients anonymously and get a free ADR 2027 impact sheet by e-mail within 2 working days.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="DGSA Desk · Every client, checked against ADR 2027">
+<meta property="og:url" content="https://projektargo.com/dgsa-desk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17358F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Familjen+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "DGSA Desk", "url": "https://projektargo.com/dgsa-desk/", "serviceType": "Orientation check of ADR 2027 changes per client for dangerous goods safety advisers", "description": "Free ADR 2027 Client Impact Sheet for external dangerous goods safety advisers (DGSA): what ADR 2027 may change for up to 5 clients, the 30 June 2027 transition date and an annual report outline for your country.", "inLanguage": "en", "areaServed": ["GB", "IE", "SK", "CZ"], "provider": {"@type": "Person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Get the free ADR 2027 sheet"}}</script>
+<style>
+/* DGSA Desk – the safety adviser's card-index drawer on a cobalt desk: one cream index card per client, an ADR hazard-diamond tab on each card, a ruled register instead of a grid of tiles, mint marker for what changes in 2027. */
+:root{--cob:#17358F;--cob2:#1E43AD;--cob3:#10276B;--card:#FBF7EA;--card2:#F1EBD6;--ink:#13203F;--text:#33405E;--muted:#55607A;--rule:#D8CFB4;--on:#F4F1E8;--on2:#C9D3F2;--mint:#7DF0C4;--mint-d:#0E6B4C;--red:#C8261E;--max:1240px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cob);color:var(--on);font:17px/1.6 "Familjen Grotesk",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+section{scroll-margin-top:84px}
+.w{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3,.disp{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.06}
+.mono{font-family:"Fira Code",ui-monospace,monospace}
+.kick{font-family:"Fira Code",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--mint);color:var(--ink);font-weight:700;text-decoration:none;padding:16px 26px;border-radius:2px;box-shadow:4px 4px 0 var(--cob3);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--cob3)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.tlink{color:var(--on);font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--mint)}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(16,39,107,.96);border-bottom:1px solid rgba(244,241,232,.18)}
+.nav .w{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Unbounded,sans-serif;font-weight:800;font-size:16px;white-space:nowrap}
+.brand i{width:18px;height:18px;background:var(--mint);transform:rotate(45deg);display:block;border:2px solid var(--on)}
+.links{display:flex;gap:20px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.86}.links a:hover{opacity:1;text-decoration:underline}
+.lang{font-family:"Fira Code",monospace;font-size:13px;text-decoration:none;border:1px solid var(--on2);padding:5px 9px;border-radius:2px}
+.nav .btn{padding:10px 16px;font-size:15px;box-shadow:none}
+/* hero */
+.hero{padding:76px 0 96px;position:relative}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,66px);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.lead{font-size:20px;color:var(--on2);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px}
+.fine{font-size:14px;color:var(--on2);margin-top:18px}
+/* card drawer motif */
+.drawer{position:relative;height:420px}
+.drawer .tray{position:absolute;z-index:4;left:0;right:0;bottom:0;height:120px;background:var(--cob3);border-radius:4px 4px 10px 10px;box-shadow:inset 0 10px 0 rgba(0,0,0,.18)}
+.drawer .tray b{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:84px;height:22px;border:3px solid var(--on2);border-top:0;border-radius:0 0 10px 10px}
+.ic{position:absolute;left:6%;right:6%;background:var(--card);color:var(--ink);border-radius:6px 6px 2px 2px;box-shadow:0 2px 0 var(--rule),0 18px 30px rgba(5,14,45,.35);padding:18px 20px 16px 76px;min-height:120px}
+.ic::before{content:"";position:absolute;left:0;right:0;top:44px;border-top:2px solid #E7A9A4}
+.ic .lines{position:absolute;left:0;right:0;top:46px;bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 23px,#E3DCC5 23px 24px)}
+.ic .tag{position:absolute;left:16px;top:16px;width:42px;height:42px;transform:rotate(45deg);border:2px solid var(--ink);display:grid;place-items:center}
+.ic .tag span{transform:rotate(-45deg);font:700 13px "Fira Code",monospace}
+.ic .who{position:relative;font:600 13px "Fira Code",monospace;color:var(--muted);letter-spacing:.02em}
+.ic .what{position:relative;font-weight:700;font-size:17px;margin-top:10px;line-height:1.35}
+.ic .chg{position:relative;display:inline-block;margin-top:8px;background:var(--mint);font:500 13px "Fira Code",monospace;padding:3px 8px;line-height:1.4}
+.c1{top:0;transform:rotate(-2.5deg)}.c2{top:52px;transform:rotate(1.6deg)}.c3{top:104px;transform:rotate(-.8deg)}.c4{top:156px;z-index:3;padding-bottom:20px}
+.c1 .chg,.c2 .chg,.c3 .chg,.c1 .what,.c2 .what,.c3 .what{display:none}
+.t3{background:var(--red);color:#fff}.t9{background:linear-gradient(135deg,transparent 50%,#fff 50%),repeating-linear-gradient(45deg,var(--ink) 0 4px,#fff 4px 8px)}.t9 span{translate:4px 4px}.t8{background:linear-gradient(#fff 50%,var(--ink) 50%)}.t8 span{color:#fff;background:var(--ink);padding:0 3px}
+.stamp{position:absolute;right:4%;top:-14px;z-index:5;transform:rotate(6deg);border:2px solid var(--mint);color:var(--mint);font:500 12px "Fira Code",monospace;padding:4px 8px;letter-spacing:.08em;text-transform:uppercase;background:var(--cob)}
+/* why now: ruled register */
+.why{background:var(--card);color:var(--ink);padding:88px 0}
+.why h2,.how h2,.get h2,.ea h2,.faq h2,.priv h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:14px}
+.sub{color:var(--text);max-width:40em;font-size:18px}
+.reg{margin-top:40px;border-top:3px solid var(--ink)}
+.reg .row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.reg .d{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;color:var(--cob)}
+.reg .t{font-size:18px;font-weight:600}
+.reg .s{font-size:13px;color:var(--muted)}
+.reg .s a{color:var(--muted)}
+.uk{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:0;border:2px solid var(--ink)}
+.uk div{padding:22px 20px;border-right:1px solid var(--rule)}
+.uk div:last-child{border-right:0;background:var(--card2)}
+.uk b{display:block;font-family:Unbounded,sans-serif;font-size:34px;color:var(--cob);line-height:1.1;margin-bottom:6px}
+.uk p{font-size:15px;color:var(--text)}
+.src{font-size:13px;color:var(--muted);margin-top:12px}.src a{color:var(--muted)}
+/* how */
+.how{padding:92px 0}
+.how .sub{color:var(--on2)}
+.steps{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--on)}
+.step{padding:26px 26px 30px 0;position:relative}
+.step+.step{padding-left:26px;border-left:1px dashed rgba(244,241,232,.35)}
+.step .n{font:500 14px "Fira Code",monospace;color:var(--mint)}
+.step h3{font-size:20px;margin:12px 0 10px;line-height:1.25}
+.step p{color:var(--on2);font-size:16px}
+/* what you get */
+.get{background:var(--card2);color:var(--ink);padding:92px 0}
+.sheet{margin-top:40px;background:var(--card);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--cob);position:relative}
+.sheet .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:16px 20px;border-bottom:2px solid var(--ink);font:500 13px "Fira Code",monospace}
+.sheet .ill{color:var(--red);border:2px solid var(--red);padding:2px 8px;text-transform:uppercase;letter-spacing:.08em;transform:rotate(-2deg)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 20px;border-bottom:1px solid var(--rule)}
+th{font:500 12px "Fira Code",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td .m{background:var(--mint);padding:1px 6px;white-space:nowrap;font-family:"Fira Code",monospace;font-size:13px}
+.outl{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.outl .box{border-left:6px solid var(--cob);padding:6px 0 6px 20px}
+.outl h3{font-size:18px;margin-bottom:8px}
+.outl p,.outl li{font-size:16px;color:var(--text)}
+.outl ul{margin-left:18px}
+.not{margin-top:36px;font-size:15px;color:var(--text);max-width:50em}
+/* early access */
+.ea{padding:92px 0}
+.ea .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ea .sub{color:var(--on2)}
+.ea ul{margin:22px 0 0 0;list-style:none}
+.ea li{padding:10px 0 10px 30px;border-bottom:1px solid rgba(244,241,232,.18);position:relative;color:var(--on2)}
+.ea li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;background:var(--mint);transform:rotate(45deg)}
+.price{background:var(--card);color:var(--ink);padding:30px 30px 28px;border-radius:6px 6px 2px 2px;position:relative}
+.price .tabx{position:absolute;top:-22px;left:30px;background:var(--card);padding:6px 16px 0;border-radius:6px 6px 0 0;font:500 13px "Fira Code",monospace}
+.tier{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.tier b{font-family:Unbounded,sans-serif;font-size:28px;color:var(--cob);white-space:nowrap}
+.tier span{color:var(--text)}
+.price .why2{font-size:14px;color:var(--muted);margin:16px 0 22px}
+.price .btn{box-shadow:4px 4px 0 var(--ink)}
+/* faq */
+.faq{background:var(--card);color:var(--ink);padding:92px 0}
+.faq .w{max-width:900px}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+details:first-of-type{border-top:3px solid var(--ink);margin-top:30px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Fira Code",monospace;color:var(--cob)}
+details[open] summary::after{content:"\2013"}
+details p{margin-top:10px;color:var(--text)}
+/* privacy */
+.priv{background:var(--card2);color:var(--ink);padding:80px 0}
+.priv .w{max-width:900px}
+.priv p{color:var(--text);margin-top:12px;font-size:16px}
+/* footer */
+.foot{padding:56px 0 70px}
+.foot .w{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
+.foot p{color:var(--on2);font-size:14px;max-width:40em}
+@media (max-width:980px){
+ .links{display:none}
+ .nav .lang{margin-left:auto}
+ .hero .w{grid-template-columns:minmax(0,1fr)}
+ .ea .w,.outl{grid-template-columns:minmax(0,1fr)}
+ .uk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .uk div:nth-child(2){border-right:0}.uk div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .w{padding:0 16px}
+ .nav .w{gap:10px;height:60px}
+ .brand{font-size:14px}.brand i{width:14px;height:14px}
+ .nav .btn{padding:9px 11px;font-size:13px}
+ .hero{padding:44px 0 64px}
+ .lead{font-size:18px}
+ .hero h1{font-size:clamp(26px,8.6vw,34px);overflow-wrap:break-word;hyphens:auto}
+ h2{overflow-wrap:break-word;hyphens:auto}
+ .drawer{height:380px}
+ .ic{left:0;right:0;padding:14px 14px 14px 62px;min-height:108px}
+ .ic .tag{left:12px;top:14px;width:34px;height:34px}
+ .ic .what{font-size:15px}
+ .c2{top:46px}.c3{top:92px}.c4{top:138px}
+ .stamp{right:0}
+ .reg .row{grid-template-columns:minmax(0,1fr);gap:6px}
+ .uk{grid-template-columns:minmax(0,1fr)}
+ .uk div{border-right:0;border-bottom:1px solid var(--rule)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .step,.step+.step{padding:22px 0;border-left:0;border-bottom:1px dashed rgba(244,241,232,.35)}
+ table,thead,tbody,tr,th,td{display:block}
+ thead{display:none}
+ tr{border-bottom:2px solid var(--rule);padding:8px 0}
+ td{border:0;padding:6px 16px}
+ td::before{content:attr(data-l);display:block;font:500 11px "Fira Code",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+ .sheet{box-shadow:6px 6px 0 var(--cob)}
+ .price{padding:26px 18px 22px}
+ .tier{flex-wrap:wrap}
+ .tier b{font-size:24px}
+}
+@media (max-width:360px){.nav .btn{display:none}}
+@media (prefers-reduced-motion:no-preference){
+ .ic{transition:transform .35s var(--ease)}
+ .drawer:hover .c4{transform:translateY(-8px)}
+ .hero .ic{animation:rise .7s var(--ease) both}
+ .c2{animation-delay:.08s!important}.c3{animation-delay:.16s!important}.c4{animation-delay:.24s!important}
+ @keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<header class="nav"><div class="w">
+<a class="brand" href="#top"><i></i>DGSA Desk</a>
+<nav class="links"><a href="#why">Why now</a><a href="#how">How it works</a><a href="#sample">Sample</a><a href="#early">Early access</a><a href="#faq">FAQ</a></nav>
+<a class="lang" href="https://projektargo.com/dgsa-desk-sk/" hreflang="sk" lang="sk">SK</a>
+<a class="btn" href="https://tally.so/r/DqdV5b?ref=site-nav">Get the free sheet</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="w">
+<div>
+<p class="kick">For external dangerous goods safety advisers (DGSA)</p>
+<h1>Every client, checked against <em>ADR&nbsp;2027.</em></h1>
+<p class="lead">ADR 2027 applies from 1 January 2027 and ADR 2025 may be used only until 30 June 2027. Describe up to five clients anonymously and get, by e-mail within 2 working days, the ADR 2027 changes worth checking for each one, plus an annual report outline for your country.</p>
+<div class="acts"><a class="btn" href="https://tally.so/r/DqdV5b?ref=site-hero">Get the free ADR 2027 sheet</a><a class="tlink" href="#sample">See a sample sheet</a></div>
+<p class="fine">Free. No payment, no obligation. Orientation only, not legal advice.</p>
+</div>
+<div class="drawer" aria-hidden="true"><div class="stamp">Illustrative</div><div class="ic c1"><div class="lines"></div><div class="tag t3"><span>3</span></div><div class="who">Client A · carrier</div><div class="what">UN 1202 diesel in tanks</div><div class="chg">HVO now covered by UN 1202</div></div><div class="ic c2"><div class="lines"></div><div class="tag t8"><span>8</span></div><div class="who">Client B · consignor</div><div class="what">Class 8 in limited quantities</div><div class="chg">Table A entries amended</div></div><div class="ic c3"><div class="lines"></div><div class="tag t9"><span>9</span></div><div class="who">Client C · consignor</div><div class="what">Batteries installed in a container</div><div class="chg">UN 3536 split into 3536, 3563, 3564</div></div><div class="ic c4"><div class="lines"></div><div class="tag t9"><span>9</span></div><div class="who">Client D · carrier</div><div class="what">Battery energy storage units</div><div class="chg">Orange plates with the UN number on the unit</div></div><div class="tray"><b></b></div></div>
+</div></section>
+<section class="why" id="why"><div class="w">
+<h2>Why now</h2><p class="sub">Each ADR edition lands on every client at once. The dates below are the same for all of them.</p>
+<div class="reg"><div class="row"><div class="d">1 Jan 2027</div><div class="t">ADR 2027 applies.</div><div class="s"><a href="https://data.consilium.europa.eu/doc/document/ST-13960-2026-INIT/en/pdf">EU Council document ST 13960/2026; trans.info, 6 Oct 2026</a></div></div><div class="row"><div class="d">30 Jun 2027</div><div class="t">Last day on which goods may still be carried under ADR 2025.</div><div class="s"><a href="https://data.consilium.europa.eu/doc/document/ST-13960-2026-INIT/en/pdf">EU Council document ST 13960/2026</a></div></div><div class="row"><div class="d">31 Dec 2027</div><div class="t">Last day for the current instructions in writing (5.4.3) in the cab.</div><div class="s"><a href="https://trans.info/en/adr-2027-changes-507286">trans.info, ADR 2027 changes</a></div></div><div class="row"><div class="d">31 Dec 2030</div><div class="t">End of the transition for the lower exempted quantity (50 kg → 20 kg) for nine UN numbers, incl. UN 1005 and UN 1017.</div><div class="s"><a href="https://trans.info/en/adr-2027-changes-507286">trans.info, ADR 2027 changes</a></div></div></div>
+<h3 class="disp" style="font-size:20px;margin-top:56px">What UK safety advisers told the Department for Transport</h3>
+<div class="uk" style="margin-top:18px"><div><b>2,226</b><p>DGSAs in the UK (March 2025)</p></div><div><b>30%</b><p>of 268 DGSAs who answered work as external contractors</p></div><div><b>54%</b><p>of external DGSAs advise more than 5 companies</p></div><div><b>95</b><p>asked for an annual report template; the DfT published one on 15 January 2026</p></div></div>
+<p class="src">Sources: <a href="https://assets.publishing.service.gov.uk/media/69381f3e6a12691d48491c67/dangerous-goods-safety-advisers-review.pdf">DfT, DGSA Call for Evidence Report 2025</a>; <a href="https://www.gov.uk/government/publications/carriage-of-dangerous-goods-annual-report-template">GOV.UK, annual report template</a>.</p>
+</div></section>
+<section class="how" id="how"><div class="w">
+<h2>How it works</h2><p class="sub">Two short form pages. No client names, no documents to upload.</p>
+<div class="steps"><div class="step"><div class="n">01</div><h3>Describe up to 5 clients</h3><p>Country, role (consignor, carrier, filler, packer, loader, consignee), UN numbers or classes and how the goods travel. One line per client.</p></div><div class="step"><div class="n">02</div><h3>We check them against ADR 2027</h3><p>Each client is compared with the published list of ADR 2027 amendments (UNECE ECE/TRANS/WP.15/274) and the transition dates.</p></div><div class="step"><div class="n">03</div><h3>You get the sheet by e-mail</h3><p>Within 2 working days: points to check per client, key dates and an annual report outline for your country.</p></div></div>
+</div></section>
+<section class="get" id="sample"><div class="w">
+<h2>What you get</h2><p class="sub">One sheet, one row per client. Below is an illustrative example, not a real client.</p>
+<div class="sheet"><div class="hd"><span>ADR 2027 Client Impact Sheet · sample</span><span class="ill">Illustrative example</span></div>
+<table><thead><tr><th>Client</th><th>Role and goods</th><th>ADR 2027 points to check</th><th>Deadline</th></tr></thead><tbody><tr><td data-l="Client">A</td><td data-l="Role and goods">Carrier · UN 1202 in tanks</td><td data-l="ADR 2027 points to check">Amended UN 1202 entry: paraffinic fuels such as HVO now covered</td><td data-l="Deadline"><span class="m">30 Jun 2027</span></td></tr><tr><td data-l="Client">B</td><td data-l="Role and goods">Consignor · returned lithium-ion batteries</td><td data-l="ADR 2027 points to check">Special provision 680: description of carriage conditions attached to the transport document for damaged batteries in P911 / LP906</td><td data-l="Deadline"><span class="m">30 Jun 2027</span></td></tr><tr><td data-l="Client">C</td><td data-l="Role and goods">Consignor · batteries in a container</td><td data-l="ADR 2027 points to check">UN 3536 split into UN 3536, UN 3563, UN 3564; orange plates on the unit</td><td data-l="Deadline"><span class="m">30 Jun 2027</span></td></tr><tr><td data-l="Client">D</td><td data-l="Role and goods">Carrier · all classes</td><td data-l="ADR 2027 points to check">New instructions in writing (5.4.3); remote and e-learning driver training allowed (8.2.2)</td><td data-l="Deadline"><span class="m">31 Dec 2027</span></td></tr></tbody></table></div>
+<div class="outl"><div class="box"><h3>Annual report outline for your country</h3><ul><li>United Kingdom: structure of the DfT template (arrangements, training, quantities by type)</li><li>Slovakia: the 10 sections of the prescribed model, Annex 6a to Decree No. 124/2012 Coll.</li><li>Germany: minimum content and the 6-month deadline under § 8 GbV</li><li>Other ADR countries: the duties listed in ADR 1.8.3.3</li></ul></div><div class="box"><h3>Kept for five years</h3><p>ADR 1.8.3.3: annual reports are preserved for five years and made available to the national authorities on request (as quoted by BADGP). The paid version keeps that archive for you.</p></div></div>
+<p class="not">The sheet points to what to check. It does not classify goods, does not replace the full ADR text and is not legal advice. The safety adviser stays responsible for advice given to clients.</p>
+</div></section>
+<section class="ea" id="early"><div class="w">
+<div><h2>Early access</h2><p class="sub">For advisers who want this for their whole client list, all year.</p><ul><li>Client register with UN numbers, roles and activities</li><li>Impact of each new ADR edition per client</li><li>Annual report drafts in your national template</li><li>Training and incident records per client</li><li>Five-year archive of annual reports</li></ul></div>
+<div class="price"><div class="tabx">Early access · excl. VAT</div><div class="tier"><b>from €79 / month</b><span>up to 15 clients</span></div><div class="tier"><b>€149 / month</b><span>up to 50 clients</span></div><div class="tier"><b>€290</b><span>one-off setup</span></div><p class="why2">Why this price: below the €269 / month plan in which ADRpilot includes its PDF annual report, and with a client register built for advisers with many clients.</p><a class="btn" href="https://tally.so/r/DqdV5b?ref=site-pricing">Join early access</a><p class="why2" style="margin:14px 0 0">Sign-up uses the same short form. No payment now.</p></div>
+</div></section>
+<section class="faq" id="faq"><div class="w"><h2>Questions</h2><details><summary>Do I need to name my clients?</summary><p>No. Country, role, UN numbers or classes and how the goods travel are enough.</p></details><details><summary>Which countries does the annual report outline cover?</summary><p>The United Kingdom, Slovakia and Germany in detail, based on their official templates and rules. For other ADR countries the outline follows ADR 1.8.3.3.</p></details><details><summary>Is this legal advice?</summary><p>No. It is an orientation sheet built from public sources. You remain responsible for the advice you give.</p></details><details><summary>What happens after the free sheet?</summary><p>Nothing, unless you ask. If you tick interest in the paid version, you get an early access invitation when it opens.</p></details></div></section>
+<section class="priv" id="privacy"><div class="w"><h2>Privacy</h2><p>DGSA Desk is operated by Štefan Toporcer, an individual based in Slovakia (not a registered company). Contact: toporcer.stefan@gmail.com</p><p>The form collects your work e-mail, company, website, name, country, role, the number of undertakings you advise, anonymous client descriptions, your current template, what takes most of your time and your interest in the paid version. They are used only to prepare and send your sheet and, if you ask, an early access invitation.</p><p>Tools: Tally (form), Gmail (sending), Anthropic Claude (preparing the sheet). Data are kept for 12 months. You can ask for access to or deletion of your data by e-mail at any time.</p><p><b>Analytics.</b> This site counts visits and clicks with PostHog (EU servers) in cookieless mode: nothing is stored on your device and IP addresses are anonymised. It is used only to see how the page is used, not to identify you.</p><p>The sheet is indicative and is not a legal or professional opinion.</p></div></section>
+</main>
+<footer class="foot"><div class="w">
+<p>DGSA Desk is one of the engines of Projekt Argo by Štefan Toporcer. <a href="https://projektargo.com/">projektargo.com</a></p>
+<a class="btn" href="https://tally.so/r/DqdV5b?ref=site-footer">Get the free ADR 2027 sheet</a>
+</div></footer>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
