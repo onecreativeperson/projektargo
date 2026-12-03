@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-Kdv89mZb82rGcWmzYm1Vxo95q3vH9dPjeWuNUYXCqfs=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-XRY3p9rLJMtydf3TvoHwVzyNXsM3UHNo3JsqHMdxVp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Bill Desk CY · Πόσο πληρώνει πραγματικά η επιχείρησή σας ανά kWh</title>
+<meta name="description" content="Δωρεάν Power Bill Check για μεγάλους καταναλωτές ρεύματος στην Κύπρο: κόστος ανά kWh ανά συνιστώσα σε σύγκριση με τα δημοσιευμένα τιμολόγια της ΑΗΚ, έλεγχος κωδικού τιμολογίου, εύρος εξοικονόμησης και έτοιμο αίτημα προσφοράς.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/power-bill-cy-el/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/power-bill-cy/">
+<link rel="alternate" hreflang="el" href="https://projektargo.com/power-bill-cy-el/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/power-bill-cy/">
+<meta property="og:title" content="Power Bill Desk CY · Ο λογαριασμός ρεύματος, γραμμή προς γραμμή">
+<meta property="og:description" content="Δωρεάν Power Bill Check για μεγάλους καταναλωτές ρεύματος στην Κύπρο: κόστος ανά kWh ανά συνιστώσα σε σύγκριση με τα δημοσιευμένα τιμολόγια της ΑΗΚ, έλεγχος κωδικού τιμολογίου, εύρος εξοικονόμησης και έτοιμο αίτημα προσφοράς.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="Power Bill Desk CY · Ο λογαριασμός ρεύματος, γραμμή προς γραμμή">
+<meta property="og:url" content="https://projektargo.com/power-bill-cy-el/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10161F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Power Bill Desk CY", "url": "https://projektargo.com/power-bill-cy-el/", "serviceType": "Ανάλυση λογαριασμών ρεύματος και υποστήριξη διαγωνισμού προμηθευτή για επιχειρήσεις στην Κύπρο", "description": "Δωρεάν Power Bill Check για μεγάλους καταναλωτές ρεύματος στην Κύπρο: κόστος ανά kWh ανά συνιστώσα σε σύγκριση με τα δημοσιευμένα τιμολόγια της ΑΗΚ, έλεγχος κωδικού τιμολογίου, εύρος εξοικονόμησης και έτοιμο αίτημα προσφοράς.", "inLanguage": "el", "areaServed": "CY", "provider": {"@type": "Person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Δωρεάν Power Bill Check"}}</script>
+<style>
+/* Power Bill Desk CY – a night meter room: graphite wall, an old Ferraris meter with a lime LCD and a spinning disc, and the electricity bill torn off a till roll, every cost component on its own receipt line. */
+:root{--wall:#10161F;--wall2:#17202C;--panel:#1D2835;--line:#2E3B4B;--txt:#D7DFE9;--dim:#9AA8B9;--lcd:#C6F36D;--lcd-d:#1E2A12;--roll:#FFFDF4;--roll2:#F1EEE2;--ink:#1C1F24;--grey:#5B6470;--red:#FF6B6B;--max:1240px;--ease:cubic-bezier(.22,.8,.25,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--wall);color:var(--txt);font:18px/1.6 "Alegreya Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+section{scroll-margin-top:84px}
+.w{max-width:var(--max);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lcd);color:var(--ink);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+h1,h2,h3{font-family:"Advent Pro",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;color:#F4F7FA}
+.mono{font-family:"Cousine",ui-monospace,monospace}
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:rgba(16,22,31,.95);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:22px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Advent Pro",sans-serif;font-weight:700;font-size:22px;color:#fff;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--lcd);box-shadow:0 0 0 3px var(--lcd-d)}
+.brand small{font:400 12px "Cousine",monospace;color:var(--lcd);border:1px solid var(--lcd);padding:1px 5px;border-radius:3px}
+.links{display:flex;gap:20px;margin-left:auto;list-style:none}
+.links a{text-decoration:none;font-size:15.5px;color:var(--dim)}
+.links a:hover{color:var(--lcd)}
+.lang{font:700 13px/1 "Cousine",monospace;text-decoration:none;color:var(--txt);border:1px solid var(--line);padding:8px 10px;border-radius:4px}
+.lang:hover{border-color:var(--lcd);color:var(--lcd)}
+.btn{display:inline-block;background:var(--lcd);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:4px;border-bottom:4px solid #8DB43A;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:9px 14px;font-size:14.5px;border-bottom-width:3px}
+/* hero */
+.hero{padding:70px 0 80px;background:radial-gradient(ellipse at 78% 30%,#1B2533 0,var(--wall) 60%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.eyebrow{font:400 13.5px/1.4 "Cousine",monospace;color:var(--lcd);margin-bottom:22px}
+h1{font-size:clamp(38px,5vw,66px);line-height:1.02;font-weight:600}
+h1 .n{display:inline-block;font-family:"Cousine",monospace;font-weight:700;color:var(--lcd-d);background:var(--lcd);padding:0 .14em;border-radius:6px;font-size:.92em;line-height:1.12;margin:.08em 0}
+h1 .c{display:block;font-weight:500;color:var(--dim);font-size:.58em;line-height:1.15;margin-top:18px}
+.lede{font-size:19px;margin:26px 0 30px;max-width:36em}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.tl{color:var(--lcd);font-weight:700;text-underline-offset:4px}
+.note{margin-top:20px;font:13px/1.5 "Cousine",monospace;color:var(--dim)}
+/* receipt + meter */
+.stage{position:relative;padding:160px 0 0}
+.meter{position:absolute;right:24px;top:0;width:170px;height:170px;border-radius:50%;background:#2A3442;border:10px solid #3A4656;display:grid;place-items:center;z-index:1}
+.meter:before{content:"";position:absolute;left:18%;right:18%;bottom:28%;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,#9aa6b4 0 18px,#E5484D 18px 24px,#9aa6b4 24px 60px);background-size:60px 10px}
+.meter .lcdbox{background:var(--lcd);color:var(--lcd-d);font:700 24px/1 "Cousine",monospace;padding:8px 10px;border-radius:4px;margin-top:-30px;text-align:center}
+.meter .lcdbox small{display:block;font-size:10px;font-weight:400;margin-top:3px}
+.meter p{position:absolute;right:calc(100% + 18px);top:38%;width:230px;text-align:right;font:11.5px/1.35 "Cousine",monospace;color:var(--dim)}
+.receipt{position:relative;background:var(--roll);color:var(--ink);font:14px/1.5 "Cousine",monospace;padding:26px 26px 30px;max-width:420px;transform:rotate(-1.6deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(135deg,var(--roll) 50%,transparent 50%) 0 0/16px 12px,linear-gradient(225deg,var(--roll) 50%,transparent 50%) 0 0/16px 12px}
+.receipt h3{font:700 16px "Cousine",monospace;color:var(--ink);letter-spacing:.06em}
+.receipt .sub{color:var(--grey);font-size:12.5px;border-bottom:1px dashed #B9B4A4;padding-bottom:10px;margin-bottom:10px}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.rl span:first-child{min-width:0}
+.rl span:last-child{white-space:nowrap}
+.rl.t{border-top:1px dashed #B9B4A4;margin-top:8px;padding-top:10px;font-weight:700}
+.ill{margin-top:12px;font-size:11.5px;color:#8A3A10}
+/* sections */
+.sec{padding:88px 0;border-top:1px solid var(--line)}
+.k{font:400 13px/1 "Cousine",monospace;color:var(--lcd);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+h2{font-size:clamp(32px,3.8vw,52px);line-height:1.05;max-width:17em;margin-bottom:42px;font-weight:600}
+/* why: meter readings ledger */
+.read{list-style:none;border-top:1px solid var(--line)}
+.read li{display:grid;grid-template-columns:220px 160px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.read b{font:700 38px/1 "Cousine",monospace;color:var(--lcd)}
+.read em{font-style:normal;font:13px "Cousine",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.read small{display:block;margin-top:6px;font:12.5px/1.4 "Cousine",monospace;color:var(--dim)}
+/* how: wire */
+.wire{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.wire:before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--lcd),#4E6B2A)}
+.node{padding:0 28px 0 0;position:relative}
+.node i{display:block;width:32px;height:32px;border-radius:50%;background:var(--wall);border:2px solid var(--lcd);font:700 14px/28px "Cousine",monospace;text-align:center;font-style:normal;color:var(--lcd);margin-bottom:22px;position:relative}
+.node h3{font-size:30px;margin-bottom:10px}
+.node p{color:var(--txt)}
+/* output */
+.out{background:var(--wall2)}
+.print{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--roll);color:var(--ink);border-radius:2px}
+.print .tag{grid-column:1/-1;padding:18px 26px;border-bottom:1px dashed #B9B4A4;font:13px "Cousine",monospace;color:#8A3A10}
+.part{padding:26px;border-bottom:1px solid #E3DFD0}
+.part:nth-child(odd){border-left:1px solid #E3DFD0}
+.part h3{color:var(--ink);font-size:24px;margin-bottom:8px}
+.part p{font-size:16.5px;color:#30353D}
+/* early access */
+.ea .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.tier:first-child{border-top:1px solid var(--line)}
+.tier span{font-weight:700}
+.tier b{font:700 40px/1 "Cousine",monospace;color:var(--lcd)}
+.tier b small{font:400 14px "Alegreya Sans",sans-serif;color:var(--dim)}
+.tier em{grid-column:1/-1;font-style:normal;font:13px "Cousine",monospace;color:var(--dim)}
+.fine{margin-top:16px;font-size:15.5px;color:var(--dim)}
+.wp{margin-top:22px;border-left:4px solid var(--lcd);padding:6px 0 6px 16px}
+/* faq */
+.faqw{max-width:900px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-family:"Advent Pro",sans-serif;font-size:24px;font-weight:600;color:#F4F7FA;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:"Cousine",monospace;color:var(--lcd)}
+details[open] summary:after{content:"−"}
+details p{margin-top:10px;max-width:46em}
+/* privacy + footer */
+.priv{padding:64px 0;border-top:1px solid var(--line);font-size:16px}
+.priv h2{font-size:32px;margin-bottom:18px}
+.priv p{max-width:52em;margin-bottom:12px}
+.foot{background:#0A0F15;padding:44px 0 90px;border-top:1px solid var(--line)}
+.foot .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.foot a:not(.btn){color:var(--lcd)}
+@media (prefers-reduced-motion:no-preference){
+ .meter:before{animation:spin 2.4s linear infinite}
+ @keyframes spin{to{background-position:60px 0}}
+ .receipt{transition:transform .5s var(--ease)}
+ .stage:hover .receipt{transform:rotate(0deg) translateY(-4px)}
+}
+@media (max-width:980px){
+ .links{display:none}
+ .hero .w,.ea .w{grid-template-columns:minmax(0,1fr);gap:48px}
+ .read li{grid-template-columns:160px minmax(0,1fr)}
+ .read li p{grid-column:1/-1}
+}
+@media (max-width:640px){
+ .w{padding:0 18px}
+ .top .w{gap:10px;height:60px}
+ .brand{font-size:18px}
+ .brand small{display:none}
+ .lang{margin-left:auto}
+ .hero{padding:44px 0 56px}
+ .lede{font-size:17.5px}
+ .btn{width:100%;text-align:center}
+ .top .btn.sm{width:auto;padding:8px 11px;font-size:13.5px}
+ .stage{padding-top:120px}
+ .meter{width:136px;height:136px;border-width:8px;right:0;top:-8px}
+ .meter .lcdbox{font-size:19px}
+ .meter p{display:none}
+ .receipt{padding:20px 18px 24px;font-size:13px;transform:rotate(-1deg)}
+ .sec{padding:60px 0}
+ .read li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .read b{font-size:32px}
+ .wire{grid-template-columns:minmax(0,1fr);gap:28px}
+ .wire:before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto}
+ .node{padding:0 0 0 52px}
+ .node i{position:absolute;left:0;top:0}
+ .print{grid-template-columns:minmax(0,1fr)}
+ .print .tag{padding:14px 18px}
+ .part{padding:20px 18px;border-left:0 !important}
+ .tier b{font-size:32px}
+ summary{font-size:20px}
+}
+@media (max-width:360px){.top .btn.sm{display:none}}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="top"><div class="w">
+<a class="brand" href="#top"><i aria-hidden="true"></i>Power Bill Desk<small>CY</small></a>
+<ul class="links"><li><a href="#why">Γιατί τώρα</a></li><li><a href="#how">Πώς λειτουργεί</a></li><li><a href="#output">Το αποτέλεσμα</a></li><li><a href="#early-access">Early access</a></li><li><a href="#faq">Ερωτήσεις</a></li></ul>
+<a class="lang" href="https://projektargo.com/power-bill-cy/" hreflang="en" lang="en" aria-label="English version">EN</a>
+<a class="btn sm" href="https://tally.so/r/WJ5KgQ?ref=site-nav">Δωρεάν έλεγχος</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="w">
+<div>
+<p class="eyebrow">Κύπρος · ανταγωνιστική αγορά ηλεκτρισμού από 1 Οκτωβρίου 2025</p>
+<h1>Οι κυπριακές επιχειρήσεις πληρώνουν <span class="n">0,23 €</span> ανά kWh.<span class="c">Ποιο κομμάτι του δικού σας μπορεί να αλλάξει;</span></h1>
+<p class="lede">Το πρώτο εξάμηνο του 2026 οι επιχειρήσεις στην Κύπρο με κατανάλωση 500–2.000 MWh τον χρόνο πλήρωσαν κατά μέσο όρο 0,23 € ανά kWh, έναντι 0,18 € στον μέσο όρο της ΕΕ. Στείλτε μας τους πρόσφατους λογαριασμούς σας: μέσα σε 2 εργάσιμες ημέρες λαμβάνετε το κόστος σας ανά συνιστώσα, έλεγχο του κωδικού τιμολογίου, εκτιμώμενο εύρος εξοικονόμησης και αίτημα προσφοράς έτοιμο για κάθε ενεργό προμηθευτή.</p>
+<div class="act"><a class="btn" href="https://tally.so/r/WJ5KgQ?ref=site-hero">Δωρεάν Power Bill Check</a><a class="tl" href="#output">Δείτε παράδειγμα αποτελέσματος</a></div>
+<p class="note">Δωρεάν · χωρίς πληρωμή · χωρίς δέσμευση · δεν αλλάζουμε τίποτα για λογαριασμό σας</p>
+</div>
+<div class="stage">
+<div class="meter" aria-hidden="true"><div class="lcdbox">0,23<small>€/kWh</small></div><p>Μέσος όρος, επιχειρήσεις 500–2.000 MWh/έτος, α΄ εξάμηνο 2026</p></div>
+<figure class="receipt" aria-label="Ενδεικτικά ποσά, όχι τιμές της ΑΗΚ">
+<h3>POWER BILL CHECK</h3>
+<p class="sub">Τιμολόγιο 40 · εποχιακό, μέση τάση · €/kWh</p>
+<div class="rl"><span>Ενέργεια</span><span>0,1250</span></div><div class="rl"><span>Αναπροσαρμογή καυσίμου</span><span>0,0520</span></div><div class="rl"><span>Χρήση δικτύου</span><span>0,0280</span></div><div class="rl"><span>Εξισορρόπηση και σύστημα</span><span>0,0090</span></div><div class="rl"><span>Υποχρεώσεις δημόσιας υπηρεσίας</span><span>0,0060</span></div><div class="rl"><span>Πάγια τέλη</span><span>0,0100</span></div>
+<div class="rl t"><span>Μέσος όρος ανά kWh</span><span>0,2300</span></div>
+<p class="ill">Ενδεικτικά ποσά, όχι τιμές της ΑΗΚ</p>
+</figure>
+</div>
+</div></section>
+<section class="sec" id="why"><div class="w">
+<p class="k">Γιατί τώρα</p>
+<h2>Η αγορά άνοιξε. Ο λογαριασμός δεν εξηγεί τον εαυτό του.</h2>
+<ul class="read"><li><b>0,23 €</b><em>έναντι 0,18 € ΕΕ</em><p>Μέση τιμή για κυπριακές επιχειρήσεις με κατανάλωση 500–2.000 MWh τον χρόνο το πρώτο εξάμηνο του 2026, η δεύτερη υψηλότερη στην ΕΕ μαζί με την Ιταλία.<small>Eurostat, όπως ανέφερε η Cyprus Mail, 4 Νοεμβρίου 2026</small></p></li><li><b>1.10.2025</b><em>άνοιγμα αγοράς</em><p>Άνοιξε η ανταγωνιστική αγορά ηλεκτρισμού. Η κυβέρνηση ανακοίνωσε ότι από τον Ιανουάριο 2026 η αλλαγή προμηθευτή γίνεται σε 24 ώρες, χωρίς κόστος.<small>Cyprus Mail, 2 Οκτωβρίου 2025</small></p></li><li><b>90&nbsp;%</b><em>ΑΗΚ Προμήθεια</em><p>Η ΑΗΚ Προμήθεια κατέχει ακόμη περίπου το 90&nbsp;% της αγοράς, γι’ αυτό τα τιμολόγια λιανικής της παραμένουν ρυθμιζόμενα.<small>ΑΗΚ, Η αγορά ηλεκτρισμού</small></p></li><li><b>9</b><em>ενεργοί προμηθευτές</em><p>Προμηθευτές ηλεκτρισμού που η ΡΑΕΚ αναφέρει σήμερα ως ενεργούς, μαζί με την ΑΗΚ Προμήθεια.<small>ΡΑΕΚ, Καταναλωτές – στοιχεία προμηθευτών</small></p></li><li><b>?</b><em>δύσκολη σύγκριση</em><p>Το κόστος ενέργειας, το περιθώριο του προμηθευτή, η χρέωση εξισορρόπησης και η χρέωση δικτύου δεν συγκρίνονται εύκολα μεταξύ προσφορών.<small>Cyprus Mail, 26 Σεπτεμβρίου 2026</small></p></li></ul>
+</div></section>
+<section class="sec" id="how"><div class="w">
+<p class="k">Πώς λειτουργεί</p>
+<h2>Από τον λογαριασμό στο αίτημα προσφοράς σε τρία βήματα.</h2>
+<div class="wire"><div class="node"><i>1</i><h3>Στέλνετε</h3><p>Συμπληρώνετε τη φόρμα και ανεβάζετε τους τελευταίους 2 έως 12 λογαριασμούς ή την εξαγωγή κατανάλωσης από την πύλη της ΑΗΚ. Λογαριασμοί από πολλά σημεία παροχής γίνονται δεκτοί.</p></div><div class="node"><i>2</i><h3>Αναλύουμε</h3><p>Χωρίζουμε το κόστος σας ανά kWh σε συνιστώσες, το συγκρίνουμε με τα δημοσιευμένα τιμολόγια της ΑΗΚ, ελέγχουμε αν ο κωδικός τιμολογίου ταιριάζει στο προφίλ κατανάλωσής σας και εκτιμούμε εύρος εξοικονόμησης με γραπτές παραδοχές.</p></div><div class="node"><i>3</i><h3>Αποφασίζετε</h3><p>Μέσα σε 2 εργάσιμες ημέρες λαμβάνετε τον έλεγχο με email, μαζί με τον κατάλογο των ενεργών προμηθευτών και ένα αίτημα προσφοράς που μπορείτε να στείλετε σε όλους. Αν και πού θα αλλάξετε, το αποφασίζετε εσείς.</p></div></div>
+</div></section>
+<section class="sec out" id="output"><div class="w">
+<p class="k">Το αποτέλεσμα</p>
+<h2>Τέσσερα μέρη, ένα email.</h2>
+<div class="print"><p class="tag">Ενδεικτικό παράδειγμα δωρεάν Power Bill Check. Η επιχείρηση και τα ποσά είναι φανταστικά.</p><div class="part"><h3>1 · Κόστος ανά συνιστώσα</h3><p>Ο μέσος όρος σας 0,231 €/kWh σε 12 λογαριασμούς, χωρισμένος σε ενέργεια, αναπροσαρμογή καυσίμου, δίκτυο, εξισορρόπηση, υποχρεώσεις δημόσιας υπηρεσίας και πάγια τέλη, κάθε γραμμή δίπλα στο δημοσιευμένο τιμολόγιο της ΑΗΚ.</p></div><div class="part"><h3>2 · Κωδικός τιμολογίου</h3><p>Είστε στον κωδικό 40, εποχιακό μέσης τάσης. Η κατανάλωσή σας είναι κυρίως ημερήσια· ο έλεγχος δείχνει πώς οι εποχιακές χρονικές ζώνες επηρεάζουν το κόστος σας και τι να ρωτήσετε τους προμηθευτές.</p></div><div class="part"><h3>3 · Εύρος εξοικονόμησης</h3><p>14.000 € έως 31.000 € τον χρόνο, αν ένας προμηθευτής πλησιάσει το χαμηλότερο άκρο των σημερινών προσφορών. Παραδοχές: ίδια κατανάλωση, αμετάβλητες χρεώσεις δικτύου, χωρίς ποινή αποχώρησης.</p></div><div class="part"><h3>4 · Αίτημα προσφοράς</h3><p>Έτοιμο κείμενο με το προφίλ κατανάλωσης 12 μηνών, τα σημεία παροχής και τις ερωτήσεις που κάνουν τις προσφορές συγκρίσιμες: τιμή ενέργειας, περιθώριο, αναπροσαρμογή καυσίμου, εξισορρόπηση, διάρκεια και τέλη αποχώρησης.</p></div></div>
+</div></section>
+<section class="sec ea" id="early-access"><div class="w">
+<div>
+<p class="k">Early access</p>
+<h2>Tender &amp; Bill Watch.</h2>
+<p>Η επί πληρωμή έκδοση στέλνει το αίτημά σας σε όλους τους ενεργούς προμηθευτές, βάζει τις προσφορές σε έναν ενιαίο συγκρίσιμο πίνακα, προτείνει μία, ετοιμάζει τα έγγραφα για την αλλαγή, ελέγχει κάθε μηνιαίο λογαριασμό για λάθη, αναπροσαρμογή καυσίμου και αποκλίσεις από το συμβόλαιο και κάνει νέο διαγωνισμό πριν λήξει το συμβόλαιο.</p>
+<p class="wp">Γιατί αυτή η τιμή: προτείνουμε την επί πληρωμή έκδοση μόνο όταν ο δωρεάν έλεγχος δείχνει πιθανή εξοικονόμηση τουλάχιστον δέκα φορές την τιμή του πρώτου έτους.</p>
+</div>
+<div>
+<div class="tiers"><div class="tier"><span>Ανά σημείο παροχής</span><b>69 €<small>/μήνα</small></b><em>+ 290 € εφάπαξ ρύθμιση</em></div><div class="tier"><span>Πολύ μεγάλη κατανάλωση, λογαριασμοί άνω των περίπου 300.000 € τον χρόνο</span><b>149 €<small>/μήνα</small></b><em>+ 490 € εφάπαξ ρύθμιση</em></div></div>
+<p class="fine">Από 69 €/μήνα + 290 € εφάπαξ ρύθμιση. Τιμές χωρίς ΦΠΑ. Μόνο early access: δεν γίνεται καμία πληρωμή τώρα, απλώς δηλώνετε ενδιαφέρον στη φόρμα.</p>
+<p style="margin-top:24px"><a class="btn" href="https://tally.so/r/WJ5KgQ?ref=site-early">Δωρεάν Power Bill Check</a></p>
+</div>
+</div></section>
+<section class="sec" id="faq"><div class="w faqw">
+<p class="k">Ερωτήσεις</p>
+<details><summary>Αλλάζετε εσείς προμηθευτή για εμάς;</summary><p>Όχι. Λαμβάνετε την ανάλυση και το αίτημα προσφοράς. Κάθε απόφαση και κάθε υπογραφή μένει σε εσάς.</p></details><details><summary>Κοστίζει η αλλαγή προμηθευτή;</summary><p>Σύμφωνα με τη ΡΑΕΚ, οι καταναλωτές δικαιούνται να αλλάζουν προμηθευτή απλά και γρήγορα, χωρίς επιπλέον χρέωση. Οι όροι του τρέχοντος συμβολαίου σας εξακολουθούν να ισχύουν, γι’ αυτό ο έλεγχος τους εξετάζει κι αυτούς.</p></details><details><summary>Για ποιες επιχειρήσεις είναι;</summary><p>Για μεγαλύτερους καταναλωτές ρεύματος στην Κύπρο: υπεραγορές και αλυσίδες, παραγωγή τροφίμων και ψυκτικές αποθήκες, ιδιωτικά νοσοκομεία και κλινικές, οινοποιεία, μεταποίηση, εμπορικά κέντρα και γραφεία.</p></details><details><summary>Είναι χρηματοοικονομική ή νομική συμβουλή;</summary><p>Όχι. Είναι ενδεικτική ανάλυση με βάση τους λογαριασμούς σας και δημόσια τιμολόγια και πηγές.</p></details><details><summary>Τι γίνεται μετά τον δωρεάν έλεγχο;</summary><p>Τίποτα, εκτός αν το ζητήσετε. Αν δηλώσετε ενδιαφέρον για την επί πληρωμή έκδοση, θα λάβετε πρόσκληση για early access.</p></details>
+</div></section>
+<section class="priv" id="privacy"><div class="w">
+<h2>Προστασία δεδομένων</h2>
+<p>Το Power Bill Desk CY λειτουργεί ο Štefan Toporcer, φυσικό πρόσωπο με έδρα στη Σλοβακία (όχι εγγεγραμμένη εταιρεία). Επικοινωνία: toporcer.stefan@gmail.com</p><p>Η φόρμα συλλέγει το επαγγελματικό σας email, την επιχείρηση, την ιστοσελίδα, το όνομα, τη χώρα, τον ρόλο, τον κλάδο, τον αριθμό σημείων παροχής, τον σημερινό προμηθευτή, τον κωδικό τιμολογίου, το εύρος ετήσιου κόστους, την κατάσταση του συμβολαίου, τους λογαριασμούς ή τα αρχεία κατανάλωσης που ανεβάζετε και το ενδιαφέρον σας για την επί πληρωμή έκδοση. Χρησιμοποιούνται μόνο για την προετοιμασία και αποστολή του Power Bill Check και, αν το ζητήσετε, πρόσκλησης για early access.</p><p>Εργαλεία: Tally (φόρμα), Gmail (αποστολή), Anthropic Claude (προετοιμασία του ελέγχου). Τα δεδομένα διατηρούνται για 12 μήνες. Μπορείτε οποτεδήποτε να ζητήσετε με email πρόσβαση στα δεδομένα σας ή τη διαγραφή τους.</p><p><b>Μέτρηση επισκεψιμότητας.</b> Ο ιστότοπος μετρά επισκέψεις και κλικ με το PostHog (διακομιστές στην ΕΕ) χωρίς cookies: τίποτα δεν αποθηκεύεται στη συσκευή σας και οι διευθύνσεις IP ανωνυμοποιούνται. Χρησιμοποιείται μόνο για να βλέπω πώς χρησιμοποιείται η σελίδα, όχι για να σας ταυτοποιήσει.</p><p>Ο έλεγχος είναι ενδεικτικός και δεν αποτελεί νομική, χρηματοοικονομική ή εξειδικευμένη γνωμάτευση.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="w">
+<p>Το Power Bill Desk CY είναι ένας από τους κινητήρες του Projekt Argo, που δημιουργεί ο Štefan Toporcer. <a href="https://projektargo.com/">projektargo.com</a></p>
+<a class="btn" href="https://tally.so/r/WJ5KgQ?ref=site-footer">Δωρεάν Power Bill Check</a>
+</div></footer>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
