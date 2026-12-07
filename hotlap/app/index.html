@@ -225,8 +225,8 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .seg{display:grid;grid-auto-flow:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:4px;margin-bottom:14px}
 .seg button{padding:10px 6px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink3)}
 .seg button.on{background:var(--redfill);color:#fff}
-.seg{grid-auto-columns:minmax(0,1fr)}
-.seg button{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.seg{grid-auto-columns:minmax(min-content,1fr);overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{padding:10px 4px;line-height:1.2}
 /* duely */
 #duelHome:not(:empty){margin-top:12px}
 .rival{border-color:rgba(255,45,45,.35);background:linear-gradient(160deg,rgba(255,45,45,.08),transparent);margin-bottom:12px}

@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotlap · 把每条赛道的圈速收进一个地方</title>
-<meta name="description" content="Hotlap 把你在各家卡丁车场的圈速汇总到一个档案里。个人纪录、排行榜、车队对决。赛道每月 3 欧元，一年一次结算。">
+<meta name="description" content="Hotlap 把你在各个卡丁车赛道的圈速汇总到一个档案里。纪录、排行榜、一对一对决和车队。车手免费；赛道每月 3 €，按年收费。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://projektargo.com/hotlap/zh/">
 <link rel="alternate" hreflang="en" href="https://projektargo.com/hotlap/">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hotlap">
 <meta property="og:title" content="Hotlap · 把每条赛道的圈速收进一个地方">
-<meta property="og:description" content="Hotlap 把你在各家卡丁车场的圈速汇总到一个档案里。个人纪录、排行榜、车队对决。赛道每月 3 欧元，一年一次结算。">
+<meta property="og:description" content="Hotlap 把你在各个卡丁车赛道的圈速汇总到一个档案里。纪录、排行榜、一对一对决和车队。车手免费；赛道每月 3 €，按年收费。">
 <meta property="og:url" content="https://projektargo.com/hotlap/zh/">
 <meta property="og:image" content="https://projektargo.com/hotlap/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -120,7 +120,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M13 3 5 14h6l-2 7 9-12h-6l1-6Z"/></svg></span>HOTLAP
   </a>
   <nav class="nav__links" aria-label="主导航">
-    <a href="#how">怎么用</a><a href="#xp">经验与等级</a><a href="#teams">车队与对决</a><a href="#plans">价格</a><a href="#tracks">给赛道方</a>
+    <a href="#how">怎么用</a><a href="#xp">经验与等级</a><a href="#duels">车队与对决</a><a href="#plans">价格</a><a href="#tracks">给赛道方</a>
     <details class="lang"><summary aria-label="语言: 中文" title="语言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-code>ZH</span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="lang__menu"><a href="https://projektargo.com/hotlap/" hreflang="en" lang="en">English</a><a href="https://projektargo.com/hotlap/sk/" hreflang="sk" lang="sk">Slovensky</a><a href="https://projektargo.com/hotlap/de/" hreflang="de" lang="de">Deutsch</a><a href="https://projektargo.com/hotlap/fr/" hreflang="fr" lang="fr">Français</a><a href="https://projektargo.com/hotlap/es/" hreflang="es" lang="es">Español</a><a href="https://projektargo.com/hotlap/it/" hreflang="it" lang="it">Italiano</a><a href="https://projektargo.com/hotlap/pl/" hreflang="pl" lang="pl">Polski</a><a href="https://projektargo.com/hotlap/el/" hreflang="el" lang="el">Ελληνικά</a><a href="https://projektargo.com/hotlap/ru/" hreflang="ru" lang="ru">Русский</a><a href="https://projektargo.com/hotlap/ar/" hreflang="ar" lang="ar">العربية</a><a href="https://projektargo.com/hotlap/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a><a href="https://projektargo.com/hotlap/hi/" hreflang="hi" lang="hi">हिन्दी</a></div></details>
     <a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a>
   </nav>
@@ -171,7 +171,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <h1>你的圈速。 <span class="r">每条赛道。</span> 一个档案。</h1>
         <p class="sub">Hotlap 把你在各家卡丁车场的圈速汇总到一个地方。你能看出自己有没有进步、在哪里保持着纪录、和朋友相比处在什么位置——哪怕你们跑的是不同的赛道。</p>
         <div class="cta"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="#how">我是车手</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a></div>
-        <p class="preview-note">演示版——无需注册。你的成绩只保存在这台浏览器里，所以排行榜上目前是示例车手。</p>
+        <p class="preview-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p>
       </div>
     <p class="hint label" aria-hidden="true">向下滚动，跑完这一圈 ↓</p>
     <div class="h-ink" data-l="ink" aria-hidden="true"></div>
@@ -325,11 +325,11 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <p class="lead" data-reveal style="--i:2">用那条赛道上可行的最好一条。目标是让你最后什么都不用输入。</p>
   <ol class="grid3">
     <li class="card" data-reveal><span class="big">01</span><h3>赛道自己把成绩发过来<span class="tag">最好</span></h3><p>赛道一旦接入，跑完几秒钟后成绩就出现在你的档案里。你什么都不用做。我们希望每条赛道都是这样。</p></li>
-    <li class="card" data-reveal style="--i:1"><span class="big">02</span><h3>你拍一张成绩单</h3><p>赛道没有接入时，你拍下打印单或者屏幕。应用会从照片里读出姓名和成绩，并把识别结果给你确认和更正。</p></li>
+    <li class="card" data-reveal style="--i:1"><span class="big">02</span><h3>你拍一张成绩单</h3><p>赛道没有接入时，你拍下打印单或者屏幕。应用会从照片里读出姓名和成绩，并把识别结果给你确认和更正。由你的手机自己识别：照片不会上传到任何地方，识别也免费。</p></li>
     <li class="card" data-reveal style="--i:2"><span class="big">03</span><h3>你自己填</h3><p>最快圈、日期和卡丁车编号。十秒钟，而且到哪儿都能用。</p></li>
   </ol>
   <p class="note" data-reveal><b>Hotlap 不做的事：</b> 它不计时。计时是赛道计时系统的事。Hotlap 拿走结果，让它在时间维度上有意义。</p>
-  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><p class="demo-note">演示版——无需注册。你的成绩只保存在这台浏览器里，所以排行榜上目前是示例车手。</p></div>
+  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><p class="demo-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p></div>
 </section>
 
 <!-- ===== XP ===== -->
@@ -337,7 +337,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   .cta-row { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
   .demo-note { color: var(--ink3); font-size: .9rem; max-width: 48ch; }
   .xp-table { margin-top: clamp(2rem, 5vw, 3rem); display: grid; gap: .5rem; padding: 0; list-style: none; max-width: 900px; }
-  .xp-row { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 2fr) 5rem; gap: 1rem; align-items: center; padding: .9rem 1.1rem; background: var(--card); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+  .xp-row { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 2fr) 7rem; gap: 1rem; align-items: center; padding: .9rem 1.1rem; background: var(--card); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
   .xp-row b { font-weight: 600; }
   .xp-row span { color: var(--ink2); }
   .xp-row .pts { font-family: var(--mono); font-weight: 800; font-size: 1.25rem; text-align: end; color: var(--red); white-space: nowrap; }
@@ -359,17 +359,21 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <ul class="xp-table" aria-label="每项行为获得的 XP">
     <li class="xp-row xp-head" aria-hidden="true"><b>做了什么</b><span>为什么是这一项</span><span class="pts">XP</span></li>
     <li class="xp-row" data-reveal><b>记录一次跑动</b><span>基础。每次都算，慢的也算。</span><span class="pts">+50</span></li>
-    <li class="xp-row" data-reveal style="--i:1"><b>个人最佳</b><span>在同一布局、同一卡丁车组别里跑赢了自己。</span><span class="pts">+100</span></li>
-    <li class="xp-row" data-reveal style="--i:2"><b>新赛道</b><span>分数最高，因为陌生赛道比在主场提升更难。</span><span class="pts">+150</span></li>
-    <li class="xp-row" data-reveal style="--i:3"><b>10 圈以上</b><span>跑得久，提升的机会就多。</span><span class="pts">+25</span></li>
-    <li class="xp-row" data-reveal style="--i:4"><b>连续周数</b><span>上周你也跑了。奖励的是坚持，不是某一次发挥。</span><span class="pts">+40</span></li>
+    <li class="xp-row" data-reveal style="--i:1"><b>个人最佳</b><span>进步越大，分数越多。快 1% 得 +100，快 3% 及以上得 +200。</span><span class="pts">+50–200</span></li>
+    <li class="xp-row" data-reveal style="--i:2"><b>赛道纪录</b><span>打破官方赛道的纪录，或在该赛道跑出第一个成绩。仅限已登录的车手。另得徽章“赛道之王”。</span><span class="pts">+300</span></li>
+    <li class="xp-row" data-reveal style="--i:3"><b>接近纪录</b><span>与赛道纪录相差 2% 以内：+75；5% 以内：+40。</span><span class="pts">+40–75</span></li>
+    <li class="xp-row" data-reveal style="--i:4"><b>新赛道</b><span>分数最高，因为陌生赛道比在主场提升更难。</span><span class="pts">+150</span></li>
+    <li class="xp-row" data-reveal><b>10 圈以上</b><span>跑得久，提升的机会就多。</span><span class="pts">+25</span></li>
+    <li class="xp-row" data-reveal style="--i:1"><b>圈速稳定</b><span>至少 5 圈，且超过一半的圈与你的最快圈相差 3% 以内。需要填写所有圈的成绩。</span><span class="pts">+25</span></li>
+    <li class="xp-row" data-reveal style="--i:2"><b>连续周数</b><span>上周你也跑了。奖励的是坚持，不是某一次发挥。</span><span class="pts">+40</span></li>
+    <li class="xp-row" data-reveal style="--i:3"><b>一对一对决</b><span>胜者得 +100，败者参赛也得 +20。</span><span class="pts">+20–100</span></li>
   </ul>
   <div class="grid3">
     <div class="card" data-reveal><h3>等级</h3><p>每 500 点经验升一级，共七级，从新手到传奇。</p></div>
     <div class="card" data-reveal style="--i:1"><h3>积分和经验不是一回事</h3><p>积分从 1200 起算，根据你在同一布局上相对其他人的表现变化。它是唯一能跨赛道比较的数字——圈速不能，因为室内短场的 40 秒，和室外长圈的 40 秒不是一回事。</p></div>
   </div>
   <h3 class="sub-h" data-reveal>徽章</h3>
-  <p class="lead" data-reveal>八个可以解锁的目标。拿到一次，就留在档案里。</p>
+  <p class="lead" data-reveal>十个可以解锁的徽章。“赛道之王”只在你保持纪录时属于你，其余徽章永久保留。</p>
   <ul class="badges">
     <li class="badge" data-reveal><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></i><div><b>第一次跑动</b><span>记录你的第一次跑动</span></div></li>
     <li class="badge" data-reveal style="--i:1"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.6l1.1-6L3.4 9.4l6-.8L12 3Z"/></svg></i><div><b>个人最佳</b><span>打破自己的纪录</span></div></li>
@@ -377,9 +381,30 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <li class="badge" data-reveal style="--i:3"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg></i><div><b>十次跑动</b><span>记录 10 次跑动</span></div></li>
     <li class="badge" data-reveal><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/></svg></i><div><b>连续三周</b><span>连续三周都去跑</span></div></li>
     <li class="badge" data-reveal style="--i:1"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg></i><div><b>出国跑</b><span>在另一个国家跑一次</span></div></li>
-    <li class="badge" data-reveal style="--i:2"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M4 18l4-9 4 5 3-7 5 11"/></svg></i><div><b>Hotlap</b><span>某条赛道上的最快成绩</span></div></li>
+    <li class="badge" data-reveal style="--i:2"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M4 18l4-9 4 5 3-7 5 11"/></svg></i><div><b>Hotlap</b><span>至少跑 3 次后你在赛道上的最好成绩</span></div></li>
     <li class="badge" data-reveal style="--i:3"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><path d="M4 20V9m5 11V4m5 16v-8m5 8V7"/></svg></i><div><b>5 级</b><span>达到 5 级</span></div></li>
+    <li class="badge" data-reveal><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M4 17 3 8l5 4 4-7 4 7 5-4-1 9Z"/><path d="M5 20h14"/></svg></i><div><b>赛道之王</b><span>保持 Hotlap 中的赛道纪录</span></div></li>
+    <li class="badge" data-reveal style="--i:1"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9.5 15 1.8 1.8L15 13"/></svg></i><div><b>本月最快</b><span>以赛道最好成绩结束一个月</span></div></li>
   </ul>
+</section>
+
+<!-- ===== DUELS ===== -->
+<section class="band" id="duels" aria-labelledby="duels-title">
+  <p class="label label--red" data-reveal>一对一对决</p>
+  <h2 id="duels-title" data-reveal style="--i:1">挑战你的对手</h2>
+  <p class="lead" data-reveal style="--i:2">首页上 Hotlap 会给你一个对手：赛道排行榜上紧挨在你前面的车手，或正在追上你的车手。点一下就能向他发起挑战。</p>
+  <div class="grid3">
+    <div class="card" data-reveal><h3>同一布局上的一周</h3><p>对手可以接受或拒绝。接受后，你们有 7 天时间在同一布局、同一卡丁车组别比拼。成绩更好的人获胜。</p></div>
+    <div class="card" data-reveal style="--i:1"><h3>只算已核实的成绩</h3><p>只计算从成绩单照片中识别、并在接受挑战后保存的成绩。手动填写的成绩不计入。</p></div>
+    <div class="card" data-reveal style="--i:2"><h3>支持者</h3><p>其他已登录的车手能看到正在进行的对决，并为你们其中一人加油。你能看到谁在支持你。</p></div>
+  </div>
+  <h3 class="sub-h" data-reveal>对决规则</h3>
+  <ol class="rules">
+    <li data-reveal><div><b>胜者得 +100 XP，败者得 +20 XP。</b> 结束后，点一下就能向对手发起再战。</div></li>
+    <li data-reveal style="--i:1"><div><b>没有已核实的成绩，对决就取消。</b> 如果到结束时你们中有人没有来自成绩单照片的成绩，双方都不得分。</div></li>
+    <li data-reveal style="--i:2"><div><b>结果可以提出异议。</b> 对决结束后 24 小时内可提出。此时要等 Hotlap 管理员审核结果后才会加分。</div></li>
+    <li data-reveal style="--i:3"><div><b>对决仅限已登录的车手。</b> 有 Google 或 Facebook 账号即可。你最多同时有 5 个尚未被接受的挑战。</div></li>
+  </ol>
 </section>
 
 <!-- ===== TEAMS ===== -->
@@ -443,33 +468,31 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </style>
 <section class="band" id="plans" aria-labelledby="plans-title">
   <p class="label label--red" data-reveal>车手的价格</p>
-  <h2 id="plans-title" data-reveal style="--i:1">永久免费，或者一欧元看遍全世界</h2>
-  <p class="lead" data-reveal style="--i:2">一条规则：属于你自己的全部免费，别人的要一欧元。录入自己的成绩永久免费，因为没有这些成绩就没有东西可比。</p>
+  <h2 id="plans-title" data-reveal style="--i:1">免费。愿意的话，自愿支持。</h2>
+  <p class="lead" data-reveal style="--i:2">应用里的所有功能对车手都免费，没有广告，也不用绑卡。Hotlap 靠自愿支持运营。</p>
   <div class="plans">
     <div class="plan" data-reveal><p class="label">免费</p><p class="amount">€0</p><p class="per">永久，不用卡，也没有时间限制</p>
       <ul>
         <li>个人账号，拍照或手动录入成绩，没有数量限制</li>
+        <li>直接在手机上从照片识别成绩单</li>
         <li>你跑过的每家赛道上你自己的历史和自己的纪录</li>
         <li>与上次成绩的差距、经验值、等级和徽章</li>
-        <li>你跑过的赛道的排行榜：前十名、你自己的位置，以及你们结伴来时你和谁一起跑的</li>
+        <li>官方赛道排行榜，总榜和月榜</li>
+        <li>与对手的一对一对决，以及加油</li>
         <li>一支最多 8 人的队伍，以及自己队伍的成绩</li>
         <li>每家赛道的资料：布局、行驶方向、长度、车型组别</li>
         <li>在世界任何地方添加一家新赛道</li>
       </ul></div>
-    <div class="plan plan--pro" data-reveal style="--i:1"><p class="label label--red">Hotlap Pro</p><p class="amount">€1</p><p class="per">每月，或一年结算一次—— <b style="color:var(--ink)">一年 12 欧元</b></p>
-      <p class="incl">免费版的全部内容，另外还有：</p>
+    <div class="plan plan--pro" data-reveal style="--i:1"><p class="label label--red">自愿支持</p><p class="amount">€1+</p><p class="per">金额 1 至 500 €，一次性或每月</p>
+      <p class="incl">怎么做：</p>
       <ul>
-        <li>完整排行榜，不截到前十，覆盖世界上每家赛道，包括你从没跑过的</li>
-        <li>任何车手的个人页面和他的成绩</li>
-        <li>世界与国家排名：你与最快成绩的比值，对上其他赛道的车手</li>
-        <li>按国家、城市、车型组别和年龄组筛选</li>
-        <li>全世界的队伍：每支队伍的纪录、与其他赛道队伍的对战、队伍世界排名</li>
-        <li>不止一支队伍，以及你的对战记录</li>
-        <li>纪录是用几号车跑出来的，以及你按车号的平均成绩</li>
-        <li>导出自己的成绩</li>
+        <li>在应用的个人资料里用二维码银行转账</li>
+        <li>名字旁会有支持者徽章</li>
+        <li>不支持也不会锁定任何功能</li>
+        <li>一键推迟或关闭提醒</li>
       </ul></div>
   </div>
-  <p class="note" data-reveal><b>付款还不能用。</b> 只有当应用里真的有来自多家赛道的车手，Pro 才值这一欧元。在那之前这是一份价目表，不是一个按钮。</p>
+  <p class="note" data-reveal><b>支持不会解锁任何功能。</b> 所有功能人人免费。支持用于支付运营和开发费用。</p>
 </section>
 
 <!-- ===== TRACKS ===== -->
@@ -501,7 +524,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   </ul>
   <div class="track-price" data-reveal>
     <div><p class="label label--red">价格</p><p class="amount">€3</p><p class="per">每条赛道每月，一年结算一次—— <b style="color:var(--ink)">一年 36 欧元</b></p></div>
-    <ul><li>前 30 天免费</li><li>无合同，无绑定</li><li>车手免费跑；他们只为看全世界而付费</li></ul>
+    <ul><li>前 30 天免费</li><li>无合同，无绑定</li><li>Hotlap 对车手免费</li></ul>
   </div>
   <h3 class="sub-h" data-reveal>赛道怎么接入</h3>
   <ol class="steps">
@@ -519,10 +542,11 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <p class="lead" data-reveal style="--i:2">这是个还在做的项目，装作不是没有意义。</p>
   <ul class="missing">
     <li data-reveal><b>还没有任何一条赛道接入。</b> 自动传成绩已经设计好并准备就绪，但第一条赛道还在找。</li>
-    <li data-reveal style="--i:1"><b>从照片识别还没跑起来。</b> 等应用接上数据库之后才会开启。</li>
-    <li data-reveal style="--i:2"><b>应用不知道你的平均圈速。</b> 它只存最快圈和圈数，不存整轮的总时间。平均值只能是编的。</li>
-    <li data-reveal style="--i:3"><b>赛道形状不会自动画出来。</b> 我们按赛道自己的平面图手工描线。</li>
-    <li data-reveal style="--i:4"><b>付款和账号还没有做。</b> 免费和 Pro 目前都只是价目表。什么都付不了，也什么都没有锁住。</li>
+    <li data-reveal style="--i:1"><b>手动填写的成绩无法核实。</b> 所以对决只计算来自成绩单照片的成绩。</li>
+    <li data-reveal style="--i:2"><b>按积分的总排名目前还是示例车手。</b> 赛道排行榜来自真实的已登录车手。</li>
+    <li data-reveal style="--i:3"><b>团队对决目前还是示例对手。</b> 与真实团队的对决正在开发中。</li>
+    <li data-reveal style="--i:4"><b>赛道形状不会自动画出来。</b> 我们按赛道自己的平面图手工描线。</li>
+    <li data-reveal><b>应用还没有上架 App Store 和 Google Play。</b> 它在手机和电脑的浏览器里运行。</li>
   </ul>
 </section>
 
@@ -542,7 +566,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <section class="close" aria-label="开始">
   <p class="label label--red" data-reveal>你的下一圈</p>
   <div class="wm-wrap" data-reveal style="--i:1"><span class="wordmark" data-fit>HOT<span class="r">LAP</span></span></div>
-  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a><p class="demo-note">演示版——无需注册。你的成绩只保存在这台浏览器里，所以排行榜上目前是示例车手。</p></div>
+  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a><p class="demo-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p></div>
 </section>
 </main>
 

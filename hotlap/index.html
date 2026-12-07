@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotlap · Your lap times from every track in one place</title>
-<meta name="description" content="Hotlap collects your lap times from karting tracks into one profile. Records, leaderboards, team duels. For tracks €3 a month, billed once a year.">
+<meta name="description" content="Hotlap collects your lap times from karting tracks into one profile. Records, leaderboards, 1-on-1 duels and teams. Free for drivers; for tracks €3 a month, billed once a year.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://projektargo.com/hotlap/">
 <link rel="alternate" hreflang="en" href="https://projektargo.com/hotlap/">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hotlap">
 <meta property="og:title" content="Hotlap · Your lap times from every track in one place">
-<meta property="og:description" content="Hotlap collects your lap times from karting tracks into one profile. Records, leaderboards, team duels. For tracks €3 a month, billed once a year.">
+<meta property="og:description" content="Hotlap collects your lap times from karting tracks into one profile. Records, leaderboards, 1-on-1 duels and teams. Free for drivers; for tracks €3 a month, billed once a year.">
 <meta property="og:url" content="https://projektargo.com/hotlap/">
 <meta property="og:image" content="https://projektargo.com/hotlap/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -120,7 +120,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M13 3 5 14h6l-2 7 9-12h-6l1-6Z"/></svg></span>HOTLAP
   </a>
   <nav class="nav__links" aria-label="Main">
-    <a href="#how">How it works</a><a href="#xp">XP and levels</a><a href="#teams">Teams and duels</a><a href="#plans">Price</a><a href="#tracks">For tracks</a>
+    <a href="#how">How it works</a><a href="#xp">XP and levels</a><a href="#duels">Teams and duels</a><a href="#plans">Price</a><a href="#tracks">For tracks</a>
     <details class="lang"><summary aria-label="Language: English" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-code>EN</span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="lang__menu"><a href="https://projektargo.com/hotlap/" hreflang="en" lang="en" aria-current="page">English</a><a href="https://projektargo.com/hotlap/sk/" hreflang="sk" lang="sk">Slovensky</a><a href="https://projektargo.com/hotlap/de/" hreflang="de" lang="de">Deutsch</a><a href="https://projektargo.com/hotlap/fr/" hreflang="fr" lang="fr">Français</a><a href="https://projektargo.com/hotlap/es/" hreflang="es" lang="es">Español</a><a href="https://projektargo.com/hotlap/it/" hreflang="it" lang="it">Italiano</a><a href="https://projektargo.com/hotlap/pl/" hreflang="pl" lang="pl">Polski</a><a href="https://projektargo.com/hotlap/el/" hreflang="el" lang="el">Ελληνικά</a><a href="https://projektargo.com/hotlap/ru/" hreflang="ru" lang="ru">Русский</a><a href="https://projektargo.com/hotlap/ar/" hreflang="ar" lang="ar">العربية</a><a href="https://projektargo.com/hotlap/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="https://projektargo.com/hotlap/hi/" hreflang="hi" lang="hi">हिन्दी</a></div></details>
     <a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a>
   </nav>
@@ -171,7 +171,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <h1>Your times. <span class="r">Every track.</span> One profile.</h1>
         <p class="sub">Hotlap collects your lap times from karting tracks into one place. You see whether you are improving, where you hold a record, and how you stand against your friends — even when you drive on different circuits.</p>
         <div class="cta"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a><a class="btn btn--line" href="#how">I'm a driver</a><a class="btn btn--line" href="#tracks">I run a track</a></div>
-        <p class="preview-note">A demo — no registration needed. Your times stay in this browser, so the leaderboard still shows sample riders.</p>
+        <p class="preview-note">No registration needed. Without signing in, your times stay in this browser. Sign in with Google or Facebook and you have them on every device and appear on the track leaderboard.</p>
       </div>
     <p class="hint label" aria-hidden="true">Scroll to drive the lap ↓</p>
     <div class="h-ink" data-l="ink" aria-hidden="true"></div>
@@ -325,11 +325,11 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <p class="lead" data-reveal style="--i:2">Whichever is possible at that track is used. The goal is that in the end you type nothing at all.</p>
   <ol class="grid3">
     <li class="card" data-reveal><span class="big">01</span><h3>The track sends times itself<span class="tag">best</span></h3><p>When a track is connected, the time lands in your profile seconds after the session. You do nothing. This is what we want at every track.</p></li>
-    <li class="card" data-reveal style="--i:1"><span class="big">02</span><h3>You photograph the results sheet</h3><p>When the track is not connected, you photograph the printout or the monitor. The app reads names and times from the photo and shows you what it recognised so you can correct it.</p></li>
+    <li class="card" data-reveal style="--i:1"><span class="big">02</span><h3>You photograph the results sheet</h3><p>When the track is not connected, you photograph the printout or the monitor. The app reads names and times from the photo and shows you what it recognised so you can correct it. Your phone reads it itself: the photo goes nowhere and reading is free.</p></li>
     <li class="card" data-reveal style="--i:2"><span class="big">03</span><h3>You type it in</h3><p>Best lap, date and kart number. Ten seconds, and it works everywhere.</p></li>
   </ol>
   <p class="note" data-reveal><b>What Hotlap does not do:</b> it does not measure time. The track's timing system does that. Hotlap takes the result and gives it meaning over time.</p>
-  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a><p class="demo-note">A demo — no registration needed. Your times stay in this browser, so the leaderboard still shows sample riders.</p></div>
+  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a><p class="demo-note">No registration needed. Without signing in, your times stay in this browser. Sign in with Google or Facebook and you have them on every device and appear on the track leaderboard.</p></div>
 </section>
 
 <!-- ===== XP ===== -->
@@ -337,7 +337,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   .cta-row { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
   .demo-note { color: var(--ink3); font-size: .9rem; max-width: 48ch; }
   .xp-table { margin-top: clamp(2rem, 5vw, 3rem); display: grid; gap: .5rem; padding: 0; list-style: none; max-width: 900px; }
-  .xp-row { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 2fr) 5rem; gap: 1rem; align-items: center; padding: .9rem 1.1rem; background: var(--card); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+  .xp-row { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 2fr) 7rem; gap: 1rem; align-items: center; padding: .9rem 1.1rem; background: var(--card); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
   .xp-row b { font-weight: 600; }
   .xp-row span { color: var(--ink2); }
   .xp-row .pts { font-family: var(--mono); font-weight: 800; font-size: 1.25rem; text-align: end; color: var(--red); white-space: nowrap; }
@@ -359,17 +359,21 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <ul class="xp-table" aria-label="XP for each action">
     <li class="xp-row xp-head" aria-hidden="true"><b>For what</b><span>Why for that</span><span class="pts">XP</span></li>
     <li class="xp-row" data-reveal><b>A logged session</b><span>The baseline. Every session counts, slow ones included.</span><span class="pts">+50</span></li>
-    <li class="xp-row" data-reveal style="--i:1"><b>Personal best</b><span>You beat yourself on the same layout and kart class.</span><span class="pts">+100</span></li>
-    <li class="xp-row" data-reveal style="--i:2"><b>New track</b><span>The most points, because an unknown circuit is harder than improving at home.</span><span class="pts">+150</span></li>
-    <li class="xp-row" data-reveal style="--i:3"><b>10 laps or more</b><span>A longer session, more chances to improve.</span><span class="pts">+25</span></li>
-    <li class="xp-row" data-reveal style="--i:4"><b>Weekly streak</b><span>You drove last week too. A reward for turning up, not for one performance.</span><span class="pts">+40</span></li>
+    <li class="xp-row" data-reveal style="--i:1"><b>Personal best</b><span>The bigger the improvement, the more points. 1% faster is +100, 3% or more is +200.</span><span class="pts">+50–200</span></li>
+    <li class="xp-row" data-reveal style="--i:2"><b>Track record</b><span>You beat the record of an official track, or set its first time. Counts for signed-in drivers. Plus the Track king badge.</span><span class="pts">+300</span></li>
+    <li class="xp-row" data-reveal style="--i:3"><b>Close to the record</b><span>Within 2% of the track record: +75. Within 5%: +40.</span><span class="pts">+40–75</span></li>
+    <li class="xp-row" data-reveal style="--i:4"><b>New track</b><span>The most points, because an unknown circuit is harder than improving at home.</span><span class="pts">+150</span></li>
+    <li class="xp-row" data-reveal><b>10 laps or more</b><span>A longer session, more chances to improve.</span><span class="pts">+25</span></li>
+    <li class="xp-row" data-reveal style="--i:1"><b>Consistent laps</b><span>At least 5 laps, and more than half of them within 3% of your best. Needs the times of all laps.</span><span class="pts">+25</span></li>
+    <li class="xp-row" data-reveal style="--i:2"><b>Weekly streak</b><span>You drove last week too. A reward for turning up, not for one performance.</span><span class="pts">+40</span></li>
+    <li class="xp-row" data-reveal style="--i:3"><b>1-on-1 duel</b><span>The winner gets +100, the loser +20 for showing up.</span><span class="pts">+20–100</span></li>
   </ul>
   <div class="grid3">
     <div class="card" data-reveal><h3>Levels</h3><p>Every 500 XP is one level. Seven of them, from Rookie to Legend.</p></div>
     <div class="card" data-reveal style="--i:1"><h3>Score is not the same as XP</h3><p>Score starts at 1200 and moves with how you drove against others on the same layout. It is the only number comparable across tracks — lap times are not, because 40 seconds in a short indoor hall is not 40 seconds on a long outdoor circuit.</p></div>
   </div>
   <h3 class="sub-h" data-reveal>Badges</h3>
-  <p class="lead" data-reveal>Eight things to unlock. Earned once, kept in your profile.</p>
+  <p class="lead" data-reveal>Ten badges to unlock. Track king is yours while you hold the record; the others stay for good.</p>
   <ul class="badges">
     <li class="badge" data-reveal><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></i><div><b>First session</b><span>Log your first session</span></div></li>
     <li class="badge" data-reveal style="--i:1"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.6l1.1-6L3.4 9.4l6-.8L12 3Z"/></svg></i><div><b>Personal best</b><span>Beat your own record</span></div></li>
@@ -377,9 +381,30 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <li class="badge" data-reveal style="--i:3"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg></i><div><b>Ten sessions</b><span>Log 10 sessions</span></div></li>
     <li class="badge" data-reveal><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9Z"/></svg></i><div><b>Streak of 3</b><span>Drive three weeks running</span></div></li>
     <li class="badge" data-reveal style="--i:1"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg></i><div><b>Abroad</b><span>Drive in another country</span></div></li>
-    <li class="badge" data-reveal style="--i:2"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M4 18l4-9 4 5 3-7 5 11"/></svg></i><div><b>Hotlap</b><span>Fastest time at a track</span></div></li>
+    <li class="badge" data-reveal style="--i:2"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M4 18l4-9 4 5 3-7 5 11"/></svg></i><div><b>Hotlap</b><span>Your best time on a track after at least 3 rides</span></div></li>
     <li class="badge" data-reveal style="--i:3"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7"><path d="M4 20V9m5 11V4m5 16v-8m5 8V7"/></svg></i><div><b>Level 5</b><span>Reach level 5</span></div></li>
+    <li class="badge" data-reveal><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M4 17 3 8l5 4 4-7 4 7 5-4-1 9Z"/><path d="M5 20h14"/></svg></i><div><b>Track king</b><span>Hold a track record in Hotlap</span></div></li>
+    <li class="badge" data-reveal style="--i:1"><i aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9.5 15 1.8 1.8L15 13"/></svg></i><div><b>Fastest of the month</b><span>Finish a month with the best time on a track</span></div></li>
   </ul>
+</section>
+
+<!-- ===== DUELS ===== -->
+<section class="band" id="duels" aria-labelledby="duels-title">
+  <p class="label label--red" data-reveal>1-on-1 duel</p>
+  <h2 id="duels-title" data-reveal style="--i:1">Challenge your rival</h2>
+  <p class="lead" data-reveal style="--i:2">On the home screen Hotlap shows you a rival: the driver just ahead of you on the track leaderboard, or the one catching up. One tap and you challenge them.</p>
+  <div class="grid3">
+    <div class="card" data-reveal><h3>A week on one layout</h3><p>Your opponent accepts or declines. From acceptance you have 7 days on the same layout and in the same kart class. The better time wins.</p></div>
+    <div class="card" data-reveal style="--i:1"><h3>Verified times only</h3><p>Only a time read from a photo of the results sheet and saved after the challenge was accepted counts. A time typed in by hand does not.</p></div>
+    <div class="card" data-reveal style="--i:2"><h3>Fans</h3><p>Other signed-in drivers see running duels and can cheer for one of you. You see who is cheering for you.</p></div>
+  </div>
+  <h3 class="sub-h" data-reveal>Duel rules</h3>
+  <ol class="rules">
+    <li data-reveal><div><b>The winner gets +100 XP, the loser +20 XP.</b> When it ends, one tap challenges your opponent to a rematch.</div></li>
+    <li data-reveal style="--i:1"><div><b>No verified time, no duel.</b> If either of you has no time from a results sheet photo by the end, nobody gets points.</div></li>
+    <li data-reveal style="--i:2"><div><b>The result can be disputed.</b> Within 24 hours of the end. Points are then added only after the Hotlap admin reviews the result.</div></li>
+    <li data-reveal style="--i:3"><div><b>Duels are for signed-in drivers.</b> A Google or Facebook account is enough. You can have at most 5 challenges that nobody has accepted yet.</div></li>
+  </ol>
 </section>
 
 <!-- ===== TEAMS ===== -->
@@ -443,33 +468,31 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </style>
 <section class="band" id="plans" aria-labelledby="plans-title">
   <p class="label label--red" data-reveal>Price for drivers</p>
-  <h2 id="plans-title" data-reveal style="--i:1">Free forever, or the whole world for a euro</h2>
-  <p class="lead" data-reveal style="--i:2">One rule: everything of yours is free, everyone else costs a euro. Entering your own times stays free for good, because without those times there is nothing to compare against.</p>
+  <h2 id="plans-title" data-reveal style="--i:1">Free. Chip in if you like.</h2>
+  <p class="lead" data-reveal style="--i:2">Everything in the app is free for drivers, with no ads and no card. Hotlap runs on voluntary contributions.</p>
   <div class="plans">
     <div class="plan" data-reveal><p class="label">Free</p><p class="amount">€0</p><p class="per">forever, no card, no time limit</p>
       <ul>
         <li>Profile, and adding runs by photo or by hand with no limit</li>
+        <li>Reading the results sheet from a photo right on your phone</li>
         <li>Your own history and your own record on every track you have driven</li>
         <li>The gap to your previous run, XP, levels and badges</li>
-        <li>The leaderboard of tracks you have driven: the top ten, your own place, and who you drove with when you come as a group</li>
+        <li>The leaderboard of official tracks, all-time and for the month</li>
+        <li>1-on-1 duels with your rival, and cheering</li>
         <li>One team of up to 8 drivers and your own team's times</li>
         <li>The facts about every track: shape, direction, length, kart classes</li>
         <li>Adding a new track anywhere in the world</li>
       </ul></div>
-    <div class="plan plan--pro" data-reveal style="--i:1"><p class="label label--red">Hotlap Pro</p><p class="amount">€1</p><p class="per">per month, or pay once a year — <b style="color:var(--ink)">€12 a year</b></p>
-      <p class="incl">Everything in Free, and on top of that:</p>
+    <div class="plan plan--pro" data-reveal style="--i:1"><p class="label label--red">Voluntary contribution</p><p class="amount">€1+</p><p class="per">any amount from €1 to €500, once or monthly</p>
+      <p class="incl">How it works:</p>
       <ul>
-        <li>Full leaderboards with no top-ten cut, on every track in the world, including ones you have never driven</li>
-        <li>Any driver's profile and their times</li>
-        <li>World and country ranking: your ratio to the fastest time against drivers from other tracks</li>
-        <li>Filters by country, city, kart class and age group</li>
-        <li>Teams worldwide: every team's record, a duel against a team from another track, the team world ranking</li>
-        <li>More than one team, and the history of your duels</li>
-        <li>Which kart number set the record, and your own average per kart</li>
-        <li>Export of your own times</li>
+        <li>A bank transfer with a QR code, right in your app profile</li>
+        <li>A supporter badge next to your name</li>
+        <li>If you do not contribute, nothing gets locked</li>
+        <li>You postpone or turn off the reminder with one tap</li>
       </ul></div>
   </div>
-  <p class="note" data-reveal><b>Payment is not running yet.</b> Pro is worth its euro only once drivers from several tracks are actually in the app. Until then this is a price list, not a button.</p>
+  <p class="note" data-reveal><b>A contribution unlocks nothing.</b> Everything is free for everyone. A contribution helps pay for running and building Hotlap.</p>
 </section>
 
 <!-- ===== TRACKS ===== -->
@@ -501,7 +524,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   </ul>
   <div class="track-price" data-reveal>
     <div><p class="label label--red">Price</p><p class="amount">€3</p><p class="per">per month per track, billed once a year — <b style="color:var(--ink)">€36 a year</b></p></div>
-    <ul><li>First 30 days free</li><li>No contract, no lock-in</li><li>Drivers drive for free; they only pay for the worldwide view</li></ul>
+    <ul><li>First 30 days free</li><li>No contract, no lock-in</li><li>Hotlap is free for drivers</li></ul>
   </div>
   <h3 class="sub-h" data-reveal>How a track connects</h3>
   <ol class="steps">
@@ -519,10 +542,11 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <p class="lead" data-reveal style="--i:2">It is work in progress and there is no point pretending otherwise.</p>
   <ul class="missing">
     <li data-reveal><b>No track is connected yet.</b> Automatic delivery of times is designed and ready, but the first track is still to be found.</li>
-    <li data-reveal style="--i:1"><b>Reading from photos is not running yet.</b> It switches on when the app is connected to a database.</li>
-    <li data-reveal style="--i:2"><b>The app does not know your average lap.</b> It stores the best lap and the lap count, not the total session time. An average would be invented.</li>
-    <li data-reveal style="--i:3"><b>Circuit shapes are not drawn automatically.</b> We trace the layout by hand from the track's own plan.</li>
-    <li data-reveal style="--i:4"><b>Payment and accounts are not built yet.</b> Both the free plan and Pro are a price list for now. Nothing can be paid for and nothing is locked.</li>
+    <li data-reveal style="--i:1"><b>A time typed in by hand cannot be verified.</b> That is why duels count only times from a results sheet photo.</li>
+    <li data-reveal style="--i:2"><b>The overall ranking by points still shows sample drivers.</b> Track leaderboards are made of real signed-in drivers.</li>
+    <li data-reveal style="--i:3"><b>A team duel still uses a sample opponent.</b> Duels against real teams are in the works.</li>
+    <li data-reveal style="--i:4"><b>Circuit shapes are not drawn automatically.</b> We trace the layout by hand from the track's own plan.</li>
+    <li data-reveal><b>The app is not in the App Store or on Google Play.</b> It runs in the browser on your phone and computer.</li>
   </ul>
 </section>
 
@@ -542,7 +566,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <section class="close" aria-label="Start">
   <p class="label label--red" data-reveal>Your next lap</p>
   <div class="wm-wrap" data-reveal style="--i:1"><span class="wordmark" data-fit>HOT<span class="r">LAP</span></span></div>
-  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a><a class="btn btn--line" href="#tracks">I run a track</a><p class="demo-note">A demo — no registration needed. Your times stay in this browser, so the leaderboard still shows sample riders.</p></div>
+  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a><a class="btn btn--line" href="#tracks">I run a track</a><p class="demo-note">No registration needed. Without signing in, your times stay in this browser. Sign in with Google or Facebook and you have them on every device and appear on the track leaderboard.</p></div>
 </section>
 </main>
 
