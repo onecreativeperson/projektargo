@@ -2,11 +2,19 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-wz7uECbjdyVir8FNBMAMzp1nV+YV6T/SA9u/TPVqvUw=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-nrWL60NUB91nwGg60Ulb9IXp+H5azDE6E9sF3l7l4Bc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-gDMhXfjmHUZ289NHZVTPamwz6wXs2p0XE+pWaBjYsuQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Hotlap</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#09090B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hotlap">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>/* Navrat z Googlu alebo Facebooku: token z adresy schovame hned, skor nez sa nacita cokolvek ine. Meranie navstevnosti by inak dostalo celu adresu aj s tokenom. */
 (function(){try{var h=location.hash||'',s=location.search||'';if(/(^|[#&])(id_token|access_token|error)=/.test(h)){window.__gret=h;history.replaceState(null,'',location.pathname+location.search)}
 else if(/[?&]error_reason=/.test(s)){window.__gret='#'+s.slice(1);history.replaceState(null,'',location.pathname)}
@@ -15,7 +23,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=7"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=8"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -57,7 +65,7 @@ input::placeholder,textarea::placeholder{color:var(--ink3);opacity:1}
 .wrap{padding:0 16px}
 
 /* ---------- topbar ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px 12px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:.04em}
 .logo .mark{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;flex:none}
 .logo .mark svg{width:15px;height:15px}
@@ -163,7 +171,7 @@ h2 a{font-size:11px;color:var(--red);letter-spacing:.06em;text-transform:none;cu
 .badge .nm{font-size:9.5px;font-weight:600;line-height:1.25;color:var(--ink2)}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:0 16px 16px;pointer-events:none}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:0 16px max(16px,env(safe-area-inset-bottom));pointer-events:none}
 .nav-in{max-width:488px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:auto;
         background:rgba(20,20,25,.97);border:1px solid var(--line2);
         border-radius:18px;padding:7px;box-shadow:0 12px 40px -12px rgba(0,0,0,.9)}
@@ -255,6 +263,16 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .grp-c{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:start;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .grp-c.on{border-color:var(--red);background:rgba(255,45,45,.1)}.grp-x{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ink3);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
 .grp-c.on .grp-x{background:var(--red);border-color:var(--red)}
+#auth{padding-top:env(safe-area-inset-top)}
+.offbar{margin:0 16px 10px;padding:8px 12px;border-radius:12px;background:rgba(255,194,71,.1);border:1px solid rgba(255,194,71,.35);color:var(--ink);font-size:13px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.updbar{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;max-width:456px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.updbar span{flex:1;min-width:0;font-weight:700;font-size:14px;overflow-wrap:anywhere}.updbar .btn{width:auto;flex:none;min-height:40px;padding:8px 14px}
+#beatCard:not(:empty),#instCard:not(:empty){margin-top:12px}
+.beat{border-color:rgba(255,45,45,.35)}.beat-r{padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.beat-t{font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.beat .s{font-size:12px;color:var(--ink3);overflow-wrap:anywhere}
+.beat-more{margin:6px 0 0}.beat-offer{margin:10px 0 0}.beat-offer .linkbtn{display:inline;margin:0;padding:0;font-size:inherit}
+.inst-t{font-weight:700;font-size:15px;margin-bottom:2px;overflow-wrap:anywhere}.inst .s{color:var(--ink2);font-size:13px}
+.inst-steps{margin:8px 0 12px 22px;display:grid;gap:6px;color:var(--ink)}
 
 /* ---------- result ---------- */
 .result{text-align:center;padding:10px 0 4px}
@@ -399,6 +417,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <div class="pill" id="streakChip">séria <b>0</b></div>
   </div>
 
+  <div class="offbar" id="offBar" role="status" style="display:none">Si offline. Vidíš posledné uložené údaje, nové jazdy sa odošlú po pripojení.</div>
+
   <!-- HOME -->
   <section class="screen on" id="s-home">
     <div class="wrap">
@@ -433,6 +453,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Pridať jazdu</button>
 
+      <div id="beatCard"></div>
+      <div id="instCard"></div>
       <div id="duelHome"></div>
 
       <h2 id="recH">Tvoje rekordy podľa tratí</h2>
@@ -520,6 +542,9 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
       <h2>Odznaky</h2>
       <div class="badges" id="badges"></div>
 
+      <h2 id="appH" style="display:none">Upozornenia a appka na ploche</h2>
+      <div class="card pad0 wrapt" id="appCard" style="display:none"></div>
+
       <h2>Údaje</h2>
       <div class="card">
         <p class="hint" style="margin:0 0 12px"><span id="syncHint">—</span> <button class="linkbtn" data-act="openPrivacy">Aké údaje Hotlap ukladá</button></p>
@@ -536,6 +561,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" style="display:none" data-chg="onLogo">
 <input type="file" id="galInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" data-chg="onOcrFile">
 <input type="file" id="planInput" accept="image/*" style="display:none" data-chg="onPlan">
+
+<div class="updbar" id="updBar" role="status" style="display:none"><span>Nová verzia Hotlapu</span><button class="btn primary" data-act="swUpdate">Obnoviť</button></div>
 
 <!-- ============ NAV ============ -->
 <nav class="nav">
@@ -1069,6 +1096,7 @@ function startLights(){
 function resetLocal(){
  try{localStorage.removeItem(KEY)}catch(e){}
  try{localStorage.removeItem(SUP_KEY)}catch(e){}
+ beatClear(); try{localStorage.removeItem('hotlap.notif')}catch(e){}
  sup.view=null;
  adminOk=false;
  S={user:null,tracks:JSON.parse(JSON.stringify(SEED_TRACKS)),sessions:[],requests:[],rivals:seedRivals()};
@@ -1083,6 +1111,7 @@ async function wipe(){
  const g=isLinked();
  if(!confirm(g?$t("Vymazať profil aj všetky zapísané jazdy?\n\nZmažú sa z tohto prehliadača aj z tvojho účtu v databáze. Nedá sa to vrátiť."):$t("Vymazať profil aj všetky zapísané jazdy?"))) return;
  if(g&&cloudOn()){
+   await notifWipe();
    // najprv databaza: keby zlyhala, jazdy by sa po dalsom prihlaseni vratili
    wiping=true;
    try{ if(syncBusy){ syncBusy.again=false; await syncBusy } await cloudWipe() }
@@ -1099,7 +1128,7 @@ async function wipe(){
 function logout(){
  if(!isLinked()) return;
  if(!confirm(`${$tf("Odhlásiť sa z {0} účtu?\n\nJazdy a profil v tomto prehliadači ostanú. Tím sa po opätovnom prihlásení načíta kódom tímu.",isFacebook()?'Facebook':'Google')}`)) return;
- signedOut(); render();
+ notifDeviceOff(); signedOut(); render();
 }
 
 /* ---- vlastna fotka jazdca (len v tomto zariadeni) ---- */
@@ -1190,7 +1219,7 @@ function go(s,el){
  if(el&&el.dataset&&el.dataset.s) el.classList.add('on');
  window.scrollTo(0,0);
  render();
- if(s==='profile') refreshAdmin();
+ if(s==='profile'){ refreshAdmin(); notifPull() }
 }
 /* sheetTid = trat, ktorej detail je prave otvoreny v harku (inak null) */
 let sheetTid=null, pendingTid=null;
@@ -2496,7 +2525,7 @@ async function publishBests(){
  if(!syncOn()) return 0;
  const t=await fbAuth(); if(!syncOn()) return 0;
  const st=syncState(t.uid); if(!st.bests) st.bests={}; if(!st.hid) st.hid={};
- const m0=monthOf(today()), m1=prevMonth(m0); let n=0;
+ const m0=monthOf(today()), m1=prevMonth(m0); let n=0; const beatQ=[];
  // co je naozaj zverejnene (admin mohol cas skryt, ine zariadenie mohlo zapisat iny)
  const vonku={}; for(const b of await bestsOf(t.uid)) vonku[b._id]=b;
  for(let pas=0;pas<4;pas++){
@@ -2519,7 +2548,9 @@ async function publishBests(){
      const h=JSON.stringify(d), v=vonku[id];
      if(st.bests[id]===h&&v&&v.sid===s.id&&v.ms===s.bestMs&&v.name===d.name) continue;
      d.at=new Date().toISOString();
-     try{ await fsReq('bests/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({fields:fsFields(d)})}); st.bests[id]=h; vonku[id]=Object.assign({},d); n++ }
+     try{ await fsReq('bests/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({fields:fsFields(d)})});
+          if(p==='all'&&(!v||s.bestMs<v.ms)&&!beatQ.includes(key)) beatQ.push(key);
+          st.bests[id]=h; vonku[id]=Object.assign({},d); n++ }
      catch(e){
        if(!(e&&e.status===403)) throw e;
        // odmietnutie: ak cas skryl admin, vezme sa dalsi najlepsi; inak sa skusi pri dalsom dorovnani znova
@@ -2529,6 +2560,7 @@ async function publishBests(){
    if(!skryte) break;
  }
  if(n){ for(const k in boardCache) delete boardCache[k]; saveQuiet() }
+ if(beatQ.length) beatSend(beatQ);
  return n;
 }
 /* Raz za den: Kral trate plati, kym jazdec drzi aspon jeden rekord; Najrychlejsi mesiaca dostane,
@@ -2569,6 +2601,7 @@ function cloudSync(){
    let zd=0;
    try{ await duelLoad(false,false); zd=duelData.got; duelData.got=0; await duelPublish() }catch(e){}
    if(zb||zd){ try{ await cloudPush() }catch(e){} }
+   beatCheck(false).catch(()=>{});
    return zmena||n>0||nb>0||zb;
  };
  const pr=run().then(v=>{ syncErr=''; return v },e=>{ syncErr=(e&&e.limit)?'limit':(e&&e.status)?'databaza':'siet'; return false })
@@ -3548,6 +3581,7 @@ function render(){
       <div class="hint" style="margin:0">${$t("Kým trať nie je pripojená, zapisuješ čas sám — odfotením výsledkovej listiny alebo ručne. Keď sa trať pripojí, prestaneš zapisovať úplne.")}</div>
      </div>`;
  $('#addBtn').className = live.length?'btn ghost':'btn primary';
+ try{ htm('#beatCard').innerHTML=beatCard(); htm('#instCard').innerHTML=instCard(); renderAppCard() }catch(e){ console.warn('appka',e) }
 
  const withTimes=S.tracks.map(t=>{
    const rides=S.sessions.filter(x=>x.trackId===t.id);
@@ -4496,6 +4530,9 @@ const ACT={
  setBoardPeriod:(el,a)=>setBoardPeriod(a),
  adminHideBest:(el,a)=>adminHideBest(a),
  duelNew:(el,a)=>openDuelSheet(duelPick[a]),
+ instApp:()=>instApp(), instLater:()=>instLater(), swUpdate:()=>swUpdate(),
+ beatBoard:(el,a)=>beatBoard(a), beatDuel:(el,a)=>beatDuel(a), beatOk:()=>beatOk(), beatMore:()=>{ beatAll=!beatAll; render() },
+ notifPush:()=>notifToggle('push'), notifMail:()=>notifToggle('mail'), notifOfferGo:()=>notifOfferGo(), notifOfferNo:()=>notifOfferNo(),
  duelSend:()=>(duelDraft&&duelDraft.mode==='g'?grpSend():duelSend()),
  duelMode:(el,a)=>duelMode(a),
  grpPick:(el,a)=>grpPick(a),
@@ -4596,6 +4633,311 @@ const ACT={
  modePhoto, modeManual, closeAndHome, closeAndRender, toggleTraceClosed, reloadPage
 };
 
+
+/* ================= appka na plochu, nova verzia, offline (F1) ================= */
+const APP_VER='20261207-4d209a41';
+const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
+const INST_KEY='hotlap.inst';
+function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
+function jset(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
+function phc(ev,p){ try{ if(typeof window!=='undefined'&&window.posthog&&typeof window.posthog.capture==='function') window.posthog.capture(ev,p||{}) }catch(e){} }
+const curLang=()=>(typeof LANG!=='undefined'&&LANG)||'sk';
+function isStandalone(){ try{ return (typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||(typeof navigator!=='undefined'&&navigator.standalone===true) }catch(e){ return false } }
+function isIos(){ try{ const u=(typeof navigator!=='undefined'&&navigator.userAgent)||''; return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1) }catch(e){ return false } }
+function instSnoozed(){ const v=+(jget(INST_KEY)||0); return v>0&&Date.now()-v<14*864e5 }
+const canInstall=()=>!isStandalone()&&!PWA.done&&(!!PWA.ev||isIos());
+function instLater(){ jset(INST_KEY,Date.now()); phc('hl_install_later'); render() }
+async function instApp(){
+ if(PWA.ev){
+   const e=PWA.ev; PWA.ev=null;
+   try{ await e.prompt(); const c=await e.userChoice; phc('hl_install',{r:c&&c.outcome}) }catch(x){}
+   render(); return;
+ }
+ if(!isIos()) return;
+ phc('hl_install',{r:'ios'});
+ openSheet(`<h3>${$t("Pridať Hotlap na plochu")}</h3>
+  <p class="sub">${$t("Na iPhone a iPade v Safari:")}</p>
+  <ol class="inst-steps"><li>${$t("Ťukni na Zdieľať (štvorček so šípkou hore).")}</li><li>${$t("Vyber Pridať na plochu.")}</li><li>${$t("Potvrď tlačidlom Pridať.")}</li></ol>
+  <p class="hint">${$t("Appka na ploche má vlastné úložisko. Po prvom otvorení sa v nej raz prihlás a jazdy sa ti stiahnu z účtu.")}</p>
+  ${isLinked()?'':`<p class="hint" style="color:var(--amber)">${$t("Nie si prihlásený: jazdy z prehliadača sa do appky na ploche neprenesú. Najprv sa prihlás v Profile.")}</p>`}
+  <button class="btn primary" data-act="closeSheet">${$t('Rozumiem')}</button>`);
+}
+function instCard(){
+ if(!S.sessions.length||!canInstall()||instSnoozed()) return '';
+ return `<div class="card inst"><div class="duel-k">${$t('Appka na ploche')}</div>
+  <div class="inst-t">${$t("Pridaj si Hotlap na plochu")}</div>
+  <div class="s">${$t("Otvorí sa jedným ťuknutím, bez lišty prehliadača, a funguje aj bez signálu v hale.")}</div>
+  <div class="duel-btns"><button class="btn primary" data-act="instApp">${$t("Pridať na plochu")}</button><button class="btn ghost" data-act="instLater">${$t("Teraz nie")}</button></div></div>`;
+}
+function updBar(on){ const b=$('#updBar'); if(b&&b.style) b.style.display=on?'':'none' }
+function netBar(){ const b=$('#offBar'); if(b&&b.style) b.style.display=(PWA.off||(typeof navigator!=='undefined'&&navigator.onLine===false))?'':'none' }
+/* stranka prisla z kese: kazdych 15 s skusi server (sw.js ide vzdy zo siete), po uspechu lista zmizne a jazdy sa odoslu */
+function netProbe(){
+ if(PWA.probe||typeof fetch!=='function') return;
+ PWA.probe=setInterval(()=>{ fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(r=>{ if(!r||!r.ok) return;
+   clearInterval(PWA.probe); PWA.probe=0; PWA.off=false; netBar(); try{ scheduleSync() }catch(e){} }).catch(()=>{}) },15000);
+}
+function swUpdate(){ PWA.go=true; updBar(false); if(PWA.wait) PWA.wait.postMessage({t:'skip'}); else location.reload() }
+/* novy service worker caka: ak je to verzia, ktora uz bezi (stranka sa nacitala zo siete), prepne sa potichu */
+function swWaiting(w){
+ if(!w||typeof navigator==='undefined'||!navigator.serviceWorker.controller) return;
+ PWA.wait=w;
+ let done=false;
+ const show=v=>{ if(done) return; done=true; if(v&&v===APP_VER) w.postMessage({t:'skip'}); else updBar(true) };
+ try{ const ch=new MessageChannel(); ch.port1.onmessage=e=>show(e.data); w.postMessage({t:'ver'},[ch.port2]) }catch(e){ show('') }
+ setTimeout(()=>show(''),3000);
+}
+function swInit(){
+ if(typeof navigator==='undefined'||!('serviceWorker' in navigator)||typeof window==='undefined'||typeof window.addEventListener!=='function') return;
+ const sw=navigator.serviceWorker;
+ sw.addEventListener('controllerchange',()=>{ if(PWA.go){ PWA.go=false; location.reload() } });
+ sw.addEventListener('message',e=>{ const d=(e&&e.data)||{}; if(d.t==='open'&&d.k) openBoardFor(d.k); if(d.t==='offline'){ PWA.off=true; netBar(); netProbe() } });
+ const reg=()=>sw.register('sw.js',{scope:'./'}).then(r=>{
+   PWA.reg=r; PWA.chk=Date.now();
+   if(r.waiting) swWaiting(r.waiting);
+   r.addEventListener('updatefound',()=>{ const w=r.installing; if(w) w.addEventListener('statechange',()=>{ if(w.state==='installed') swWaiting(w) }) });
+   return sw.ready;
+ }).then(r=>{
+   /* subory nacitane skor, nez service worker stranku ovladal (jazyk, obrazky), aby appka isla aj offline */
+   try{ const base=new URL('./',location.href).href;
+     const urls=(performance.getEntriesByType('resource')||[]).map(x=>x.name).filter(u=>u.indexOf(base)===0);
+     if(r&&r.active&&urls.length) r.active.postMessage({t:'warm',urls}) }catch(e){}
+   notifBoot();
+ }).catch(e=>console.warn('sw',e));
+ if(document.readyState==='complete') reg(); else window.addEventListener('load',reg);
+}
+function pwaBoot(){
+ if(typeof window==='undefined'||typeof window.addEventListener!=='function') return;
+ window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); PWA.ev=e; try{ render() }catch(x){} });
+ window.addEventListener('appinstalled',()=>{ PWA.ev=null; PWA.done=true; phc('hl_installed'); try{ render() }catch(x){} });
+ window.addEventListener('online',()=>{ netBar(); try{ scheduleSync() }catch(x){} });
+ window.addEventListener('offline',netBar);
+ document.addEventListener('visibilitychange',()=>{
+   if(document.visibilityState!=='visible') return;
+   beatCheck(false).catch(()=>{});
+   if(PWA.reg&&Date.now()-PWA.chk>30*60000){ PWA.chk=Date.now(); PWA.reg.update().catch(()=>{}) }
+ });
+ window.addEventListener('hashchange',()=>{ const h=location.hash||''; if(/^#rebricek=/.test(h)) boardHash(h) });
+ netBar();
+ if(/^#rebricek=/.test(location.hash||'')) boardHash(location.hash);
+ if(/[?&]src=plocha/.test(location.search||'')) phc('hl_open_installed');
+ swInit();
+}
+function boardHash(h){
+ let k=''; try{ k=decodeURIComponent(String(h).slice(10)) }catch(e){}
+ try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){}
+ if(k) setTimeout(()=>openBoardFor(k),0);
+}
+/* rebricek jednej konfiguracie trate (kluc trat~draha~verzia~trieda) */
+function openBoardFor(k){
+ const p=String(k||'').split('~'), t=trackById(p[0]);
+ if(!S.user||!t||!t.layouts.some(l=>l.id===p[1])||!t.classes.some(c=>c.id===p[3])) return false;
+ closeSheet();
+ boardMode='track'; boardTrack=p[0]; boardLayout=p[1]; boardClass=p[3]; boardPeriod='all';
+ document.querySelectorAll('#boardSeg button').forEach(b=>b.classList[b.dataset&&b.dataset.a==='track'?'add':'remove']('on'));
+ go('board',document.querySelector('.nav button[data-s="board"]'));
+ setTab('board',$('#segBoard'));
+ return true;
+}
+
+/* ================= prekonali ta, v appke (F2) =================
+   Appka porovna verejny rebricek trate (bests, obdobie all) so stavom z poslednej navstevy v tomto zariadeni.
+   hotlap.ahead = {uid, k:{kluc:{me:moj cas, a:[uid jazdcov predo mnou]}}}, hotlap.beaten = najviac 20 neprecitanych zaznamov. */
+const AH_KEY='hotlap.ahead', BT_KEY='hotlap.beaten';
+let beatAt=0, beatBusy=false, beatAll=false, beatSeen=0;
+function beatClear(){ try{ localStorage.removeItem('hotlap.ahead'); localStorage.removeItem('hotlap.beaten') }catch(e){} }
+function beatKeys(){
+ const out=[];
+ for(const s of S.sessions.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))){
+   const t=trackById(s.trackId); if(!t||!isOfficial(t)||isArchived(s)) continue;
+   const k=cfgKey(s.trackId,s.layoutId,s.layVer||1,s.classId);
+   if(!out.includes(k)) out.push(k);
+   if(out.length>=6) break;
+ }
+ return out;
+}
+/* jedna konfiguracia: L = rebricek zoradeny od najrychlejsieho, prev = ulozeny stav alebo null */
+function beatDiff(L,uid,prev){
+ const i=L.findIndex(r=>r.uid===uid);
+ if(i<0) return {state:prev||null,ev:[]};
+ const me=L[i].ms, ahead=L.filter(r=>r.uid!==uid&&r.ms<me);
+ const st={me,a:ahead.map(r=>r.uid)};
+ if(!prev||!(prev.me>0)||me>prev.me) return {state:st,ev:[]};          // prvy raz, alebo moj cas zmizol (skryty, archiv)
+ const was=new Set(prev.a||[]);
+ return {state:st,ev:ahead.filter(r=>!was.has(r.uid)).map(r=>({uid:r.uid,name:String(r.name||'—'),gap:me-r.ms,place:i+1}))};
+}
+async function beatCheck(force){
+ if(beatBusy||!syncOn()) return 0;
+ const uid=myUid(); if(!uid) return 0;
+ if(!force&&Date.now()-beatAt<600000) return 0;
+ beatBusy=true; beatAt=Date.now(); let nove=0;
+ try{
+   let A=jget(AH_KEY);
+   if(!A||A.uid!==uid||!A.k){ A={uid,k:{}}; jset(BT_KEY,[]) }        // prvy raz alebo iny ucet
+   let B=(jget(BT_KEY)||[]).filter(e=>e&&e.k&&e.uid);
+   for(const k of beatKeys()){
+     let L; try{ L=await bestsBoard(k,'all') }catch(e){ continue }
+     boardCache['all|'+k]={list:L,at:Date.now(),err:false};
+     const r=beatDiff(L,uid,A.k[k]||null);
+     if(r.state) A.k[k]=r.state;
+     for(const e of r.ev){ B=B.filter(x=>!(x.k===k&&x.uid===e.uid)); B.unshift(Object.assign({k,at:Date.now()},e)); nove++ }
+   }
+   jset(AH_KEY,A); jset(BT_KEY,B.slice(0,20));
+ }finally{ beatBusy=false }
+ if(nove){ try{ render() }catch(e){} }
+ return nove;
+}
+function fmtGap(ms){ const L=(typeof LOC!=='undefined')?LOC:'sk-SK';
+ try{ return new Intl.NumberFormat(L,{minimumFractionDigits:3,maximumFractionDigits:3}).format(ms/1000) }catch(e){ return (ms/1000).toFixed(3) } }
+function beatCard(){
+ if(!syncOn()) return '';
+ const B=jget(BT_KEY)||[]; if(!B.length) return '';
+ if(beatSeen!==B[0].at){ beatSeen=B[0].at; phc('hl_beaten_shown',{n:B.length}) }
+ const rows=(beatAll?B:B.slice(0,3)).map((e,i)=>{
+   const p=String(e.k).split('~'), t=trackById(p[0]), lay=t&&t.layouts.find(l=>l.id===p[1]), cl=t&&t.classes.find(c=>c.id===p[3]);
+   const tn=t?t.name:'—';
+   return `<div class="beat-r rowlink" data-act="beatBoard" data-a="${i}" role="button" tabindex="0">
+     <div class="beat-t">${`${$tf("{0} ťa prekonal na {1} o {2} s. Si {3}.",esc(e.name),esc(tn),fmtGap(e.gap),e.place)}`}</div>
+     <div class="s">${esc([lay&&lay.name,cl&&cl.name].filter(Boolean).join(' · '))}</div></div>`;
+ }).join('');
+ const viac=B.length>3?`<button class="linkbtn beat-more" data-act="beatMore">${beatAll?$t("Zobraziť menej"):`${$tf("Ďalšie ({0})",B.length-3)}`}</button>`:'';
+ return `<div class="card beat"><div class="duel-k">${$t('Prekonali ťa')}</div>${rows}${viac}
+   <div class="duel-btns"><button class="btn ghost" data-act="beatBoard" data-a="0">${$t("Rebríček")}</button><button class="btn primary" data-act="beatDuel" data-a="0">${$t("Vyzvi na duel")}</button></div>
+   ${notifOffer()}
+   <button class="btn ghost" data-act="beatOk" style="margin-top:8px">${$t('Rozumiem')}</button></div>`;
+}
+function beatAt_(i){ const B=jget(BT_KEY)||[]; return B[Math.max(0,+i||0)]||null }
+function beatBoard(i){ const e=beatAt_(i); if(!e) return; phc('hl_beaten_board'); openBoardFor(e.k) }
+function beatDuel(i){
+ const e=beatAt_(i); if(!e||e.uid===myUid()) return;
+ const p=String(e.k).split('~');
+ phc('hl_beaten_duel');
+ openDuelSheet(duelPick[duelPickAdd({uid:e.uid,name:e.name},p[0],p[1],+p[2]||1,p[3])]);
+}
+function beatOk(){ jset(BT_KEY,[]); beatAll=false; render() }
+
+/* ================= upozornenia push a e-mail (F3) =================
+   Server hotlap-push (Cloudflare Worker). Kym PUSH_URL je prazdne, appka nic neposiela a nic neukazuje.
+   hotlap.notif = {uid, push, mail, ep (adresa odberu tohto zariadenia), at (posledna obnova na serveri), off (ponuka odmietnuta)} */
+const PUSH_URL='';
+const NOTIF_KEY='hotlap.notif';
+let notifBusy='', notifErr='', notifAt=0;
+function notifSt(){ const uid=myUid(); let o=jget(NOTIF_KEY); if(!o||o.uid!==uid) o={uid,push:false,mail:false,ep:'',at:0,off:0}; return o }
+const notifOn=()=>!!PUSH_URL&&syncOn()&&isGoogle();
+function pushWhy(){
+ if(typeof navigator==='undefined'||typeof window==='undefined') return 'none';
+ if(isIos()&&!isStandalone()) return 'ios';
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)) return 'none';
+ if(Notification.permission==='denied') return 'denied';
+ return '';
+}
+function pushWhyText(w){
+ return w==='ios'?$t("Na iPhone a iPade fungujú upozornenia len v appke pridanej na plochu (iOS 16.4 a novší).")
+   :w==='denied'?$t("Upozornenia sú v tomto prehliadači zakázané. Povoľ ich v nastaveniach prehliadača pre projektargo.com.")
+   :$t("Tento prehliadač upozornenia nepodporuje.");
+}
+async function notifApi(method,path,body,tok){
+ const t=tok||await fbAuth();
+ const ctl=typeof AbortController!=='undefined'?new AbortController():null, tm=ctl?setTimeout(()=>ctl.abort(),10000):0;
+ try{
+   const h={'Authorization':'Bearer '+t.idToken}; if(body) h['Content-Type']='application/json';
+   const r=await fetch(PUSH_URL+path,{method,headers:h,body:body?JSON.stringify(body):undefined,signal:ctl?ctl.signal:undefined});
+   if(!r.ok){ const e=new Error('server'); e.status=r.status; throw e }
+   try{ return await r.json() }catch(e){ return {} }
+ }finally{ if(tm) clearTimeout(tm) }
+}
+function b64u(s){ s=String(s||''); const b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')), u=new Uint8Array(b.length);
+ for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u }
+async function pushOnDev(o){
+ const why=pushWhy(); if(why){ const e=new Error(why); e.msg=pushWhyText(why); throw e }
+ const perm=await Notification.requestPermission();       // musi ist hned po tuknuti (iPhone)
+ if(perm!=='granted'){ const e=new Error('perm'); e.msg=$t("Bez povolenia v prehliadači upozornenia neprídu."); throw e }
+ const reg=await navigator.serviceWorker.ready, k=await notifApi('GET','/vapid');
+ let sub=await reg.pushManager.getSubscription();
+ if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.key)});
+ await notifApi('POST','/sub',{sub:sub.toJSON(),lang:curLang()});
+ o.push=true; o.ep=sub.endpoint;
+}
+async function pushOffDev(o,tok){
+ let ep=o.ep;
+ try{ const reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(sub){ ep=sub.endpoint; await sub.unsubscribe() } }catch(e){}
+ if(ep) await notifApi('DELETE','/sub',{ep},tok);
+ o.push=false; o.ep='';
+}
+async function notifToggle(kind){
+ if(!notifOn()||notifBusy) return;
+ const o=notifSt(); notifBusy=kind; notifErr='';
+ const run=kind==='push'?(o.push?pushOffDev(o):pushOnDev(o))
+   :notifApi('POST','/mail',{on:!o.mail,lang:curLang()}).then(()=>{ o.mail=!o.mail });
+ render();
+ try{ await run; o.at=Date.now(); jset(NOTIF_KEY,o); phc('hl_notif',{k:kind,on:kind==='push'?o.push:o.mail}) }
+ catch(e){ notifErr=(e&&e.msg)||$t("Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova.") }
+ notifBusy=''; render();
+}
+/* ponuka na karte "prekonali ta": len ked jazdec este nic nezapol ani neodmietol */
+function notifOffer(){
+ if(!notifOn()) return '';
+ const o=notifSt(); if(o.push||o.mail||(o.off&&Date.now()-o.off<30*864e5)) return '';
+ return `<p class="hint beat-offer">${$t("Chceš o tom vedieť hneď?")} <button class="linkbtn" data-act="notifOfferGo">${$t("Zapnúť upozornenia")}</button> · <button class="linkbtn" data-act="notifOfferNo">${$t("Nie, ďakujem")}</button></p>`;
+}
+function notifOfferGo(){ if(pushWhy()==='') notifToggle('push'); else go('profile',document.querySelector('.nav button[data-s="profile"]')) }
+function notifOfferNo(){ const o=notifSt(); o.off=Date.now(); jset(NOTIF_KEY,o); render() }
+/* pri starte: zmenena adresa odberu alebo 30 dni od poslednej obnovy -> poslat znova (server drzi odber 180 dni) */
+function notifBoot(){
+ if(!notifOn()) return;
+ const o=notifSt(), stary=Date.now()-o.at>30*864e5;
+ if(o.mail&&stary) notifApi('POST','/mail',{on:true,lang:curLang()}).then(()=>{ o.at=Date.now(); jset(NOTIF_KEY,o) }).catch(()=>{});
+ if(!o.push||typeof navigator==='undefined'||!navigator.serviceWorker) return;
+ navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(sub=>{
+   if(!sub){ o.push=false; o.ep=''; jset(NOTIF_KEY,o); try{ render() }catch(e){} return }
+   if(sub.endpoint===o.ep&&!stary) return;
+   return notifApi('POST','/sub',{sub:sub.toJSON(),lang:curLang()}).then(()=>{ o.ep=sub.endpoint; o.at=Date.now(); jset(NOTIF_KEY,o) });
+ }).catch(()=>{});
+}
+/* stav e-mailu zo servera (mohol byt zapnuty na inom zariadeni), najviac raz za minutu */
+function notifPull(){
+ if(!notifOn()||Date.now()-notifAt<60000) return;
+ notifAt=Date.now();
+ notifApi('GET','/me').then(j=>{ const o=notifSt(); if(o.mail!==!!j.mail){ o.mail=!!j.mail; jset(NOTIF_KEY,o); render() } }).catch(()=>{});
+}
+/* odhlasenie: odber tohto zariadenia sa zrusi este s platnym prihlasenim */
+function notifDeviceOff(){
+ const o=jget(NOTIF_KEY), tk=fbTok||fbLoadTok();
+ if(!PUSH_URL||!o||!o.push||!tk||!tk.idToken) return;
+ pushOffDev(o,tk).then(()=>jset(NOTIF_KEY,o)).catch(()=>{});
+}
+/* zmazanie uctu: vsetky odbery a e-mail na serveri */
+async function notifWipe(){
+ if(!PUSH_URL||!isGoogle()) return;
+ try{ const reg=typeof navigator!=='undefined'&&navigator.serviceWorker&&await navigator.serviceWorker.ready;
+   const sub=reg&&await reg.pushManager.getSubscription(); if(sub) await sub.unsubscribe() }catch(e){}
+ try{ await notifApi('DELETE','/sub',{all:true}) }catch(e){}
+}
+/* po zverejneni rychlejsieho casu: server zisti, koho jazdec predbehol, a posle im upozornenie */
+function beatSend(keys){
+ if(!PUSH_URL||!isGoogle()||!keys.length) return Promise.resolve();
+ return keys.slice(0,6).reduce((p,k)=>p.then(()=>notifApi('POST','/beat',{key:k}).catch(()=>{})),Promise.resolve());
+}
+function renderAppCard(){
+ const card=$('#appCard'), h=$('#appH'); if(!card) return;
+ const rows=[];
+ if(canInstall()) rows.push(`<div class="row"><div class="main"><div class="t">${$t('Appka na ploche')}</div><div class="s">${$t("Otvára sa jedným ťuknutím a funguje aj bez signálu.")}</div></div>
+   <button class="tag un" data-act="instApp">${$t("pridať")}</button></div>`);
+ if(notifOn()){
+   const o=notifSt(), why=pushWhy(), bp=notifBusy==='push', bm=notifBusy==='mail';
+   rows.push(`<div class="row"><div class="main"><div class="t">${$t("Upozornenia na mobil")}</div>
+     <div class="s">${bp?$t("Ukladám…"):(why&&!o.push)?esc(pushWhyText(why)):$t("Keď ťa niekto prekoná na tvojej trati. Najviac 3 denne.")}</div></div>
+     ${(why==='ios'&&!o.push)?`<button class="tag un" data-act="instApp">${$t("ako na to")}</button>`
+       :(why&&!o.push)?'':`<button class="tag ${o.push?'pb':'un'}" data-act="notifPush" ${notifBusy?'disabled':''}>${o.push?$t("vypnúť"):$t("zapnúť")}</button>`}</div>`);
+   rows.push(`<div class="row"><div class="main"><div class="t">${$t("E-mail raz denne")}</div>
+     <div class="s">${bm?$t("Ukladám…"):S.user.mail?`${$tf("Súhrn, kto ťa prekonal, na {0}. Na e-mail sa neodpovedá.",esc(S.user.mail))}`:$t("Súhrn, kto ťa prekonal. Na e-mail sa neodpovedá.")}</div></div>
+     <button class="tag ${o.mail?'pb':'un'}" data-act="notifMail" ${notifBusy?'disabled':''}>${o.mail?$t("vypnúť"):$t("zapnúť")}</button></div>`);
+   if(notifErr) rows.push(`<div class="row"><div class="main"><div class="s" style="color:var(--red)" role="alert">${esc(notifErr)}</div></div></div>`);
+ }
+ htm('#appCard').innerHTML=rows.join('');
+ card.style.display=rows.length?'':'none'; if(h) h.style.display=rows.length?'':'none';
+}
+
 function runAct(el,key,ev){
  const name=el.dataset[key];
  const f=ACT[name];
@@ -4654,6 +4996,7 @@ if(S.user){$('#auth').classList.remove('on');render();refreshAdmin()}
 { const fb=$('#fbBtn'); if(fb) fb.style.display=facebookOn()?'':'none' }
 finishGoogle().catch(e=>{ console.error('google',e); return false }).then(bol=>{ if(!bol&&syncOn()) cloudSync() });
 if(typeof fetch==='function') tracksSync();
+pwaBoot();
 /* Meranie navstevnosti v appke: len otvorenie stranky. Kliky nesu texty tlacidiel a riadkov (mena, timy), tie neposielame. */
 try{ if(typeof window!=='undefined'&&window.posthog&&window.posthog.set_config)
   window.posthog.set_config({autocapture:false,capture_pageleave:false,capture_dead_clicks:false,rageclick:false,enable_heatmaps:false,capture_exceptions:false}) }catch(e){}
