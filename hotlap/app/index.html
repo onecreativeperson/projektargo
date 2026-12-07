@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-RJMnr3vOvMeP/xfWvSqBIhDiLYHnzmickzKM8UZ7d8M=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-EXFasMYl95uVMoTMlJ6hLCU+05QUCqFNItADsoxR8SU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-wz7uECbjdyVir8FNBMAMzp1nV+YV6T/SA9u/TPVqvUw=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-nrWL60NUB91nwGg60Ulb9IXp+H5azDE6E9sF3l7l4Bc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=6"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=7"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -246,6 +246,15 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .duel-x{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .duel-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .duel-btns .btn{width:auto;flex:1 1 140px;min-width:0;min-height:42px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
+.duel-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800;margin-bottom:4px}
+.grp-l{display:grid;gap:4px;margin:4px 0 6px}
+.grp-r{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.grp-r:last-child{border-bottom:0}.grp-p{font-family:var(--mono,monospace);font-weight:800;color:var(--ink3)}
+.grp-r.win .grp-p,.grp-r.win .time{color:var(--pb)}.grp-n{font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.grp-cs{display:grid;gap:6px;margin-bottom:12px;max-height:46vh;overflow:auto}
+.grp-c{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:start;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.grp-c.on{border-color:var(--red);background:rgba(255,45,45,.1)}.grp-x{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ink3);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.grp-c.on .grp-x{background:var(--red);border-color:var(--red)}
 
 /* ---------- result ---------- */
 .result{text-align:center;padding:10px 0 4px}
@@ -3940,7 +3949,7 @@ function renderBoard(){
    Este 24 h po konci sa vysledok da spochybnit, potom su body konecne: vitaz +100 XP, porazeny aj remiza +20 XP.
    Fandenie (cheers/<duel>~<ucet>) len ukazuje, kto komu fandi; o body nejde. */
 const DUEL_DAY=86400000, DUEL_LEN=7*DUEL_DAY, DUEL_WIN=100, DUEL_PART=20, DUEL_OPEN_MAX=5, DUEL_KEEP=60*DUEL_DAY, DUEL_TTL=120000;
-const duelData={list:null,pub:null,cheers:{},at:0,pubAt:0,busy:false,err:false,got:0};
+const duelData={list:null,pub:null,glist:null,gpub:null,cheers:{},at:0,pubAt:0,busy:false,err:false,got:0};
 const duelPick={};
 let duelDraft=null, duelBusy=false;
 function duelNewId(){ return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
@@ -3998,6 +4007,12 @@ function duelAward(){
    const xp=duelXp(d,uid); if(!xp) continue;
    u.xp+=xp; u.duels.push(d._id); n+=xp;
  }
+ for(const c of duelData.glist||[]){
+   if(u.duels.includes(c._id)||Date.now()-c.end>DUEL_KEEP) continue;
+   const s=grpState(c); if(s.k!=='done'||!s.fin) continue;
+   const xp=grpXp(c,uid); if(!xp) continue;
+   u.xp+=xp; u.duels.push(c._id); n+=xp;
+ }
  if(u.duels.length>200) u.duels=u.duels.slice(-200);
  if(n) save();
  return n;
@@ -4010,9 +4025,12 @@ async function duelLoad(force,pub){
  duelData.busy=true;
  try{
    const t=await fbAuth(), uid=t.uid;
-   const q=[fsQuery('duels',[eqF('a',uid)]),fsQuery('duels',[eqF('b',uid)])];
-   if(pub) q.push(fsQuery('duels',[],'created',20));
-   const [A,B,P]=await Promise.all(q);
+   const q=[fsQuery('duels',[eqF('a',uid)]),fsQuery('duels',[eqF('b',uid)]),fsQuery('challenges',[eqF('owner',uid)]),fsQuery('challenges',[acF('inv',uid)])];
+   if(pub) q.push(fsQuery('duels',[],'created',20),fsQuery('challenges',[],'created',20));
+   const [A,B,GO,GI,P,GP]=await Promise.all(q);
+   const gm={}; GO.concat(GI).forEach(c=>{ if(grpOk(c)){ c._g=1; gm[c._id]=c } });
+   duelData.glist=Object.values(gm).sort((x,y)=>String(y.created).localeCompare(String(x.created)));
+   if(pub) duelData.gpub=(GP||[]).filter(c=>grpOk(c)&&!gm[c._id]&&['open','live'].includes(grpState(c).k)).map(c=>{ c._g=1; return c });
    const m={}; A.concat(B).forEach(d=>{ if(duelOk(d)) m[d._id]=d });
    duelData.list=Object.values(m).sort((x,y)=>String(y.created).localeCompare(String(x.created)));
    if(pub){ duelData.pub=(P||[]).filter(d=>duelOk(d)&&!m[d._id]&&['open','live'].includes(duelState(d).k)); duelData.pubAt=Date.now() }
@@ -4033,18 +4051,13 @@ async function duelPublish(){
  for(const d of duelData.list){
    if(duelState(d).k!=='live') continue;
    const side=duelSide(d,uid); if(!side) continue;
-   const cur=d[side+'Ms']|0; let best=null;
-   for(const s of S.sessions){
-     const h=st.sess[s.id]; if(s.src!=='photo'||!h||String(h).charAt(0)==='!') continue;
-     if(!/^s[0-9]{13,15}$/.test(s.id)||+s.id.slice(1)<d.start) continue;
-     if(s.trackId!==d.track||s.layoutId!==d.layout||(s.layVer||1)!==d.ver||s.classId!==d.cls||!d.days.includes(s.date)) continue;
-     if(!best||s.bestMs<best.bestMs) best=s;
-   }
+   const cur=d[side+'Ms']|0, best=duelBest(d,st);
    if(!best||(cur&&best.bestMs>=cur)) continue;
    const f={}; f[side+'Ms']=best.bestMs; f[side+'Sid']=best.id;
    try{ await fsSet('duels/'+d._id,f); Object.assign(d,f); n++ }
    catch(e){ if(!(e&&e.status>=400&&e.status<500)) throw e }
  }
+ n+=await grpPublish(uid,st);
  return n;
 }
 /* rival: na drahe poslednej oficialnej jazdy najblizsi rychlejsi jazdec; ked je jazdec prvy, najblizsi za nim */
@@ -4124,27 +4137,28 @@ function renderDuel(){
  duelLoad(false,true).then(z=>{ if(z) render() });
  const uid=myUid(), L=duelData.list;
  if(!L){ htm('#paneDuel').innerHTML=rivalCard()+(duelData.err?`<div class="empty">${$t("Duely sa nepodarilo načítať. Skontroluj pripojenie.")}</div>`:`<div class="empty">${$t("Načítavam duely…")}</div>`); return }
- const k=d=>duelState(d).k;
- const pre=L.filter(d=>d.b===uid&&k(d)==='open');
- const run=L.filter(d=>k(d)==='live'||(k(d)==='done'&&!duelState(d).fin));
- const wait=L.filter(d=>d.a===uid&&k(d)==='open');
- const end=L.filter(d=>!pre.includes(d)&&!run.includes(d)&&!wait.includes(d)).slice(0,10);
- const pub=(duelData.pub||[]).slice(0,10);
- const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(d=>duel1Card(d)).join('')}`:'';
+ const G=duelData.glist||[], st=d=>d._g?grpState(d):duelState(d), k=d=>st(d).k, byC=(x,y)=>String(y.created).localeCompare(String(x.created));
+ const pre=L.filter(d=>d.b===uid&&k(d)==='open').concat(G.filter(c=>grpWait(c,uid)&&['open','live'].includes(k(c)))).sort(byC);
+ const run=L.filter(d=>k(d)==='live'||(k(d)==='done'&&!duelState(d).fin)).concat(G.filter(c=>!pre.includes(c)&&grpIn(c,uid)&&(k(c)==='live'||(k(c)==='done'&&!grpState(c).fin)))).sort(byC);
+ const wait=L.filter(d=>d.a===uid&&k(d)==='open').concat(G.filter(c=>c.owner===uid&&k(c)==='open')).sort(byC);
+ const end=L.concat(G).filter(d=>!pre.includes(d)&&!run.includes(d)&&!wait.includes(d)).sort(byC).slice(0,10);
+ const pub=(duelData.pub||[]).concat(duelData.gpub||[]).sort(byC).slice(0,10);
+ const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(d=>d._g?grpCard(d):duel1Card(d)).join('')}`:'';
  htm('#paneDuel').innerHTML=rivalCard()
    +sec($t("Výzvy pre teba"),pre)+sec($t("Prebiehajú"),run)+sec($t("Čakajú na súpera"),wait)
-   +(L.length?'':duelIntro(false))
+   +(L.length||G.length?'':duelIntro(false))
    +sec($t("Duely ostatných"),pub)+sec($t("Skončené"),end)
    +(duelData.err?`<div class="monthrow">${$t("nepodarilo sa obnoviť, zobrazené sú posledné načítané duely")}</div>`:'')
-   +`<p class="hint">${$t("Vyzvať môžeš jazdca z rebríčka trate. Ráta sa najlepší čas z fotky výpisu na tej istej dráhe a v tej istej triede. Víťaz dostane +100 XP, porazený +20 XP. Ak niekto nemá čas z výpisu, duel sa zruší.")}</p>`;
+   +`<p class="hint">${$t("Vyzvať môžeš jazdca z rebríčka trate. Ráta sa najlepší čas z fotky výpisu na tej istej dráhe a v tej istej triede. Víťaz dostane +100 XP, porazený +20 XP. Ak niekto nemá čas z výpisu, duel sa zruší.")}</p>
+     <p class="hint">${$t("Skupinový duel: pozveš 2 až 9 jazdcov z rebríčka trate alebo z tímu a každý jazdí proti každému. 1. miesto +100 XP, 2. +50, 3. +30, ostatní s časom +20.")}</p>`;
 }
 function renderDuelHome(){
  if(!$('#duelHome')) return;
  if(!syncOn()){ htm('#duelHome').innerHTML=''; return }
  const home=$('#s-home'); if(home&&home.classList&&home.classList.contains('on')) duelLoad(false,false).then(z=>{ if(z) render() });
- const uid=myUid(), pre=(duelData.list||[]).filter(d=>d.b===uid&&duelState(d).k==='open');
+ const uid=myUid(), pre=(duelData.list||[]).filter(d=>d.b===uid&&duelState(d).k==='open').concat((duelData.glist||[]).filter(c=>grpWait(c,uid)&&['open','live'].includes(grpState(c).k)));
  htm('#duelHome').innerHTML=(pre.length?`<div class="card duel-call rowlink" data-act="goDuels" role="button" tabindex="0">
-     <b>${pre.length>1?`${$tf("Máš nové výzvy na duel: {0}",pre.length)}`:`${$tf("{0} ťa vyzýva na duel",esc(pre[0].aName))}`}</b>
+     <b>${pre.length>1?`${$tf("Máš nové výzvy na duel: {0}",pre.length)}`:pre[0]._g?`${$tf("{0} ťa pozýva na skupinový duel",esc((pre[0].n||{})[pre[0].owner]||'—'))}`:`${$tf("{0} ťa vyzýva na duel",esc(pre[0].aName))}`}</b>
      <div class="s">${esc(pre[0].trackName)}</div><div class="s">${$t("Ťukni a výzvu prijmi alebo odmietni.")}</div></div>`:'')+rivalCard();
 }
 function openDuelSheet(p){
@@ -4154,7 +4168,9 @@ function openDuelSheet(p){
    <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zavrieť")}</button>`); return }
  const t=trackById(p.track), lay=t&&t.layouts.find(l=>l.id===p.layout), cl=t&&t.classes.find(c=>c.id===p.cls);
  duelDraft=p;
- openSheet(`<h3>${$t("Vyzvať na duel")}</h3><p class="sub">${esc(p.name)}</p>
+ const seg=`<div class="seg" style="margin-bottom:12px"><button class="${p.mode==='g'?'':'on'}" data-act="duelMode" data-a="1">${$t('1 na 1')}</button><button class="${p.mode==='g'?'on':''}" data-act="duelMode" data-a="g">${$t('Skupina')}</button></div>`;
+ if(p.mode==='g'){ openGroupSheet(p,t,lay,cl,seg); return }
+ openSheet(`<h3>${$t("Vyzvať na duel")}</h3>${seg}<p class="sub">${esc(p.name)}</p>
   <div class="card pad0" style="margin-bottom:12px">
    <div class="row"><div class="main"><div class="t">${$t("Trať")}</div></div><div class="s">${esc(t?t.name:'—')}</div></div>
    <div class="row"><div class="main"><div class="t">${$t("Dráha a trieda")}</div></div><div class="s">${esc(lay?lay.name:'—')} · ${esc(cl?cl.name:'—')}</div></div>
@@ -4162,6 +4178,25 @@ function openDuelSheet(p){
    <div class="row"><div class="main"><div class="t">${$t("Body")}</div></div><div class="s">${$t("víťaz +100 XP · porazený +20 XP")}</div></div>
   </div>
   <p class="hint">${$t("Ráta sa najlepší čas z fotky výpisu. Ručne zapísané časy sa nerátajú. Ak niekto z vás do konca nemá čas z výpisu, duel sa zruší.")}</p>
+  <button class="btn primary" data-act="duelSend" id="duelSendBtn">${$t("Poslať výzvu")}</button>
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zrušiť")}</button>`);
+}
+function openGroupSheet(p,t,lay,cl,seg){
+ const key=cfgKey(p.track,p.layout,p.ver,p.cls), ck='all|'+key, C=grpCands(p), sel=p.sel||[];
+ if(!boardCache[ck]&&!p.loading){ p.loading=1; bestsBoard(key,'all').then(L=>{ boardCache[ck]={list:L,at:Date.now(),err:false} },()=>{}).then(()=>{ p.loading=0; if(duelDraft===p&&p.mode==='g') openDuelSheet(p) }) }
+ const list=C.length?C.map(c=>{ const on=sel.includes(c.uid);
+     return `<button class="grp-c${on?' on':''}" data-act="grpPick" data-a="${esc(c.uid)}" aria-pressed="${on?'true':'false'}"><span class="grp-x" aria-hidden="true">${on?'✓':''}</span><span class="grp-n">${esc(c.name)}</span>${c.ms?`<span class="time mono">${fmt(c.ms)}</span>`:''}</button>` }).join('')
+   :`<div class="empty">${p.loading?$t("Načítavam…"):$t("Na tejto dráhe zatiaľ nie sú ďalší jazdci z rebríčka ani z tvojho tímu.")}</div>`;
+ openSheet(`<h3>${$t("Skupinový duel")}</h3>${seg}
+  <div class="card pad0" style="margin-bottom:12px">
+   <div class="row"><div class="main"><div class="t">${$t("Trať")}</div></div><div class="s">${esc(t?t.name:'—')}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Dráha a trieda")}</div></div><div class="s">${esc(lay?lay.name:'—')} · ${esc(cl?cl.name:'—')}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Trvanie")}</div></div><div class="s">${$t("7 dní od prijatia")}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Body")}</div></div><div class="s">${$t("1. miesto +100 XP · 2. +50 · 3. +30 · ostatní s časom +20")}</div></div>
+  </div>
+  <h2 style="margin:0 0 8px">${$t("Koho vyzveš")}</h2><p class="sub" style="margin:0 0 8px">${`${$tf("Vybraní: {0} z {1}",sel.length,GRP_MAX)}`}</p>
+  <div class="grp-cs">${list}</div>
+  <p class="hint">${$t("Výzva začne, keď ju prijme prvý pozvaný. Ostatní sa môžu pridať, kým duel beží. Rátajú sa len časy z fotky výpisu.")}</p>
   <button class="btn primary" data-act="duelSend" id="duelSendBtn">${$t("Poslať výzvu")}</button>
   <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zrušiť")}</button>`);
 }
@@ -4226,6 +4261,7 @@ function duelRematch(id){
 function goDuels(){ go('board',document.querySelector('.nav button[data-s=board]')); setTab('duel',$('#segDuel')) }
 /* zmazanie uctu alebo jazdca adminom: jeho fandenie, fandenie v jeho dueloch a jeho duely */
 async function duelWipe(uid){
+ await grpWipe(uid);
  const D=(await fsQuery('duels',[eqF('a',uid)])).concat(await fsQuery('duels',[eqF('b',uid)]));
  const C=await fsQuery('cheers',[eqF('uid',uid)]);
  for(let i=0;i<D.length;i+=10) C.push(...await fsQuery('cheers',[inF('duel',D.slice(i,i+10).map(d=>d._id))]));
@@ -4236,17 +4272,197 @@ async function duelWipe(uid){
 async function adminDuels(){
  if(!isAdmin()) return;
  openSheet(`<h3>${$t("Spochybnené duely")}</h3><p class="sub">${$t("Načítavam…")}</p>`);
- let L=[]; try{ L=(await fsQuery('duels',[neF('flag','')])).filter(duelOk) }catch(e){ closeSheet(); admErr(e); return }
+ let L=[]; try{ L=(await fsQuery('duels',[neF('flag','')])).filter(duelOk).concat((await fsQuery('challenges',[neF('flag','')])).filter(grpOk).map(c=>{ c._g=1; return c })) }catch(e){ closeSheet(); admErr(e); return }
  admData.duels=L;
  openSheet(`<h3>${$t("Spochybnené duely")}</h3><p class="sub">${$t("Body sa nepripíšu, kým duel neposúdiš.")}</p>
-  ${L.length?L.map(d=>duel1Card(d,'admin')).join(''):`<div class="empty">${$t("Žiadny spochybnený duel.")}</div>`}
+  ${L.length?L.map(d=>d._g?grpCard(d,'admin'):duel1Card(d,'admin')).join(''):`<div class="empty">${$t("Žiadny spochybnený duel.")}</div>`}
   <button class="btn ghost" data-act="closeSheet" style="margin-top:12px">${$t("Zavrieť")}</button>`);
 }
 async function adminDuelSet(id,what){
  const d=(admData.duels||[]).find(x=>x._id===id); if(!d||!isAdmin()) return;
  if(what==='void'&&!confirm($t("Zrušiť tento duel? Body nedostane nikto."))) return;
- try{ await fsSet('duels/'+id,what==='void'?{status:'void',flag:''}:{flag:''}) }catch(e){ admErr(e); return }
+ try{ await fsSet((d._g?'challenges/':'duels/')+id,what==='void'?{status:'void',flag:''}:{flag:''}) }catch(e){ admErr(e); return }
  duelData.at=0; await adminDuels();
+}
+
+/* ================= skupinovy duel: 3 az 10 jazdcov, kazdy proti kazdemu =================
+   challenges/<id>: owner, inv (pozvani), n (mena), acc (uid -> 'in' | 'no'), ms a sid (uid -> cas a jazda z vypisu).
+   Zacne sa, ked vyzvu prijme prvy pozvany; dalsi sa mozu pridat, kym duel bezi. Zapisuje sa vzdy len vlastny kluc. */
+const GRP_MAX=9, GRP_XP=[100,50,30], GRP_REST=20;
+function grpNewId(){ return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
+const fpq=k=>'`'+String(k).replace(/[`\\]/g,'')+'`';
+const acF=(f,v)=>({fieldFilter:{field:{fieldPath:f},op:'ARRAY_CONTAINS',value:{stringValue:String(v)}}});
+async function fsPatch(path,f,mask){ return fsCommit([{update:{name:docName(path),fields:fsFields(f)},updateMask:{fieldPaths:mask},currentDocument:{exists:true}}]) }
+const grpIn=(c,uid)=>!!uid&&!!c.acc&&c.acc[uid]==='in';
+const grpInv=(c,uid)=>!!uid&&Array.isArray(c.inv)&&c.inv.includes(uid);
+const grpWait=(c,uid)=>grpInv(c,uid)&&!(c.acc&&c.acc[uid]);
+function grpOk(c){
+ return !!c&&typeof c.owner==='string'&&!!c.owner&&Array.isArray(c.inv)&&!!c.acc&&typeof c.acc==='object'&&!!c.n&&typeof c.n==='object'
+   &&typeof c.key==='string'&&['open','on','x','void'].includes(c.status)&&typeof c.created==='string';
+}
+/* poradie: len prijati jazdci; s casom podla casu (rovnaky cas = rovnake miesto), bez casu na konci */
+function grpRank(c){
+ const ms=c.ms||{}, n=c.n||{};
+ const L=Object.keys(c.acc||{}).filter(u=>c.acc[u]==='in').map(u=>({uid:u,name:n[u]||'—',ms:(ms[u]|0)}));
+ L.sort((a,b)=>((a.ms>0?a.ms:1e9)-(b.ms>0?b.ms:1e9))||String(a.name).localeCompare(String(b.name)));
+ let place=0, prev=-1;
+ L.forEach((r,i)=>{ if(r.ms>0){ if(r.ms!==prev){ place=i+1; prev=r.ms } r.place=place } else r.place=0 });
+ return L;
+}
+function grpState(c,now){
+ now=now||Date.now();
+ if(c.status==='open') return {k:now-Date.parse(c.created)>DUEL_LEN?'stale':'open'};
+ if(c.status!=='on') return {k:c.status};
+ if(!duelDaysOk(c)) return {k:'void'};
+ if(now<c.end) return {k:'live'};
+ const timed=grpRank(c).filter(r=>r.ms>0).length;
+ return {k:'done',res:timed>=2?'rank':'none',flag:!!c.flag,fin:!c.flag&&now>=c.end+DUEL_DAY};
+}
+function grpXp(c,uid){
+ const s=grpState(c); if(s.k!=='done'||s.res!=='rank'||!grpIn(c,uid)) return 0;
+ const r=grpRank(c).find(x=>x.uid===uid); if(!r||!r.place) return 0;
+ return r.place<=3?GRP_XP[r.place-1]:GRP_REST;
+}
+/* najlepsia jazda z fotky vypisu pre duel: ta ista draha, trieda a verzia, den duelu, ulozena po zaciatku */
+function duelBest(d,st){
+ let best=null;
+ for(const s of S.sessions){
+   const h=st.sess[s.id]; if(s.src!=='photo'||!h||String(h).charAt(0)==='!') continue;
+   if(!/^s[0-9]{13,15}$/.test(s.id)||+s.id.slice(1)<d.start) continue;
+   if(s.trackId!==d.track||s.layoutId!==d.layout||(s.layVer||1)!==d.ver||s.classId!==d.cls||!d.days.includes(s.date)) continue;
+   if(!best||s.bestMs<best.bestMs) best=s;
+ }
+ return best;
+}
+async function grpPublish(uid,st){
+ let n=0;
+ for(const c of duelData.glist||[]){
+   if(grpState(c).k!=='live'||!grpIn(c,uid)) continue;
+   const cur=(c.ms||{})[uid]|0, best=duelBest(c,st);
+   if(!best||(cur&&best.bestMs>=cur)) continue;
+   const f={ms:{},sid:{}}; f.ms[uid]=best.bestMs; f.sid[uid]=best.id;
+   try{ await fsPatch('challenges/'+c._id,f,['ms.'+fpq(uid),'sid.'+fpq(uid)]); c.ms=Object.assign({},c.ms,f.ms); c.sid=Object.assign({},c.sid,f.sid); n++ }
+   catch(e){ if(!(e&&e.status>=400&&e.status<500)) throw e }
+ }
+ return n;
+}
+/* kandidati na skupinovy duel: jazdci z rebricka tej istej drahy a clenovia mojho timu */
+function grpCands(p){
+ const uid=myUid(), key=cfgKey(p.track,p.layout,p.ver,p.cls), out=new Map();
+ ((boardCache['all|'+key]||{}).list||[]).forEach(r=>{ if(r.uid&&r.uid!==uid&&!out.has(r.uid)) out.set(r.uid,{uid:r.uid,name:r.name,ms:r.ms}) });
+ const t=myTeam(); if(t&&t.cloud) t.members.forEach(m=>{ if(m.uid&&m.uid!==uid&&!out.has(m.uid)) out.set(m.uid,{uid:m.uid,name:m.name}) });
+ (p.extra||[]).forEach(m=>{ if(m.uid&&m.uid!==uid&&!out.has(m.uid)) out.set(m.uid,{uid:m.uid,name:m.name}) });
+ return [...out.values()];
+}
+function grpCard(c,mode){
+ const uid=myUid(), s=grpState(c), me=grpIn(c,uid), adm=mode==='admin';
+ const cfg=[c.trackName,c.layoutName,c.className].filter(Boolean).map(esc).join(' · ');
+ const R=grpRank(c), fin=s.k==='done'&&s.fin&&s.res==='rank', owner=(c.n||{})[c.owner]||'—';
+ const rows=R.map(r=>`<div class="grp-r${fin&&r.place===1?' win':''}"><span class="grp-p">${r.place||'–'}</span><span class="grp-n">${esc(r.name)}${r.uid===uid?` <span class="tag new">${$t("ty")}</span>`:''}</span><span class="time mono">${r.ms>0?fmt(r.ms):'—'}</span></div>`).join('');
+ const nove=(c.inv||[]).filter(u=>u!==uid&&!(c.acc||{})[u]).map(u=>esc((c.n||{})[u]||'—'));
+ let st='', btn='';
+ if(s.k==='open'||s.k==='live'){
+   if(grpWait(c,uid)){
+     st=s.k==='open'?`${$tf("{0} ťa pozýva na skupinový duel",esc(owner))}`:`${$tf("Beží do {0} · rátajú sa len časy z fotky výpisu",duelEnd(c.end))}`;
+     btn=`<button class="btn primary" data-act="grpAccept" data-a="${esc(c._id)}">${s.k==='open'?$t("Prijať"):$t("Pridať sa")}</button><button class="btn ghost" data-act="grpDecline" data-a="${esc(c._id)}">${$t("Odmietnuť")}</button>`;
+   }
+   else if(s.k==='open'){ st=c.owner===uid?$t("Čaká sa, kým výzvu prijme prvý pozvaný"):$t("Čaká sa na prijatie výzvy");
+     if(c.owner===uid) btn=`<button class="btn ghost" data-act="grpCancel" data-a="${esc(c._id)}">${$t("Zrušiť výzvu")}</button>` }
+   else st=`${$tf("Beží do {0} · rátajú sa len časy z fotky výpisu",duelEnd(c.end))}`;
+ }
+ else if(s.k==='stale') st=$t("Výzva vypršala");
+ else if(s.k==='x') st=$t("Výzva bola zrušená");
+ else if(s.k==='void') st=$t("Duel zrušil správca Hotlapu");
+ else if(s.flag) st=$t("Výsledok posudzuje správca Hotlapu");
+ else if(s.res==='none') st=$t("Duel sa zrušil: menej ako dvaja jazdci mali čas z fotky výpisu");
+ else if(!s.fin) st=`${$tf("Predbežný výsledok · spochybniť sa dá do {0}",duelEnd(c.end+DUEL_DAY))}`;
+ else st=`${$tf("Víťaz: {0}",R.filter(r=>r.place===1).map(r=>esc(r.name)).join(', '))}`;
+ if(me&&fin){ st+=` · +${grpXp(c,uid)} XP`; btn=`<button class="btn ghost" data-act="grpRematch" data-a="${esc(c._id)}">${$t("Odveta")}</button>` }
+ if(me&&!c.flag&&(s.k==='live'||(s.k==='done'&&!s.fin&&s.res==='rank')))
+   btn+=`<button class="btn ghost" data-act="grpFlag" data-a="${esc(c._id)}">${$t("Spochybniť")}</button>`;
+ if(adm) btn=`<button class="btn ghost" data-act="adminDuelOk" data-a="${esc(c._id)}">${$t("Výsledok platí")}</button><button class="btn ghost" data-act="adminDuelVoid" data-a="${esc(c._id)}">${$t("Zrušiť duel")}</button>`;
+ return `<div class="card duel grp"><div class="duel-k">${$t("Skupinový duel")}</div><div class="duel-cfg">${cfg}</div>
+   <div class="grp-l">${rows}</div>
+   ${nove.length&&(s.k==='open'||s.k==='live')?`<div class="s">${`${$tf("Pozvaní, ktorí ešte neodpovedali: {0}",nove.join(', '))}`}</div>`:''}
+   <div class="s">${st}</div>
+   ${btn?`<div class="duel-btns">${btn}</div>`:''}</div>`;
+}
+async function grpSend(){
+ const p=duelDraft; if(!p||duelBusy||!syncOn()) return;
+ const uid=myUid(); if(!uid) return;
+ const sel=(p.sel||[]).filter(u=>u&&u!==uid);
+ if(sel.length<2){ alert($t("Vyber aspoň 2 jazdcov. Na jedného použi duel 1 na 1.")); return }
+ const open=(duelData.list||[]).filter(d=>d.a===uid&&duelState(d).k==='open').length+(duelData.glist||[]).filter(c=>c.owner===uid&&grpState(c).k==='open').length;
+ if(open>=DUEL_OPEN_MAX){ alert($t("Naraz môžeš mať najviac 5 výziev, ktoré ešte nikto neprijal.")); return }
+ const C=grpCands(p), t=trackById(p.track), lay=t&&t.layouts.find(l=>l.id===p.layout), cl=t&&t.classes.find(c=>c.id===p.cls);
+ const n={}; n[uid]=dbMeno(S.user.name);
+ sel.slice(0,GRP_MAX).forEach(u=>{ const c=C.find(x=>x.uid===u); n[u]=dbMeno(c?c.name:'') });
+ const acc={}; acc[uid]='in';
+ const d={owner:uid,track:String(p.track).slice(0,40),layout:String(p.layout).slice(0,40),ver:(p.ver|0)||1,cls:String(p.cls).slice(0,40),
+   key:cfgKey(p.track,p.layout,p.ver,p.cls),trackName:cleanName(t?t.name:'',60),layoutName:cleanName(lay?lay.name:'',40),className:cleanName(cl?cl.name:'',40),
+   status:'open',created:new Date().toISOString(),start:0,end:0,days:[],inv:sel.slice(0,GRP_MAX).map(u=>String(u).slice(0,40)),n:n,acc:acc,ms:{},sid:{},flag:'',re:String(p.re||'').slice(0,40)};
+ const id=grpNewId(), b=$('#duelSendBtn');
+ duelBusy=true; if(b) b.disabled=true;
+ try{
+   await fsCommit([{update:{name:docName('challenges/'+id),fields:fsFields(d)},currentDocument:{exists:false}}]);
+   d._id=id; d._g=1; duelData.glist=[d].concat(duelData.glist||[]); duelDraft=null;
+   openSheet(`<h3>${$t("Výzva odoslaná")}</h3><p class="sub">${$t("Pozvaní ju uvidia v Hotlape v časti Duely. Duel začne, keď ju prijme prvý z nich.")}</p>
+     <button class="btn primary" data-act="closeAndRender">${$t("Hotovo")}</button>`);
+ }catch(e){ alert($t("Výzvu sa nepodarilo poslať. Skontroluj pripojenie a skús to znova.")) }
+ duelBusy=false; if(b) b.disabled=false;
+}
+async function grpSet(id,what,znova){
+ const c=(duelData.glist||[]).find(x=>x._id===id), uid=myUid(); if(!c||!uid||duelBusy) return;
+ const k=grpState(c).k, q=fpq(uid); let f, mask;
+ if(what==='in'||what==='no'){
+   if(!grpWait(c,uid)||!(k==='open'||k==='live')) return;
+   f={acc:{}}; f.acc[uid]=what; mask=['acc.'+q];
+   if(what==='in'&&k==='open'){ const now=Date.now(); Object.assign(f,{status:'on',start:now,end:now+DUEL_LEN,days:duelDays(today())}); mask=mask.concat(['status','start','end','days']) }
+ }
+ else if(what==='x'){ if(c.owner!==uid||k!=='open') return; f={status:'x'}; mask=['status'] }
+ else return;
+ duelBusy=true;
+ try{ await fsPatch('challenges/'+id,f,mask); const a=Object.assign({},c.acc,f.acc||{}); Object.assign(c,f); c.acc=a; if(what==='in') duelPublish().catch(()=>{}) }
+ catch(e){
+   duelBusy=false; duelData.at=0;
+   /* niekto prijal skor a duel uz bezi: pridam sa k beziacemu */
+   if(!znova&&what==='in'&&e&&e.status===403){ await duelLoad(true,false); const c2=(duelData.glist||[]).find(x=>x._id===id); if(c2&&grpState(c2).k==='live') return grpSet(id,what,true) }
+   alert($t("Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova."));
+ }
+ duelBusy=false; render();
+}
+async function grpFlag(id){
+ const c=(duelData.glist||[]).find(x=>x._id===id), uid=myUid(); if(!c||!grpIn(c,uid)||c.flag) return;
+ const s=grpState(c); if(!(s.k==='live'||(s.k==='done'&&Date.now()<c.end+DUEL_DAY))) return;
+ if(!confirm($t("Spochybniť tento duel?\n\nBody sa nepripíšu, kým ho neposúdi správca Hotlapu."))) return;
+ try{ await fsPatch('challenges/'+id,{flag:uid},['flag']); c.flag=uid }
+ catch(e){ alert($t("Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova.")) }
+ render();
+}
+function grpRematch(id){
+ const c=(duelData.glist||[]).find(x=>x._id===id), uid=myUid(); if(!c||!grpIn(c,uid)) return;
+ const t=trackById(c.track), lay=t&&t.layouts.find(l=>l.id===c.layout);
+ const others=grpRank(c).filter(r=>r.uid!==uid);
+ openDuelSheet({uid:others.length?others[0].uid:'',name:others.length?others[0].name:'',track:c.track,layout:c.layout,ver:lay?(lay.ver||1):c.ver,cls:c.cls,re:c._id,
+   mode:'g',sel:others.map(r=>r.uid).slice(0,GRP_MAX),extra:others.map(r=>({uid:r.uid,name:r.name}))});
+}
+function grpPick(uid){
+ const p=duelDraft; if(!p||p.mode!=='g') return;
+ p.sel=p.sel||[];
+ const i=p.sel.indexOf(uid);
+ if(i>=0) p.sel.splice(i,1); else if(p.sel.length<GRP_MAX) p.sel.push(uid);
+ openDuelSheet(p);
+}
+function duelMode(m){ const p=duelDraft; if(!p) return; p.mode=m==='g'?'g':'1'; if(p.mode==='g'&&!p.sel) p.sel=p.uid?[p.uid]:[]; openDuelSheet(p) }
+/* zmazanie uctu: jeho skupinove duely zmizna, z cudzich odide (ako admin pri mazani jazdca tiez) */
+async function grpWipe(uid){
+ const O=await fsQuery('challenges',[eqF('owner',uid)]), I=await fsQuery('challenges',[acF('inv',uid)]);
+ for(const c of I){
+   if(c.owner===uid) continue;
+   const q=fpq(uid);
+   await fsPatch('challenges/'+c._id,{inv:(c.inv||[]).filter(x=>x!==uid)},['inv','n.'+q,'acc.'+q,'ms.'+q,'sid.'+q]);
+ }
+ for(const c of O) await fsReq('challenges/'+encodeURIComponent(c._id),{method:'DELETE'});
 }
 
 /* ================= obsluha udalosti =================
@@ -4280,7 +4496,14 @@ const ACT={
  setBoardPeriod:(el,a)=>setBoardPeriod(a),
  adminHideBest:(el,a)=>adminHideBest(a),
  duelNew:(el,a)=>openDuelSheet(duelPick[a]),
- duelSend:()=>duelSend(),
+ duelSend:()=>(duelDraft&&duelDraft.mode==='g'?grpSend():duelSend()),
+ duelMode:(el,a)=>duelMode(a),
+ grpPick:(el,a)=>grpPick(a),
+ grpAccept:(el,a)=>grpSet(a,'in'),
+ grpDecline:(el,a)=>grpSet(a,'no'),
+ grpCancel:(el,a)=>grpSet(a,'x'),
+ grpFlag:(el,a)=>grpFlag(a),
+ grpRematch:(el,a)=>grpRematch(a),
  duelAccept:(el,a)=>duelSet(a,'on'),
  duelDecline:(el,a)=>duelSet(a,'no'),
  duelCancel:(el,a)=>duelSet(a,'x'),
