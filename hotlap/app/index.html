@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-IOf/tLf4nkE/uIHF2yqlVG8Di4dWQeZ0/o38pP1dJ08=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-8XGbyyL8M650ujMmhqTIDxiogT+rs+ig2BWtF0pL/hE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-RJMnr3vOvMeP/xfWvSqBIhDiLYHnzmickzKM8UZ7d8M=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-EXFasMYl95uVMoTMlJ6hLCU+05QUCqFNItADsoxR8SU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=5"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=6"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -225,6 +225,27 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .seg{display:grid;grid-auto-flow:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:4px;margin-bottom:14px}
 .seg button{padding:10px 6px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink3)}
 .seg button.on{background:var(--redfill);color:#fff}
+.seg{grid-auto-columns:minmax(0,1fr)}
+.seg button{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+/* duely */
+#duelHome:not(:empty){margin-top:12px}
+.rival{border-color:rgba(255,45,45,.35);background:linear-gradient(160deg,rgba(255,45,45,.08),transparent);margin-bottom:12px}
+.rival-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800;margin-bottom:4px}
+.rival-t{font-weight:700;font-size:15px;margin-bottom:2px;overflow-wrap:anywhere}
+.rival .s,.duel .s,.duel-call .s{font-size:12px;color:var(--ink3);margin-top:4px;overflow-wrap:anywhere}
+.rival .btn{margin-top:10px}
+.duel,.duel-call{margin-bottom:10px}
+.duel-call{border-color:rgba(255,45,45,.45);cursor:pointer}
+.duel-cfg{font-size:12px;color:var(--ink3);margin-bottom:8px;overflow-wrap:anywhere}
+.duel-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.duel-p{min-width:0}
+.duel-p:last-child{text-align:end}
+.duel-n{font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.duel-p .time{font-size:18px}
+.duel-p.win .time{color:var(--pb)}
+.duel-x{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.duel-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.duel-btns .btn{width:auto;flex:1 1 140px;min-width:0;min-height:42px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}
 
 /* ---------- result ---------- */
 .result{text-align:center;padding:10px 0 4px}
@@ -403,6 +424,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Pridať jazdu</button>
 
+      <div id="duelHome"></div>
+
       <h2 id="recH">Tvoje rekordy podľa tratí</h2>
       <div class="card pad0" id="trackRecords"></div>
 
@@ -421,6 +444,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
       <div class="seg">
         <button class="on" id="segMine" data-act="setTab" data-a="mine">Moje časy</button>
         <button id="segBoard" data-act="setTab" data-a="board">Rebríček</button>
+        <button id="segDuel" data-act="setTab" data-a="duel">Duely</button>
         <button id="segTeam" data-act="setTab" data-a="team">Tím</button>
       </div>
 
@@ -432,6 +456,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <div class="card pad0" id="mineList"></div>
         <p class="hint">Rozdiel vpravo je oproti tvojej predchádzajúcej jazde na tej istej dráhe, triede a verzii. Časy z prestavanej dráhy sú označené a do rekordu sa nerátajú.</p>
       </div>
+
+      <div id="paneDuel" style="display:none"></div>
 
       <div id="paneTeam" style="display:none"></div>
 
@@ -1043,13 +1069,15 @@ function resetLocal(){
  $('#nk').value='';
 }
 function dropToken(){ fbTok=null; try{localStorage.removeItem(FBK)}catch(e){} }
+let wiping=false;
 async function wipe(){
  const g=isLinked();
  if(!confirm(g?$t("Vymazať profil aj všetky zapísané jazdy?\n\nZmažú sa z tohto prehliadača aj z tvojho účtu v databáze. Nedá sa to vrátiť."):$t("Vymazať profil aj všetky zapísané jazdy?"))) return;
  if(g&&cloudOn()){
    // najprv databaza: keby zlyhala, jazdy by sa po dalsom prihlaseni vratili
-   try{ await cloudWipe() }
-   catch(e){ alert($t("Údaje v databáze sa nepodarilo zmazať, preto som nezmazal nič. Skontroluj pripojenie a skús to znova.")); return }
+   wiping=true;
+   try{ if(syncBusy){ syncBusy.again=false; await syncBusy } await cloudWipe() }
+   catch(e){ wiping=false; alert($t("Údaje v databáze sa nepodarilo zmazať, preto som nezmazal nič. Skontroluj pripojenie a skús to znova.")); return }
  }
  // v time by inak zostal clen, ktory uz neexistuje; odchod sa stihne odoslat este pred zmazanim
  const odchod=(cloudOn()&&S.teamId) ? cloudLeaveTeam().catch(()=>{}) : Promise.resolve();
@@ -1057,7 +1085,7 @@ async function wipe(){
  // Google ucet po vymazani odhlasime, inak by novy profil "bez uctu" bezal pod Google uctom
  if(g) Promise.all([odchod,uvolni]).then(dropToken);
  pulledFor=null;
- resetLocal();
+ resetLocal(); wiping=false;
 }
 function logout(){
  if(!isLinked()) return;
@@ -1448,6 +1476,8 @@ async function saveRide(){
  const kart=($('#dKart').value||'').trim().slice(0,3)||null;
  const kartType=cleanName(($('#dKartType')||{}).value||'',30)||null;
  const date=$('#dDate').value||today();
+ const pre=draft.pre;
+ const fromPhoto=!!(pre&&pre.src==='photo'&&(Array.isArray(pre.lapTimes)&&pre.lapTimes.length?lapTimes.join()===pre.lapTimes.join():ms===pre.best)&&(!pre.dateRead||date===pre.date));
  if(lapTimes.length&&S.sessions.some(s=>s.trackId===draft.trackId&&s.date===date&&s.bestMs===ms&&Array.isArray(s.lapTimes)&&s.lapTimes.join()===lapTimes.join())){
    alert($t("Táto jazda už je zapísaná.")); closeSheet(); return; }
  const t=trackById(draft.trackId);
@@ -1500,6 +1530,7 @@ async function saveRide(){
                      classId:dr.classId,date,bestMs:ms,laps,kart,isPB,xp,elo:d});
  if(lapTimes.length) S.sessions[0].lapTimes=lapTimes;
  if(kartType) S.sessions[0].kartType=kartType;
+ if(fromPhoto) S.sessions[0].src='photo';
 
  const gained=grantBadges({isPB:isPB&&prevBest!==null,newCountry,lvl:lvlAfter,king:!!(rb&&rb.king)});
  for(const k in boardCache) delete boardCache[k];
@@ -2301,12 +2332,15 @@ function sessDoc(x){
    trackName:cleanName(t.name,60),trackCity:cleanName(t.city,60),trackCountry:String(t.country||'').slice(0,2),
    layoutName:cleanName(lay.name,40),className:cleanName(cl.name,40)};
 }
-function sessDocFull(x){ const d=sessDoc(x), L=cleanLaps(x.lapTimes); if(L) d.lapTimes=L; const k=cleanName(x.kartType||'',30); if(k) d.kartType=k; return d }
+function sessDocFull(x){ const d=sessDoc(x), L=cleanLaps(x.lapTimes); if(L) d.lapTimes=L; const k=cleanName(x.kartType||'',30); if(k) d.kartType=k; if(x.src==='photo') d.src='photo'; return d }
 function riderDoc(){
  const u=S.user, lt=(S.teams||[])[0];
- return {name:dbMeno(u.name),aliases:(u.aliases||[]).slice(0,20).map(a=>cleanName(a,20)).filter(Boolean),
+ const d={name:dbMeno(u.name),aliases:(u.aliases||[]).slice(0,20).map(a=>cleanName(a,20)).filter(Boolean),
    badges:(u.badges||[]).slice(0,60).map(b=>String(b).slice(0,40)),streak:u.streak|0,lastWeek:String(u.lastWeek||'').slice(0,12),
    xp:u.xp|0,elo:u.elo|0,rides:S.sessions.length,teamCode:(lt&&lt.cloud&&lt.code)?String(lt.code).slice(0,5):''};
+ // duely s pripisanymi bodmi (spolocne pre vsetky zariadenia); pole je v pravidlach nepovinne, posiela sa len ked nejaky je
+ const D=(u.duels||[]).filter(x=>typeof x==='string'&&x).slice(-200).map(x=>x.slice(0,40)); if(D.length) d.duels=D;
+ return d;
 }
 function syncState(uid){ if(!S.sync||S.sync.uid!==uid) S.sync={uid:uid,sess:{},prof:'',at:''}; if(!S.sync.sess) S.sync.sess={}; return S.sync }
 /* trat, ktoru toto zariadenie nepozna, sa doplni z udajov ulozenych pri jazde */
@@ -2384,7 +2418,7 @@ async function cloudPull(){
    // v prehliadaci su jazdy ineho uctu: tie, co uz ma ulozene v databaze, tu nenechame, aby sa nepripisali tomuto
    const stare=S.sync.sess||{}; S.sessions=S.sessions.filter(x=>!stare[x.id]); S.sync=null;
    S.user.xp=S.sessions.reduce((a,x)=>a+(x.xp|0),0); S.user.elo=1200+S.sessions.reduce((a,x)=>a+(x.elo|0),0);
-   S.user.streak=0; S.user.lastWeek=null; S.user.badges=[];
+   S.user.streak=0; S.user.lastWeek=null; S.user.badges=[]; S.user.duels=[];
  }
  const st=syncState(t.uid);
  const remote={}; let tok='';
@@ -2402,7 +2436,7 @@ async function cloudPull(){
    // Jazdy, ktore boli ulozene, tu zmazeme tiez; nove, este neulozene, ostavaju.
    const ulozene=st.sess; S.sessions=S.sessions.filter(x=>!ulozene[x.id]||String(ulozene[x.id]).charAt(0)==='!');
    S.sync={uid:t.uid,sess:{},prof:'',at:''};
-   u.badges=[]; u.streak=0; u.lastWeek=null;
+   u.badges=[]; u.streak=0; u.lastWeek=null; u.duels=[];
    u.xp=S.sessions.reduce((a,x)=>a+(x.xp|0),0); u.elo=1200+S.sessions.reduce((a,x)=>a+(x.elo|0),0);
    pulledFor=t.uid; saveQuiet(); return true;
  }
@@ -2416,6 +2450,7 @@ async function cloudPull(){
      laps:d.laps||null,kart:d.kart||null,isPB:!!d.isPB,xp:d.xp|0,elo:d.elo|0};
    const kola=cleanLaps(d.lapTimes); if(kola) x.lapTimes=kola;
    const kt=cleanName(d.kartType||'',30); if(kt) x.kartType=kt;
+   if(d.src==='photo') x.src='photo';
    S.sessions.push(x); nove.push(id); pridane++;
  }
  // jazdy, ktore si prehliadac pamata ako ulozene, ale v databaze nie su, sa ulozia znova
@@ -2425,11 +2460,11 @@ async function cloudPull(){
    const uni=(a,b,max)=>{ const o=(a||[]).slice(); (b||[]).forEach(v=>{ if(typeof v==='string'&&v&&!o.includes(v)) o.push(v) }); return o.slice(0,max) };
    if(cisty){
      if(rp.name){ const nm=cleanName(rp.name,20)||u.name; if(nm!==u.name){ u.name=nm; if(S.teamId) cloudSetMyName(nm).catch(()=>{}) } }
-     u.aliases=uni(rp.aliases,[],20); u.badges=uni(rp.badges,[],60);
+     u.aliases=uni(rp.aliases,[],20); u.badges=uni(rp.badges,[],60); u.duels=uni(rp.duels,[],200);
      u.streak=rp.streak|0; u.lastWeek=rp.lastWeek||null; u.xp=rp.xp|0; u.elo=(rp.elo|0)||1200;
    }else{
      if(isDefNm(u.name)&&rp.name&&!isDefNm(rp.name)) u.name=cleanName(rp.name,20)||u.name;
-     u.aliases=uni(u.aliases,rp.aliases,20); u.badges=uni(u.badges,rp.badges,60);
+     u.aliases=uni(u.aliases,rp.aliases,20); u.badges=uni(u.badges,rp.badges,60); u.duels=uni(u.duels,rp.duels,200);
      if(String(rp.lastWeek||'')>String(u.lastWeek||'')){ u.lastWeek=rp.lastWeek; u.streak=rp.streak|0 }
      // skore z dvoch zariadeni: sucet toho, co nesu jazdy, nikdy menej nez uz bolo
      u.xp=Math.max(u.xp|0,rp.xp|0,S.sessions.reduce((a,x)=>a+(x.xp|0),0));
@@ -2511,7 +2546,7 @@ async function bestsBadges(){
 }
 /* Jedno dorovnanie naraz; dalsie poziadavky pocas neho sa zlucia do jedneho opakovania. */
 function cloudSync(){
- if(!syncOn()) return Promise.resolve(false);
+ if(!syncOn()||wiping) return Promise.resolve(false);
  if(syncBusy){ syncBusy.again=true; return syncBusy }
  const run=async()=>{
    let zmena=false;
@@ -2522,7 +2557,9 @@ function cloudSync(){
    let nb=0, zb=false;
    try{ nb=await publishBests() }catch(e){}
    try{ zb=await bestsBadges() }catch(e){}
-   if(zb){ try{ await cloudPush() }catch(e){} }
+   let zd=0;
+   try{ await duelLoad(false,false); zd=duelData.got; duelData.got=0; await duelPublish() }catch(e){}
+   if(zb||zd){ try{ await cloudPush() }catch(e){} }
    return zmena||n>0||nb>0||zb;
  };
  const pr=run().then(v=>{ syncErr=''; return v },e=>{ syncErr=(e&&e.limit)?'limit':(e&&e.status)?'databaza':'siet'; return false })
@@ -2537,6 +2574,7 @@ function scheduleSync(){
 /* Zmaze jazdy a profil z databazy (pri "Vymazat vsetko"). */
 async function cloudWipe(){
  const t=await fbAuth(); const base='riders/'+t.uid;
+ await duelWipe(t.uid);
  for(const b of await bestsOf(t.uid)) await fsReq('bests/'+encodeURIComponent(b._id),{method:'DELETE'});
  for(let i=0;i<40;i++){
    const r=await fsReq(base+'/sessions?pageSize=300'); const docs=(r&&r.documents)||[];
@@ -2764,6 +2802,7 @@ async function adminDelRider(uid){
      for(const d of docs) await fsReq('riders/'+uid+'/sessions/'+String(d.name).split('/').pop(),{method:'DELETE'});
    }
    await fsReq('riders/'+uid,{method:'DELETE'});
+   await duelWipe(uid);
    for(const b of await bestsOf(uid)) await fsReq('bests/'+encodeURIComponent(b._id),{method:'DELETE'});
    const nk=nameKey(r.name||'');
    if(nk&&await nameOwner(nk,true)===uid) await fsReq('names/'+encodeURIComponent(nk),{method:'DELETE'});
@@ -2926,14 +2965,15 @@ function signedOut(){
 function authAction(){ if(isLinked()) logout(); else startGoogle() }
 function openPrivacy(){
  openSheet(`
-  <h3>${$t("Aké údaje Hotlap ukladá")}</h3><p class="sub">${$t("Stav k novembru 2026")}</p>
+  <h3>${$t("Aké údaje Hotlap ukladá")}</h3><p class="sub">${$t("Stav k decembru 2026")}</p>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Bez prihlásenia: len v tomto prehliadači")}</div>
    <p class="hint" style="margin:0">${$t("Jazdy, časy, skóre, odznaky, prezývky a fotka jazdca. Na server sa neposielajú. Vymazaním dát prehliadača o ne prídeš.")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("V databáze")}</div>
    <p class="hint" style="margin:0">${$t("ID účtu. Ak si v tíme: názov tímu, tvoje meno v ňom a dátum pripojenia; vidia ich členovia tímu a správca Hotlapu. Databáza je v Európskej únii (Google Firebase).")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Pri prihlásení cez Google alebo Facebook")}</div>
    <p class="hint" style="margin:0">${$t("Meno a e-mail z tvojho Google alebo Facebook účtu; pri Facebooku aj ID účtu, e-mail len ak ho Facebook poskytne. Heslo Hotlap nevidí. Prihlasovaciu službu prevádzkuje Google (Firebase Authentication), pri Facebooku aj Meta; údaje spracúvajú aj mimo Európskej únie.")}</p>
-   <p class="hint" style="margin:8px 0 0">${$t("Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Výnimkou je rebríček oficiálnych tratí: tvoja prezývka, najlepší čas na každej dráhe a triede, dátum tej jazdy a motokára sú viditeľné pre všetkých. Fotka jazdca ostáva len v prehliadači.")}</p></div>
+   <p class="hint" style="margin:8px 0 0">${$t("Po prihlásení sa do databázy v Európskej únii ukladajú aj tvoje jazdy, časy, skóre, odznaky a prezývky, aby si ich mal na každom zariadení. Číta ich len tvoj účet; prístup k databáze má aj správca Hotlapu. Výnimkou je rebríček oficiálnych tratí: tvoja prezývka, najlepší čas na každej dráhe a triede, dátum tej jazdy a motokára sú viditeľné pre všetkých. Fotka jazdca ostáva len v prehliadači.")}</p>
+   <p class="hint" style="margin:8px 0 0">${$t("Keď hráš duel alebo niekomu fandíš, ostatní prihlásení jazdci vidia tvoju prezývku, trať duelu, tvoj najlepší čas v ňom a komu fandíš.")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Dobrovoľný príspevok")}</div>
    <p class="hint" style="margin:0">${$t("Platíš priamo zo svojej banky prevodom alebo trvalým príkazom. Hotlap platbu nevidí a nespracúva žiadne platobné údaje. Príjemca uvidí na výpise to, čo k platbe pošle tvoja banka, zvyčajne meno a číslo účtu. Ťuknutie na „Už mám prispené“ si pamätá len tento prehliadač.")}</p></div>
   <div class="card" style="margin-bottom:10px"><div class="t" style="font-weight:600;margin-bottom:4px">${$t("Meranie používania")}</div>
@@ -3052,12 +3092,13 @@ let boardTab='mine';
 function setTab(t,el){
  if(t==='team'&&cloudOn()&&S.teamId) cloudRefreshTeam().then(()=>render()).catch(()=>{});
  boardTab=t;
- document.querySelectorAll('#segMine,#segBoard,#segTeam').forEach(b=>b.classList.remove('on'));
+ document.querySelectorAll('#segMine,#segBoard,#segTeam,#segDuel').forEach(b=>b.classList.remove('on'));
  if(el) el.classList.add('on');
  $('#paneMine').style.display = t==='mine'?'':'none';
  $('#paneBoard').style.display= t==='board'?'':'none';
  $('#paneTeam').style.display = t==='team'?'':'none';
- $('#boardH2').textContent = {mine:$t("Moje časy"),board:$t("Rebríček"),team:$t("Tím")}[t];
+ $('#paneDuel').style.display = t==='duel'?'':'none';
+ $('#boardH2').textContent = {mine:$t("Moje časy"),board:$t("Rebríček"),team:$t("Tím"),duel:$t('Duely')}[t];
  render();
 }
 
@@ -3107,6 +3148,7 @@ function renderMine(){
        <div class="t">${esc(t?t.name:'—')}${isCurrentBest(s)?` <span class="tag pb">${$t("rekord")}</span>`:''}${arch?` <span class="tag un">${$t("stará dráha")}</span>`:''}</div>
        <div class="s">${esc(s.date)} · ${esc(lay?lay.name:'—')} · ${esc(cl?cl.name:'—')}</div>
        <div class="s">${$tf("{0}{1}{2}+{3} XP{4}",s.kartType?esc(s.kartType)+' · ':'',s.kart?`${$tf("motokára {0} ·",esc(s.kart))} `:'',s.laps?nKol(s.laps)+' · ':'',s.xp,s.elo!=null?` ${$tf("· skóre {0}{1}",s.elo>=0?'+':'',s.elo)}`:'')}</div>
+       ${s.src==='photo'?`<div class="s"><span class="tag ok">${$t("z výpisu")}</span></div>`:''}
      </div>
      <div class="time ${isCurrentBest(s)?'is-pb':''}" ${arch?'style="opacity:.45"':''}>${fmt(s.bestMs)}</div>
      ${dHtml}</div>`;
@@ -3301,6 +3343,7 @@ function openRide(sid){
     <div class="row"><div class="main"><div class="t">${$t("Kolá")}</div></div><div class="s">${x.laps?x.laps:$t("neuvedené")}</div></div>
     <div class="row"><div class="main"><div class="t">${$t("Motokára")}</div></div><div class="s">${x.kart?esc(x.kart):$t("neuvedená")}</div></div>
     ${x.kartType?`<div class="row"><div class="main"><div class="t">${$t("Typ motokáry")}</div></div><div class="s">${esc(x.kartType)}</div></div>`:''}
+    ${x.src==='photo'?`<div class="row"><div class="main"><div class="t">${$t("Overenie")}</div></div><div class="s"><span class="tag ok">${$t("čas z fotky výpisu")}</span></div></div>`:''}
     <div class="row"><div class="main"><div class="t">${$t("Body")}</div></div><div class="s">${$tf("+{0} XP{1}",x.xp|0,x.elo!=null?` ${$tf("· skóre {0}{1}",x.elo>=0?'+':'',x.elo)}`:'')}</div></div>
   </div>
   ${lapsCard(x,e.len)}
@@ -3554,6 +3597,9 @@ function render(){
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>
     <div class="row rowlink" data-act="adminRiders" role="button" tabindex="0">
       <div class="main"><div class="t">${$t("Jazdci")}</div><div class="s">${$t("zoznam účtov, mazanie")}</div></div>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>
+    <div class="row rowlink" data-act="adminDuels" role="button" tabindex="0">
+      <div class="main"><div class="t">${$t("Spochybnené duely")}</div><div class="s">${$t("posúdenie výsledku")}</div></div>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></div>`;
  }
 
@@ -3582,6 +3628,8 @@ function render(){
  renderMine();
  renderTeam();
  renderBoard();
+ try{ renderDuel() }catch(e){ console.warn('duely',e) }
+ try{ renderDuelHome() }catch(e){ console.warn('duely',e) }
 }
 
 function myOverallBest(){
@@ -3871,7 +3919,8 @@ function renderBoard(){
    }else{
      const top=mesiac?$t("najrýchlejší mesiaca"):$t("Kráľ trate");
      html=L.slice(0,50).map((r,i)=>riadok(r,i,!!ja&&r.uid===ja,i===0?`<span class="tag pb">${esc(top)}</span>`:'',
-       isAdmin()?`<button class="tag" style="margin-top:4px" data-act="adminHideBest" data-a="${esc(r.uid+'~'+r.sid)}">${$t("skryť")}</button>`:'')).join('')
+       (isAdmin()?`<button class="tag" style="margin-top:4px" data-act="adminHideBest" data-a="${esc(r.uid+'~'+r.sid)}">${$t("skryť")}</button>`:'')
+       +((syncOn()&&ja&&r.uid&&r.uid!==ja)?`<button class="tag" style="margin-top:4px" data-act="duelNew" data-a="${esc(duelPickAdd(r,boardTrack,boardLayout,blay.ver,boardClass))}">${$t("vyzvať")}</button>`:''))).join('')
        +(L.length?'':`<div class="empty" style="padding:18px 0">${mesiac?$t("Tento mesiac tu zatiaľ nikto nejazdil."):$t("Na tejto konfigurácii zatiaľ nikto nemá čas.")}</div>`);
      if(myBest&&!(ja&&L.some(r=>r.uid===ja)))
        html+=`<div class="monthrow">${isLinked()?$t("tvoj čas sa do rebríčka pridá po uložení do účtu"):$t("tvoj čas sa do rebríčka započíta po prihlásení")}</div>`
@@ -3883,6 +3932,322 @@ function renderBoard(){
  $('#boardNote').textContent=`${$tf("Porovnáva sa len {0} · {1}{2}. Iná dráha alebo iná trieda motokáry je iný rebríček, lebo tie časy sa porovnať nedajú.",blay.name,bcls?bcls.name:'',blay.ver>1?' · verzia '+blay.ver:'')}`;
 }
 
+
+/* ================= duely 1 na 1 =================
+   duels/<id>: jazdec a vyzve jazdca b na tej istej trati, drahe (a jej verzii) a v triede. Ked b prijme, duel trva 7 dni.
+   Rata sa len cas z fotky vypisu (jazda so src 'photo'), ktory je v databaze; pravidla databazy to overia.
+   Vysledok pocita appka: vyhra kratsi cas; ak niekto nema cas, duel sa zrusi a body nedostane nikto.
+   Este 24 h po konci sa vysledok da spochybnit, potom su body konecne: vitaz +100 XP, porazeny aj remiza +20 XP.
+   Fandenie (cheers/<duel>~<ucet>) len ukazuje, kto komu fandi; o body nejde. */
+const DUEL_DAY=86400000, DUEL_LEN=7*DUEL_DAY, DUEL_WIN=100, DUEL_PART=20, DUEL_OPEN_MAX=5, DUEL_KEEP=60*DUEL_DAY, DUEL_TTL=120000;
+const duelData={list:null,pub:null,cheers:{},at:0,pubAt:0,busy:false,err:false,got:0};
+const duelPick={};
+let duelDraft=null, duelBusy=false;
+function duelNewId(){ return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
+function dayPlus(d,n){ const t=new Date(d+'T12:00:00'); t.setDate(t.getDate()+n); return ymd(t) }
+function duelDays(d0){ const o=[]; for(let i=0;i<=7;i++) o.push(dayPlus(d0,i)); return o }
+async function fsQuery(coll,where,order,limit){
+ const q={from:[{collectionId:coll}],limit:limit||300};
+ if(where&&where.length) q.where=where.length>1?{compositeFilter:{op:'AND',filters:where}}:where[0];
+ if(order) q.orderBy=[{field:{fieldPath:order},direction:'DESCENDING'}];
+ const t=await fbAuth();
+ const r=await fetch(FSURL().replace(/\/$/,'')+':runQuery',{method:'POST',
+   headers:{'Authorization':'Bearer '+t.idToken,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:q})});
+ if(!r.ok){ const e=new Error('databaza'); e.status=r.status; throw e }
+ const a=await r.json();
+ return (Array.isArray(a)?a:[]).filter(x=>x&&x.document).map(x=>{ const o=fsDoc(x.document)||{}; o._id=String(x.document.name).split('/').pop(); return o });
+}
+const inF=(f,vals)=>({fieldFilter:{field:{fieldPath:f},op:'IN',value:{arrayValue:{values:vals.map(v=>({stringValue:String(v)}))}}}});
+const neF=(f,v)=>({fieldFilter:{field:{fieldPath:f},op:'NOT_EQUAL',value:{stringValue:String(v)}}});
+async function fsSet(path,f){ return fsCommit([{update:{name:docName(path),fields:fsFields(f)},updateMask:{fieldPaths:Object.keys(f)},currentDocument:{exists:true}}]) }
+function duelOk(d){
+ return !!d&&typeof d.a==='string'&&typeof d.b==='string'&&!!d.a&&!!d.b&&d.a!==d.b&&typeof d.key==='string'
+   &&['open','on','no','x','void'].includes(d.status)&&typeof d.created==='string';
+}
+/* dni duelu: 8 po sebe iducich dni od dna prijatia (posledny je den konca) */
+function duelDaysOk(d){
+ const D=Array.isArray(d.days)?d.days:[];
+ if(D.length!==8||!(d.start>0)||d.end!==d.start+DUEL_LEN) return false;
+ for(let i=1;i<8;i++) if(D[i]!==dayPlus(D[0],i)) return false;
+ return Math.abs(Date.parse(D[0]+'T12:00:00Z')-d.start)<=1.5*DUEL_DAY;
+}
+/* stav: open (caka na prijatie), stale (vyprsana vyzva), no, x, void, live (bezi), done (skoncil) */
+function duelState(d,now){
+ now=now||Date.now();
+ if(d.status==='open') return {k:now-Date.parse(d.created)>DUEL_LEN?'stale':'open'};
+ if(d.status!=='on') return {k:d.status};
+ if(!duelDaysOk(d)) return {k:'void'};
+ if(now<d.end) return {k:'live'};
+ const res=(d.aMs>0&&d.bMs>0)?(d.aMs<d.bMs?'a':d.bMs<d.aMs?'b':'tie'):'none';
+ return {k:'done',res:res,flag:!!d.flag,fin:!d.flag&&now>=d.end+DUEL_DAY};
+}
+const duelSide=(d,uid)=>!uid?'':d.a===uid?'a':d.b===uid?'b':'';
+function duelXp(d,uid){
+ const s=duelState(d), side=duelSide(d,uid);
+ if(!side||s.k!=='done'||s.res==='none') return 0;
+ return s.res===side?DUEL_WIN:DUEL_PART;
+}
+/* body za skoncene duely: raz za duel aj pri viacerych zariadeniach (zoznam duels je v profile) */
+function duelAward(){
+ const uid=myUid(), u=S.user; if(!uid||!u||!duelData.list) return 0;
+ if(!Array.isArray(u.duels)) u.duels=[];
+ let n=0;
+ for(const d of duelData.list){
+   if(u.duels.includes(d._id)||Date.now()-d.end>DUEL_KEEP) continue;
+   const s=duelState(d); if(s.k!=='done'||!s.fin) continue;
+   const xp=duelXp(d,uid); if(!xp) continue;
+   u.xp+=xp; u.duels.push(d._id); n+=xp;
+ }
+ if(u.duels.length>200) u.duels=u.duels.slice(-200);
+ if(n) save();
+ return n;
+}
+/* moje duely (a s pub aj cudzie, ktore bezia) a fandenie k nim; najviac raz za 2 minuty, ak nie je force */
+async function duelLoad(force,pub){
+ if(!syncOn()||duelData.busy) return false;
+ const fresh=duelData.at&&Date.now()-duelData.at<DUEL_TTL&&(!pub||(duelData.pubAt&&Date.now()-duelData.pubAt<DUEL_TTL));
+ if(!force&&fresh) return false;
+ duelData.busy=true;
+ try{
+   const t=await fbAuth(), uid=t.uid;
+   const q=[fsQuery('duels',[eqF('a',uid)]),fsQuery('duels',[eqF('b',uid)])];
+   if(pub) q.push(fsQuery('duels',[],'created',20));
+   const [A,B,P]=await Promise.all(q);
+   const m={}; A.concat(B).forEach(d=>{ if(duelOk(d)) m[d._id]=d });
+   duelData.list=Object.values(m).sort((x,y)=>String(y.created).localeCompare(String(x.created)));
+   if(pub){ duelData.pub=(P||[]).filter(d=>duelOk(d)&&!m[d._id]&&['open','live'].includes(duelState(d).k)); duelData.pubAt=Date.now() }
+   const ids=duelData.list.filter(d=>['open','live','done'].includes(duelState(d).k)).concat(duelData.pub||[]).map(d=>d._id).slice(0,40);
+   const ch={}; ids.forEach(id=>{ ch[id]=[] });
+   for(let i=0;i<ids.length;i+=10)
+     (await fsQuery('cheers',[inF('duel',ids.slice(i,i+10))])).forEach(c=>{ if(ch[c.duel]&&(c.pick==='a'||c.pick==='b')) ch[c.duel].push(c) });
+   duelData.cheers=ch; duelData.err=false;
+   duelData.got+=duelAward();
+ }catch(e){ duelData.err=true }
+ duelData.at=Date.now(); duelData.busy=false;
+ return true;
+}
+/* najlepsi cas z vypisu do duelov, ktore bezia; jazda uz musi byt v databaze */
+async function duelPublish(){
+ if(!syncOn()||!duelData.list) return 0;
+ const t=await fbAuth(), uid=t.uid, st=syncState(uid); let n=0;
+ for(const d of duelData.list){
+   if(duelState(d).k!=='live') continue;
+   const side=duelSide(d,uid); if(!side) continue;
+   const cur=d[side+'Ms']|0; let best=null;
+   for(const s of S.sessions){
+     const h=st.sess[s.id]; if(s.src!=='photo'||!h||String(h).charAt(0)==='!') continue;
+     if(!/^s[0-9]{13,15}$/.test(s.id)||+s.id.slice(1)<d.start) continue;
+     if(s.trackId!==d.track||s.layoutId!==d.layout||(s.layVer||1)!==d.ver||s.classId!==d.cls||!d.days.includes(s.date)) continue;
+     if(!best||s.bestMs<best.bestMs) best=s;
+   }
+   if(!best||(cur&&best.bestMs>=cur)) continue;
+   const f={}; f[side+'Ms']=best.bestMs; f[side+'Sid']=best.id;
+   try{ await fsSet('duels/'+d._id,f); Object.assign(d,f); n++ }
+   catch(e){ if(!(e&&e.status>=400&&e.status<500)) throw e }
+ }
+ return n;
+}
+/* rival: na drahe poslednej oficialnej jazdy najblizsi rychlejsi jazdec; ked je jazdec prvy, najblizsi za nim */
+function rivalFor(){
+ const uid=myUid(); if(!uid||!syncOn()) return null;
+ const s=S.sessions.find(x=>{ const t=trackById(x.trackId); return !!t&&isOfficial(t)&&!isArchived(x) }); if(!s) return null;
+ const key=cfgKey(s.trackId,s.layoutId,s.layVer||1,s.classId), ck='all|'+key;
+ loadBoard(ck,key,'all');
+ const L=(boardCache[ck]||{}).list; if(!L) return null;
+ const i=L.findIndex(r=>r.uid===uid); if(i<0) return null;
+ const r=i>0?L[i-1]:L[i+1]; if(!r||!r.uid||r.uid===uid) return null;
+ return {r:r,ahead:i>0,gap:Math.abs(r.ms-L[i].ms),s:s};
+}
+function duelPickAdd(r,track,layout,ver,cls,re){
+ const k=r.uid+'|'+[track,layout,ver||1,cls].join('~');
+ duelPick[k]={uid:r.uid,name:r.name,track:track,layout:layout,ver:ver||1,cls:cls,re:re||''};
+ return k;
+}
+function rivalCard(){
+ const v=rivalFor(); if(!v) return '';
+ const t=trackById(v.s.trackId), lay=t&&t.layouts.find(l=>l.id===v.s.layoutId);
+ const k=duelPickAdd(v.r,v.s.trackId,v.s.layoutId,v.s.layVer||1,v.s.classId), gap=(v.gap/1000).toFixed(3);
+ return `<div class="card rival"><div class="rival-k">${$t('Rival')}</div>
+   <div class="rival-t">${v.ahead?`${$tf("{0} je o {1} s rýchlejší",esc(v.r.name),gap)}`:`${$tf("{0} ťa dobieha, je o {1} s pomalší",esc(v.r.name),gap)}`}</div>
+   <div class="s">${esc(t?t.name:'')}${lay?' · '+esc(lay.name):''}</div>
+   <button class="btn primary" data-act="duelNew" data-a="${esc(k)}">${$t("Vyzvať na duel")}</button></div>`;
+}
+const duelEnd=ms=>{ const d=new Date(ms), L=(typeof LOC!=='undefined')?LOC:'sk-SK';
+ return d.toLocaleDateString(L,{day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}) };
+function duel1Card(d,mode){
+ const uid=myUid(), s=duelState(d), side=duelSide(d,uid), adm=mode==='admin';
+ const ch=duelData.cheers[d._id]||[], mine=ch.find(c=>c.uid===uid);
+ const na=ch.filter(c=>c.pick==='a').length, nb=ch.filter(c=>c.pick==='b').length;
+ const cfg=[d.trackName,d.layoutName,d.className].filter(Boolean).map(esc).join(' · ');
+ const win=s.k==='done'&&s.fin?s.res:'';
+ const hrac=(n,ms,w)=>`<div class="duel-p ${w?'win':''}"><div class="duel-n">${esc(n)}</div><div class="time mono">${ms>0?fmt(ms):'—'}</div></div>`;
+ let st='', btn='';
+ if(s.k==='open'){
+   if(side==='b'){ st=`${$tf("{0} ťa vyzýva na duel",esc(d.aName))}`;
+     btn=`<button class="btn primary" data-act="duelAccept" data-a="${esc(d._id)}">${$t("Prijať")}</button><button class="btn ghost" data-act="duelDecline" data-a="${esc(d._id)}">${$t("Odmietnuť")}</button>` }
+   else if(side==='a'){ st=`${$tf("Čaká sa, kým {0} výzvu prijme",esc(d.bName))}`;
+     btn=`<button class="btn ghost" data-act="duelCancel" data-a="${esc(d._id)}">${$t("Zrušiť výzvu")}</button>` }
+   else st=$t("Čaká sa na prijatie výzvy");
+ }
+ else if(s.k==='stale') st=$t("Výzva vypršala");
+ else if(s.k==='no') st=$t("Výzva bola odmietnutá");
+ else if(s.k==='x') st=$t("Výzva bola zrušená");
+ else if(s.k==='void') st=$t("Duel zrušil správca Hotlapu");
+ else if(s.k==='live') st=`${$tf("Beží do {0} · rátajú sa len časy z fotky výpisu",duelEnd(d.end))}`;
+ else if(s.flag) st=$t("Výsledok posudzuje správca Hotlapu");
+ else if(s.res==='none') st=$t("Duel sa zrušil: niekto nemal čas z fotky výpisu");
+ else if(!s.fin) st=`${$tf("Predbežný výsledok · spochybniť sa dá do {0}",duelEnd(d.end+DUEL_DAY))}`;
+ else st=s.res==='tie'?$t("Remíza"):`${$tf("Víťaz: {0}",esc(s.res==='a'?d.aName:d.bName))}`;
+ if(side&&s.k==='done'&&s.fin&&s.res!=='none'){
+   st+=` · +${duelXp(d,uid)} XP`;
+   btn=`<button class="btn ghost" data-act="duelRematch" data-a="${esc(d._id)}">${$t("Odveta")}</button>` }
+ if(side&&!d.flag&&(s.k==='live'||(s.k==='done'&&!s.fin&&s.res!=='none')))
+   btn+=`<button class="btn ghost" data-act="duelFlag" data-a="${esc(d._id)}">${$t("Spochybniť")}</button>`;
+ if(!side&&!adm&&uid&&(s.k==='open'||s.k==='live'))
+   btn=`<button class="btn ${mine&&mine.pick==='a'?'primary':'ghost'}" data-act="duelCheerA" data-a="${esc(d._id)}">${$tf("Fandím: {0}",esc(d.aName))}</button><button class="btn ${mine&&mine.pick==='b'?'primary':'ghost'}" data-act="duelCheerB" data-a="${esc(d._id)}">${$tf("Fandím: {0}",esc(d.bName))}</button>`;
+ if(adm) btn=`<button class="btn ghost" data-act="adminDuelOk" data-a="${esc(d._id)}">${$t("Výsledok platí")}</button><button class="btn ghost" data-act="adminDuelVoid" data-a="${esc(d._id)}">${$t("Zrušiť duel")}</button>`;
+ const fan=(na+nb&&['open','live','done'].includes(s.k))?`<div class="s">${`${$tf("Fanúšikovia: {0} · {1}",na,nb)}`}</div>`:'';
+ const moji=side?ch.filter(c=>c.pick===side).map(c=>esc(c.name)).slice(0,5).join(', '):'';
+ return `<div class="card duel"><div class="duel-cfg">${cfg}</div>
+   <div class="duel-vs">${hrac(d.aName,d.aMs,win==='a')}<div class="duel-x">${$t("vs")}</div>${hrac(d.bName,d.bMs,win==='b')}</div>
+   <div class="s">${st}</div>${fan}${moji?`<div class="s">${`${$tf("Fandia ti: {0}",moji)}`}</div>`:''}
+   ${btn?`<div class="duel-btns">${btn}</div>`:''}</div>`;
+}
+const duelIntro=login=>`<div class="card"><div style="font-weight:700;font-size:15px;margin-bottom:4px">${$t("Duel 1 na 1")}</div>
+ <p class="hint" style="margin:0 0 10px">${$t("Vyzvi jazdca z rebríčka trate. Do 7 dní od prijatia vyhrá lepší čas z fotky výpisu.")}</p>
+ ${login?`<button class="btn primary" data-act="duelLogin">${$t("Prihlásiť sa cez Google alebo Facebook")}</button>`:`<button class="btn ghost" data-act="goBoardTab">${$t("Otvoriť rebríček")}</button>`}</div>`;
+function renderDuel(){
+ if(!$('#paneDuel')) return;
+ if(!cloudOn()){ htm('#paneDuel').innerHTML=`<div class="empty">${$t("Duely potrebujú spojenie s databázou Hotlapu.")}</div>`; return }
+ if(!isLinked()){ htm('#paneDuel').innerHTML=duelIntro(true); return }
+ if(boardTab!=='duel') return;
+ duelLoad(false,true).then(z=>{ if(z) render() });
+ const uid=myUid(), L=duelData.list;
+ if(!L){ htm('#paneDuel').innerHTML=rivalCard()+(duelData.err?`<div class="empty">${$t("Duely sa nepodarilo načítať. Skontroluj pripojenie.")}</div>`:`<div class="empty">${$t("Načítavam duely…")}</div>`); return }
+ const k=d=>duelState(d).k;
+ const pre=L.filter(d=>d.b===uid&&k(d)==='open');
+ const run=L.filter(d=>k(d)==='live'||(k(d)==='done'&&!duelState(d).fin));
+ const wait=L.filter(d=>d.a===uid&&k(d)==='open');
+ const end=L.filter(d=>!pre.includes(d)&&!run.includes(d)&&!wait.includes(d)).slice(0,10);
+ const pub=(duelData.pub||[]).slice(0,10);
+ const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(d=>duel1Card(d)).join('')}`:'';
+ htm('#paneDuel').innerHTML=rivalCard()
+   +sec($t("Výzvy pre teba"),pre)+sec($t("Prebiehajú"),run)+sec($t("Čakajú na súpera"),wait)
+   +(L.length?'':duelIntro(false))
+   +sec($t("Duely ostatných"),pub)+sec($t("Skončené"),end)
+   +(duelData.err?`<div class="monthrow">${$t("nepodarilo sa obnoviť, zobrazené sú posledné načítané duely")}</div>`:'')
+   +`<p class="hint">${$t("Vyzvať môžeš jazdca z rebríčka trate. Ráta sa najlepší čas z fotky výpisu na tej istej dráhe a v tej istej triede. Víťaz dostane +100 XP, porazený +20 XP. Ak niekto nemá čas z výpisu, duel sa zruší.")}</p>`;
+}
+function renderDuelHome(){
+ if(!$('#duelHome')) return;
+ if(!syncOn()){ htm('#duelHome').innerHTML=''; return }
+ const home=$('#s-home'); if(home&&home.classList&&home.classList.contains('on')) duelLoad(false,false).then(z=>{ if(z) render() });
+ const uid=myUid(), pre=(duelData.list||[]).filter(d=>d.b===uid&&duelState(d).k==='open');
+ htm('#duelHome').innerHTML=(pre.length?`<div class="card duel-call rowlink" data-act="goDuels" role="button" tabindex="0">
+     <b>${pre.length>1?`${$tf("Máš nové výzvy na duel: {0}",pre.length)}`:`${$tf("{0} ťa vyzýva na duel",esc(pre[0].aName))}`}</b>
+     <div class="s">${esc(pre[0].trackName)}</div><div class="s">${$t("Ťukni a výzvu prijmi alebo odmietni.")}</div></div>`:'')+rivalCard();
+}
+function openDuelSheet(p){
+ if(!p) return;
+ if(!syncOn()){ openSheet(`<h3>${$t("Duel 1 na 1")}</h3><p class="sub">${$t("Duely sú pre jazdcov prihlásených cez Google alebo Facebook.")}</p>
+   <button class="btn primary" data-act="duelLogin">${$t("Prihlásiť sa")}</button>
+   <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zavrieť")}</button>`); return }
+ const t=trackById(p.track), lay=t&&t.layouts.find(l=>l.id===p.layout), cl=t&&t.classes.find(c=>c.id===p.cls);
+ duelDraft=p;
+ openSheet(`<h3>${$t("Vyzvať na duel")}</h3><p class="sub">${esc(p.name)}</p>
+  <div class="card pad0" style="margin-bottom:12px">
+   <div class="row"><div class="main"><div class="t">${$t("Trať")}</div></div><div class="s">${esc(t?t.name:'—')}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Dráha a trieda")}</div></div><div class="s">${esc(lay?lay.name:'—')} · ${esc(cl?cl.name:'—')}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Trvanie")}</div></div><div class="s">${$t("7 dní od prijatia")}</div></div>
+   <div class="row"><div class="main"><div class="t">${$t("Body")}</div></div><div class="s">${$t("víťaz +100 XP · porazený +20 XP")}</div></div>
+  </div>
+  <p class="hint">${$t("Ráta sa najlepší čas z fotky výpisu. Ručne zapísané časy sa nerátajú. Ak niekto z vás do konca nemá čas z výpisu, duel sa zruší.")}</p>
+  <button class="btn primary" data-act="duelSend" id="duelSendBtn">${$t("Poslať výzvu")}</button>
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zrušiť")}</button>`);
+}
+async function duelSend(){
+ const p=duelDraft; if(!p||duelBusy||!syncOn()) return;
+ const uid=myUid(), L=duelData.list||[];
+ if(!uid||p.uid===uid) return;
+ const key=cfgKey(p.track,p.layout,p.ver,p.cls);
+ if(L.filter(d=>d.a===uid&&duelState(d).k==='open').length>=DUEL_OPEN_MAX){ alert($t("Naraz môžeš mať najviac 5 výziev, ktoré ešte nikto neprijal.")); return }
+ if(L.some(d=>d.key===key&&duelSide(d,p.uid)&&duelSide(d,uid)&&['open','live'].includes(duelState(d).k))){ alert($t("S týmto jazdcom už na tejto dráhe duel máš.")); return }
+ const t=trackById(p.track), lay=t&&t.layouts.find(l=>l.id===p.layout), cl=t&&t.classes.find(c=>c.id===p.cls);
+ const d={a:uid,aName:dbMeno(S.user.name),b:String(p.uid).slice(0,40),bName:dbMeno(p.name),track:String(p.track).slice(0,40),layout:String(p.layout).slice(0,40),
+   ver:(p.ver|0)||1,cls:String(p.cls).slice(0,40),key:key,trackName:cleanName(t?t.name:'',60),layoutName:cleanName(lay?lay.name:'',40),className:cleanName(cl?cl.name:'',40),
+   status:'open',created:new Date().toISOString(),start:0,end:0,days:[],aMs:0,aSid:'',bMs:0,bSid:'',flag:'',re:String(p.re||'').slice(0,40)};
+ const id=duelNewId(), b=$('#duelSendBtn');
+ duelBusy=true; if(b) b.disabled=true;
+ try{
+   await fsCommit([{update:{name:docName('duels/'+id),fields:fsFields(d)},currentDocument:{exists:false}}]);
+   d._id=id; duelData.list=[d].concat(duelData.list||[]); duelDraft=null;
+   openSheet(`<h3>${$t("Výzva odoslaná")}</h3><p class="sub">${$tf("{0} ju uvidí v Hotlape v časti Duely. Duel začne, keď výzvu prijme.",esc(d.bName))}</p>
+     <button class="btn primary" data-act="closeAndRender">${$t("Hotovo")}</button>`);
+ }catch(e){ alert($t("Výzvu sa nepodarilo poslať. Skontroluj pripojenie a skús to znova.")) }
+ duelBusy=false; if(b) b.disabled=false;
+}
+async function duelSet(id,what){
+ const d=(duelData.list||[]).find(x=>x._id===id), uid=myUid(); if(!d||!uid||duelBusy) return;
+ const k=duelState(d).k;
+ if(what==='on'||what==='no'){ if(d.b!==uid||k!=='open') return }
+ else if(what==='x'){ if(d.a!==uid||k!=='open') return }
+ else return;
+ let f={status:what};
+ if(what==='on'){ const now=Date.now(); f={status:'on',start:now,end:now+DUEL_LEN,days:duelDays(today())} }
+ duelBusy=true;
+ try{ await fsSet('duels/'+id,f); Object.assign(d,f); if(what==='on') duelPublish().catch(()=>{}) }
+ catch(e){ alert($t("Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova.")); duelData.at=0 }
+ duelBusy=false; render();
+}
+async function duelFlag(id){
+ const d=(duelData.list||[]).find(x=>x._id===id), uid=myUid(); if(!d||!duelSide(d,uid)||d.flag) return;
+ const s=duelState(d); if(!(s.k==='live'||(s.k==='done'&&Date.now()<d.end+DUEL_DAY))) return;
+ if(!confirm($t("Spochybniť tento duel?\n\nBody sa nepripíšu, kým ho neposúdi správca Hotlapu."))) return;
+ try{ await fsSet('duels/'+id,{flag:uid}); d.flag=uid }
+ catch(e){ alert($t("Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova.")) }
+ render();
+}
+async function duelCheer(id,pick){
+ const uid=myUid(), d=(duelData.pub||[]).concat(duelData.list||[]).find(x=>x._id===id);
+ if(!d||!uid||!syncOn()||duelSide(d,uid)||!['open','live'].includes(duelState(d).k)) return;
+ const L=duelData.cheers[id]||(duelData.cheers[id]=[]), mine=L.find(c=>c.uid===uid);
+ if(mine&&mine.pick===pick) return;
+ const c={duel:id,uid:uid,name:dbMeno(S.user.name),pick:pick,at:new Date().toISOString()};
+ try{ await fsCommit([{update:{name:docName('cheers/'+id+'~'+uid),fields:fsFields(c)}}]); if(mine) Object.assign(mine,c); else L.push(c) }
+ catch(e){ alert($t("Nepodarilo sa to uložiť. Skontroluj pripojenie a skús to znova.")) }
+ render();
+}
+function duelRematch(id){
+ const d=(duelData.list||[]).find(x=>x._id===id), side=d&&duelSide(d,myUid()); if(!side) return;
+ const t=trackById(d.track), lay=t&&t.layouts.find(l=>l.id===d.layout);
+ const o=side==='a'?{uid:d.b,name:d.bName}:{uid:d.a,name:d.aName};
+ openDuelSheet({uid:o.uid,name:o.name,track:d.track,layout:d.layout,ver:lay?(lay.ver||1):d.ver,cls:d.cls,re:d._id});
+}
+function goDuels(){ go('board',document.querySelector('.nav button[data-s=board]')); setTab('duel',$('#segDuel')) }
+/* zmazanie uctu alebo jazdca adminom: jeho fandenie, fandenie v jeho dueloch a jeho duely */
+async function duelWipe(uid){
+ const D=(await fsQuery('duels',[eqF('a',uid)])).concat(await fsQuery('duels',[eqF('b',uid)]));
+ const C=await fsQuery('cheers',[eqF('uid',uid)]);
+ for(let i=0;i<D.length;i+=10) C.push(...await fsQuery('cheers',[inF('duel',D.slice(i,i+10).map(d=>d._id))]));
+ const hotove={};
+ for(const c of C){ if(hotove[c._id]) continue; hotove[c._id]=1; await fsReq('cheers/'+encodeURIComponent(c._id),{method:'DELETE'}) }
+ for(const d of D) await fsReq('duels/'+encodeURIComponent(d._id),{method:'DELETE'});
+}
+async function adminDuels(){
+ if(!isAdmin()) return;
+ openSheet(`<h3>${$t("Spochybnené duely")}</h3><p class="sub">${$t("Načítavam…")}</p>`);
+ let L=[]; try{ L=(await fsQuery('duels',[neF('flag','')])).filter(duelOk) }catch(e){ closeSheet(); admErr(e); return }
+ admData.duels=L;
+ openSheet(`<h3>${$t("Spochybnené duely")}</h3><p class="sub">${$t("Body sa nepripíšu, kým duel neposúdiš.")}</p>
+  ${L.length?L.map(d=>duel1Card(d,'admin')).join(''):`<div class="empty">${$t("Žiadny spochybnený duel.")}</div>`}
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:12px">${$t("Zavrieť")}</button>`);
+}
+async function adminDuelSet(id,what){
+ const d=(admData.duels||[]).find(x=>x._id===id); if(!d||!isAdmin()) return;
+ if(what==='void'&&!confirm($t("Zrušiť tento duel? Body nedostane nikto."))) return;
+ try{ await fsSet('duels/'+id,what==='void'?{status:'void',flag:''}:{flag:''}) }catch(e){ admErr(e); return }
+ duelData.at=0; await adminDuels();
+}
 
 /* ================= obsluha udalosti =================
    Ziadne inline onclick: obsah webu bezi pod CSP, ktora inline obsluhu
@@ -3914,6 +4279,21 @@ const ACT={
  saveRide:()=>saveRide(),
  setBoardPeriod:(el,a)=>setBoardPeriod(a),
  adminHideBest:(el,a)=>adminHideBest(a),
+ duelNew:(el,a)=>openDuelSheet(duelPick[a]),
+ duelSend:()=>duelSend(),
+ duelAccept:(el,a)=>duelSet(a,'on'),
+ duelDecline:(el,a)=>duelSet(a,'no'),
+ duelCancel:(el,a)=>duelSet(a,'x'),
+ duelFlag:(el,a)=>duelFlag(a),
+ duelCheerA:(el,a)=>duelCheer(a,'a'),
+ duelCheerB:(el,a)=>duelCheer(a,'b'),
+ duelRematch:(el,a)=>duelRematch(a),
+ goDuels:()=>goDuels(),
+ goBoardTab:()=>setTab('board',$('#segBoard')),
+ duelLogin:()=>{ closeSheet(); go('profile',document.querySelector('.nav button[data-s=profile]')) },
+ adminDuels:()=>{ adminDuels() },
+ adminDuelOk:(el,a)=>adminDuelSet(a,'keep'),
+ adminDuelVoid:(el,a)=>adminDuelSet(a,'void'),
  closeSheet:()=>closeSheet(),
  openTrack:(el,a)=>openTrack(a),
  openNewTrack:()=>openNewTrack(),
