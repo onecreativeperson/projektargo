@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-gTSIVWBPaQLpr4E2193lfsT6L8tBvgHYjLdOB2rK8pQ=' 'sha256-nCcMrjLzDxGkE0rZUkN709AmkVn0l31Fs5LkGdXnC9s=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-KlsN6xMKZCcUqRBSUyxHURXLePQo/13zAiJa+vGqdBE=' 'sha256-ByabSg9bn6KdB5ffD95M3uFpvSvaRlxiqMhtcRe0zqM=' 'sha256-XRY3p9rLJMtydf3TvoHwVzyNXsM3UHNo3JsqHMdxVp0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESOS Review Desk · Phase 4 action plan review drafts for ESOS lead assessors</title>
+<meta name="description" content="Free draft Phase 4 Action Plan Review for one ESOS participant, built from its published Phase 3 action plan and progress update data: measures, status, what needs explaining, evidence-pack gaps and dates.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/esos-desk/">
+<meta property="og:title" content="ESOS Review Desk · Every Phase 4 report now reviews the Phase 3 action plan">
+<meta property="og:description" content="Free draft Phase 4 Action Plan Review for one ESOS participant, built from its published Phase 3 action plan and progress update data: measures, status, what needs explaining, evidence-pack gaps and dates.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="ESOS Review Desk · Every Phase 4 report now reviews the Phase 3 action plan">
+<meta property="og:url" content="https://projektargo.com/esos-desk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10181C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Schibsted+Grotesk:wght@400;500;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "ESOS Review Desk", "url": "https://projektargo.com/esos-desk/", "serviceType": "Draft Phase 4 action plan review and evidence-pack check for ESOS participants", "description": "Free draft Phase 4 Action Plan Review for one ESOS participant, built from its published Phase 3 action plan and progress update data: measures, status, what needs explaining, evidence-pack gaps and dates.", "inLanguage": "en", "areaServed": ["GB"], "provider": {"@type": "Person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Get the free Phase 4 Action Plan Review draft"}}</script>
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function(){if(!window.__pageReady)document.documentElement.classList.remove('js');},3000);
+</script>
+<style>
+/* Concept: an assessor's walk-round clipboard at dusk – a pale graph-paper Phase 3 action plan on a dark slate board, every measure marked with a lime highlighter and a status tag, the evidence binder spine alongside. */
+:root{
+ --ground:#10181c;--ground2:#172227;--paper:#eef1e8;--paper-line:#d5dccf;--ink:#16201f;
+ --text:#e6ece3;--muted:#a4b3ae;--rule:#2b3a3f;--lime:#c6ef4e;--lime-ink:#2c3a05;
+ --done:#2f7d4f;--part:#a8650a;--miss:#b3322f;
+ --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+ --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+ --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:var(--ground);color:var(--text);margin:0;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;letter-spacing:-.005em}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:84px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--lime);color:var(--lime-ink);padding:8px 12px;z-index:100;border-radius:4px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(16,24,28,.94);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.01em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--lime);font-weight:800}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--lime-ink);font-weight:700;text-decoration:none;border-radius:999px;padding:14px 24px;font-size:17px;line-height:1.2;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#d6f77a;transform:translateY(-1px)}
+.btn.sm{padding:9px 16px;font-size:14px;white-space:nowrap}
+.tlink{color:var(--text);text-underline-offset:4px;text-decoration-color:var(--lime);font-weight:500}
+
+/* hero */
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+.eyebrow{color:var(--lime);margin:0 0 18px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(44px,6.2vw,86px)}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:19px;color:#cfd9d4;max-width:36em;margin:22px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.meta{color:var(--muted);font-size:14px;margin:14px 0 0}
+.price{margin-top:26px;border:1px solid var(--rule);border-left:4px solid var(--lime);padding:14px 18px;max-width:34em;background:var(--ground2)}
+.price strong{font-family:var(--display);font-size:28px;letter-spacing:.01em;text-transform:uppercase;display:block;line-height:1.05}
+.price span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+
+/* clipboard (hero motif) */
+.board{position:relative;background:#26343a;border-radius:18px;padding:34px 18px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.clip{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:linear-gradient(#b9c2c4,#7e8a8d);border-radius:8px 8px 4px 4px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:3px;padding:16px 16px 12px;background-image:linear-gradient(var(--paper-line) 1px,transparent 1px),linear-gradient(90deg,var(--paper-line) 1px,transparent 1px);background-size:100% 26px,26px 100%;background-position:0 12px,12px 0}
+.sheet .hd{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:8px;background:var(--paper)}
+.ml{list-style:none;margin:0;padding:0}
+.ml li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 4px;border-bottom:1px dashed #b9c3b4;background:rgba(238,241,232,.86)}
+.ml .nm{font-weight:500;font-size:14.5px;line-height:1.3}
+.ml .nm small{display:block;font-family:var(--mono);font-size:10.5px;color:#4b5a57;letter-spacing:.02em;margin-top:2px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:3px;color:#fff;white-space:nowrap}
+.t-done{background:var(--done)}.t-part{background:var(--part)}.t-miss{background:var(--miss)}
+.hl{background:linear-gradient(transparent 50%,rgba(198,239,78,.75) 50%)}
+.sheet .ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;margin-top:10px;color:#3a4744}
+.illus{color:var(--muted);font-size:13px;margin:10px 4px 0}
+
+/* why now – dated strip */
+.why{padding:84px 0 40px}
+.sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:end;margin-bottom:40px}
+h2{font-size:clamp(38px,5vw,64px)}
+.sec-head p{color:#cfd9d4;margin:0;max-width:38em}
+.strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--lime)}
+.strip li{padding:20px 20px 22px 0;border-right:1px solid var(--rule);margin-right:20px}
+.strip li:last-child{border-right:0;margin-right:0}
+.strip .d{font-family:var(--display);font-size:34px;font-weight:800;line-height:1;text-transform:uppercase;color:var(--lime)}
+.strip .w{font-weight:700;margin:10px 0 6px}
+.strip p{margin:0;color:#c7d2cd;font-size:15.5px}
+.src{font-size:12.5px;color:var(--muted);margin-top:10px;word-break:break-word}
+.src a{color:var(--muted)}
+.note{margin:30px 0 0;padding:18px 20px;background:var(--ground2);border:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.note .big{font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;color:var(--text)}
+.note p{margin:0;color:#cfd9d4}
+
+/* scroll moment */
+.review{position:relative;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--ground2)}
+.review .pin{padding:72px 0}
+.review .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.review h2{font-size:clamp(34px,4.4vw,56px)}
+.review .side p{color:#cfd9d4}
+.count{font-family:var(--mono);font-size:13px;letter-spacing:.06em;margin-top:24px;display:grid;gap:8px}
+.count div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.count b{font-weight:500;color:var(--lime);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#2b3a3f;border-radius:3px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:100%;background:var(--lime);transform-origin:0 50%}
+.big-sheet{background:var(--paper);color:var(--ink);border-radius:4px;padding:20px;position:relative}
+.big-sheet .row{display:grid;grid-template-columns:28px minmax(0,1fr) 84px 176px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #cfd6c9;font-size:15px}
+.big-sheet .row.h{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-top:0}
+.big-sheet .n{font-family:var(--mono);font-size:12px;color:#55625f}
+.big-sheet .kwh{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.big-sheet .st{justify-self:end}
+.big-sheet .why-x{grid-column:2 / -1;font-size:13.5px;color:#4b2220;margin-top:-4px}
+.stamp{position:absolute;right:18px;bottom:-18px;transform:rotate(-4deg);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:22px;color:var(--lime-ink);background:var(--lime);padding:6px 14px;border-radius:4px}
+
+/* how */
+.how{padding:88px 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:0;border:1px solid var(--rule)}
+.steps li{padding:26px 24px;border-right:1px solid var(--rule);position:relative}
+.steps li:last-child{border-right:0}
+.steps .k{font-family:var(--display);font-weight:800;font-size:64px;line-height:.8;color:#2f4046}
+.steps h3{font-size:28px;margin:14px 0 10px}
+.steps p{margin:0;color:#c7d2cd}
+
+/* example output */
+.example{padding:0 0 88px}
+.out{background:var(--paper);color:var(--ink);border-radius:4px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.out h3{font-size:24px;margin:0 0 10px;color:var(--ink)}
+.out ol,.out ul{margin:0;padding-left:20px}
+.out li{margin:0 0 8px}
+.out .lab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4b5a57;grid-column:1/-1;border-bottom:2px solid var(--ink);padding-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.out table{width:100%;border-collapse:collapse;font-size:14px}
+.out td,.out th{text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid #cfd6c9;vertical-align:top}
+.out th{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.out .disc{grid-column:1/-1;font-size:13.5px;color:#3a4744;margin:0}
+
+/* early access */
+.early{padding:0 0 88px}
+.early .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--lime)}
+.early .l{padding:32px;background:var(--lime);color:var(--lime-ink)}
+.early .l h2{font-size:clamp(34px,4vw,52px)}
+.early .l .p{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:.95;text-transform:uppercase;margin:18px 0 8px}
+.early .l p{margin:0;font-weight:500}
+.early .r{padding:32px}
+.early .r ul{margin:0 0 22px;padding-left:20px;color:#d3ddd8}
+.early .r li{margin-bottom:8px}
+
+/* faq */
+.faq{padding:0 0 88px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
+details{border-top:1px solid var(--rule);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--lime)}
+details[open] summary::after{content:"–"}
+details p{color:#cfd9d4;margin:12px 0 0}
+
+/* privacy + footer */
+.privacy{padding:64px 0;background:var(--ground2);border-top:1px solid var(--rule)}
+.privacy .wrap{max-width:860px}
+.privacy h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px}
+.privacy p{color:#cfd9d4;font-size:15.5px}
+footer{padding:56px 0 64px;border-top:1px solid var(--rule)}
+footer .wrap{display:grid;gap:22px}
+footer .big{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;color:var(--muted);font-size:13.5px}
+
+/* reveals – content visible without JS */
+html.js [data-reveal]{opacity:0;transform:translateY(14px)}
+html.js [data-reveal].is-in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){html.js [data-reveal]{opacity:1;transform:none}}
+
+/* pinned scroll moment only with motion allowed */
+@media (prefers-reduced-motion:no-preference){
+ html.js .review{height:300vh;height:300svh}
+ html.js .review .pin{position:sticky;top:64px;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;padding:32px 0}
+ html.js .review .pin .wrap{width:100%}
+ html.js .big-sheet .row[data-i] .st,html.js .big-sheet .row[data-i] .why-x{opacity:0;transform:translateX(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+ html.js .big-sheet .row[data-i].on .st,html.js .big-sheet .row[data-i].on .why-x{opacity:1;transform:none}
+ html.js .big-sheet .row[data-i].cur{background:rgba(198,239,78,.35)}
+ html.js .stamp{opacity:0;transform:rotate(-4deg) scale(1.2);transition:opacity .3s,transform .3s var(--ease)}
+ html.js .stamp.on{opacity:1;transform:rotate(-4deg)}
+}
+
+@media (max-width:980px){
+ .links{display:none}
+ .nav .btn.sm{margin-left:auto}
+ .hero .wrap,.sec-head,.review .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{gap:36px}
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strip li:nth-child(2){border-right:0;margin-right:0}
+ .strip li:nth-child(n+3){border-top:1px solid var(--rule)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .steps li{border-right:0;border-bottom:1px solid var(--rule)}
+ .steps li:last-child{border-bottom:0}
+ .out,.early .box{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+ body{font-size:16px}
+ .wrap{padding:0 16px}
+ .nav .wrap{height:58px;gap:10px}
+ .brand{font-size:21px}
+ .hero{padding:32px 0 48px}
+ .lead{font-size:17px}
+ .btn{padding:13px 20px;font-size:16px}
+ .strip{grid-template-columns:minmax(0,1fr)}
+ .strip li{border-right:0;margin-right:0;border-top:1px solid var(--rule)}
+ .strip li:first-child{border-top:0}
+ .note{grid-template-columns:minmax(0,1fr)}
+ .big-sheet{padding:14px}
+ .big-sheet .row{grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px}
+ .big-sheet .row.h .kwh,.big-sheet .row .kwh{display:none}
+ .big-sheet .row.h span:nth-child(4){text-align:right}
+ .big-sheet .why-x{grid-column:2 / -1}
+ .review h2{font-size:32px}
+ .review .side p{font-size:15px;margin:10px 0 0}
+ .count{margin-top:12px}
+ .out{padding:18px}
+ .early .l,.early .r{padding:22px}
+ .ml .nm{font-size:13.5px}
+}
+@media (max-width:360px){
+ .brand{font-size:19px}
+ .nav .btn.sm{padding:8px 12px;font-size:13px}
+ .tag{font-size:9.5px;padding:3px 6px}
+ .sheet{padding:12px 10px}
+}
+@media (max-width:600px) and (prefers-reduced-motion:no-preference){
+ html.js .review .pin{top:58px;min-height:calc(100svh - 58px)}
+ html.js .review .side .lead2,html.js .review .side .eyebrow,html.js .review .bar,html.js .review .count div:not(:first-child),html.js .big-sheet .why-x{display:none}
+ html.js .big-sheet .row:not(.h){padding:7px 0;font-size:14px}
+ html.js .review .wrap{gap:14px}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top">ESOS <b>Review</b> Desk</a>
+<nav class="links" aria-label="Main"><a href="#why">Why now</a><a href="#how">How it works</a><a href="#example">Example</a><a href="#early">Early access</a><a href="#faq">FAQ</a></nav>
+<a class="btn sm" href="https://tally.so/r/YjQWaB?ref=site-nav">Free review draft</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<div>
+<p class="eyebrow mono">For ESOS lead assessors and energy consultancies in the UK</p>
+<h1>Phase 4 asks what happened to the <em>Phase&nbsp;3 action plan</em>.</h1>
+<p class="lead">Every Phase 4 ESOS report must include an action plan review: which measures from the Phase 3 action plan were not implemented, and why. Name one participant you advise and ESOS Review Desk drafts that review from the Environment Agency's published data, with evidence-pack gaps and the Phase 4 dates.</p>
+<div class="ctas"><a class="btn" href="https://tally.so/r/YjQWaB?ref=site-hero">Get the free review draft <span aria-hidden="true">→</span></a><a class="tlink" href="#example">See an example</a></div>
+<p class="meta">Free · for one participant · in your inbox within 2 working days · no payment, no obligation</p>
+<div class="price"><strong>Early access from €99/month + €290 setup</strong><span>Up to 5 participants. Priced below 3% of the £50,000 maximum initial ESOS penalty a participant can face.</span></div>
+</div>
+<div>
+<div class="board" aria-label="Illustrative example of a reviewed Phase 3 action plan">
+<div class="clip" aria-hidden="true"></div>
+<div class="sheet">
+<div class="hd"><span>Phase 3 action plan · review</span><span>Draft</span></div>
+<ul class="ml">
+<li><span class="nm">LED retrofit, warehouse 2<small>410 MWh/yr · due 2025</small></span><span class="tag t-done">Done</span></li>
+<li><span class="nm">BMS optimisation, head office<small>180 MWh/yr · due 2025</small></span><span class="tag t-part">Partly</span></li>
+<li><span class="nm"><span class="hl">Boiler replacement, site B</span><small>620 MWh/yr · due 2026</small></span><span class="tag t-miss">Explain</span></li>
+<li><span class="nm"><span class="hl">Rooftop solar PV, unit C</span><small>220 MWh/yr · due 2026</small></span><span class="tag t-miss">Explain</span></li>
+</ul>
+<div class="ft"><span>2 measures need a reason</span><span>Evidence pack: 3 gaps</span></div>
+</div>
+</div>
+<p class="illus">Illustrative example for a fictional participant.</p>
+</div>
+</div></section>
+
+<section class="why" id="why"><div class="wrap">
+<div class="sec-head" data-reveal>
+<h2>The dates are set.</h2>
+<p>Phase 4 brings a new section into the ESOS report. The data you need to start it is already public: the Environment Agency publishes Phase 3 notifications, action plans and progress update data under the Open Government Licence.</p>
+</div>
+<ol class="strip" data-reveal>
+<li><div class="d">31 Dec 2026</div><p class="w">Qualification date</p><p>Phase 4 qualification is assessed on this date.</p></li>
+<li><div class="d">5 Dec 2027</div><p class="w">Notification of compliance</p><p>The ESOS report, including the action plan review, is due with the notification.</p></li>
+<li><div class="d">5 Dec 2028</div><p class="w">Phase 4 action plan</p><p>Followed by annual progress updates in 2029 and 2030.</p></li>
+<li><div class="d">5 Dec 2031</div><p class="w">New third progress update</p><p>Phase 4 adds a third progress update report.</p></li>
+</ol>
+<p class="src">Sources: <a href="https://www.gov.uk/energy-savings-opportunity-scheme-esos">GOV.UK – ESOS</a> · <a href="https://www.gov.uk/government/publications/comply-with-the-energy-savings-opportunity-scheme-esos-phase-4">GOV.UK – Comply with ESOS Phase 4</a> · <a href="https://www.data.gov.uk/dataset/15eb8228-32e4-40e1-b722-b2efe571edd3/energy-savings-opportunity-scheme">data.gov.uk – ESOS datasets</a></p>
+<div class="note" data-reveal><div class="big">£50,000</div><p>Maximum initial civil penalty for failing to undertake an energy audit, plus up to £500 per working day for up to 80 working days (ESOS Regulations 2014, regulation 45). <span class="src"><a href="https://www.legislation.gov.uk/uksi/2014/1643/regulation/45">legislation.gov.uk</a></span></p></div>
+</div></section>
+
+<section class="review" id="review" aria-labelledby="rv-h">
+<div class="pin"><div class="wrap">
+<div class="side">
+<p class="eyebrow mono">What the desk does</p>
+<h2 id="rv-h">Measure by measure, from the published plan.</h2>
+<p class="lead2">Each measure from the participant's Phase 3 action plan is matched with what its progress update reported. Anything not implemented is flagged for the explanation Phase 4 asks for.</p>
+<div class="count" aria-live="off">
+<div><span>Measures reviewed</span><b data-c="rev">6 / 6</b></div>
+<div><span>Implemented</span><b data-c="done">2</b></div>
+<div><span>Need an explanation</span><b data-c="miss">3</b></div>
+<div><span>Check with client</span><b data-c="chk">1</b></div>
+</div>
+<div class="bar" aria-hidden="true"><i></i></div>
+</div>
+<div class="big-sheet" role="table" aria-label="Illustrative action plan review">
+<div class="row h" role="row"><span role="columnheader">#</span><span role="columnheader">Measure</span><span class="kwh" role="columnheader">Est. saving</span><span role="columnheader">Status</span></div>
+<div class="row" data-i="0" role="row"><span class="n" role="cell">01</span><span role="cell">LED retrofit, warehouse 2</span><span class="kwh" role="cell">410 MWh</span><span class="st" role="cell"><span class="tag t-done">Done</span></span></div>
+<div class="row" data-i="1" role="row"><span class="n" role="cell">02</span><span role="cell">BMS optimisation, head office</span><span class="kwh" role="cell">180 MWh</span><span class="st" role="cell"><span class="tag t-part">Partly · explain</span></span></div>
+<div class="row" data-i="2" role="row"><span class="n" role="cell">03</span><span role="cell">Compressed-air leak programme</span><span class="kwh" role="cell">95 MWh</span><span class="st" role="cell"><span class="tag t-done">Done</span></span></div>
+<div class="row" data-i="3" role="row"><span class="n" role="cell">04</span><span role="cell">Boiler replacement, site B</span><span class="kwh" role="cell">620 MWh</span><span class="st" role="cell"><span class="tag t-miss">Not done · explain</span></span><span class="why-x" role="cell">Progress update 1: postponed. Reason needed for the Phase 4 report.</span></div>
+<div class="row" data-i="4" role="row"><span class="n" role="cell">05</span><span role="cell">Fleet telematics</span><span class="kwh" role="cell">140 MWh</span><span class="st" role="cell"><span class="tag t-part">Not reported · check</span></span></div>
+<div class="row" data-i="5" role="row"><span class="n" role="cell">06</span><span role="cell">Rooftop solar PV, unit C</span><span class="kwh" role="cell">220 MWh</span><span class="st" role="cell"><span class="tag t-miss">Dropped · explain</span></span></div>
+<div class="stamp">Review draft ready</div>
+</div>
+</div></div>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+<div class="sec-head" data-reveal><h2>How it works</h2><p>Three steps. You stay the expert: the draft saves the desk work, the judgement and sign-off stay with you and the participant's director.</p></div>
+<ol class="steps" data-reveal>
+<li><div class="k">1</div><h3>Name one participant</h3><p>Two-minute form: your details, the participant's company name or Companies House number, and a few questions about its Phase 3 route.</p></li>
+<li><div class="k">2</div><h3>We read the public record</h3><p>Phase 3 notification, action plan and progress update data published by the Environment Agency, checked against the Phase 4 guidance.</p></li>
+<li><div class="k">3</div><h3>Draft in your inbox</h3><p>Within 2 working days, as an email you can forward or paste into your working file.</p></li>
+</ol>
+</div></section>
+
+<section class="example" id="example"><div class="wrap">
+<div class="sec-head" data-reveal><h2>What you get</h2><p>One participant, one email, about two pages. Example below is illustrative, for a fictional company.</p></div>
+<div class="out" data-reveal>
+<div class="lab"><span>Phase 4 Action Plan Review – draft · Example Logistics Ltd (fictional)</span><span>Illustrative</span></div>
+<div>
+<h3>1 · Measures and status</h3>
+<table><thead><tr><th>Measure</th><th>Phase 3 plan</th><th>Progress update</th><th>Phase 4</th></tr></thead>
+<tbody>
+<tr><td>Boiler replacement, site B</td><td>620 MWh/yr</td><td>Postponed</td><td>Explain</td></tr>
+<tr><td>BMS optimisation</td><td>180 MWh/yr</td><td>Partly</td><td>Explain</td></tr>
+<tr><td>Fleet telematics</td><td>140 MWh/yr</td><td>Not reported</td><td>Check</td></tr>
+</tbody></table>
+<h3 style="margin-top:22px">2 · Questions for the client</h3>
+<ol><li>Why was the boiler replacement postponed, and is a new date set?</li><li>Which BMS changes were made, and which were not?</li></ol>
+</div>
+<div>
+<h3>3 · Evidence-pack gaps</h3>
+<ul><li>Records of data used for the calculations</li><li>Written agreements for the group structure</li><li>Record of estimation methods used</li></ul>
+<h3 style="margin-top:22px">4 · Dates for this participant</h3>
+<ul><li>Qualification: 31 December 2026</li><li>Notification with ESOS report: 5 December 2027</li><li>Phase 4 action plan: 5 December 2028</li></ul>
+</div>
+<p class="disc">Built only from published data and your form answers. It is not an ESOS assessment, an audit or legal advice; the lead assessor's review and the director's sign-off are not replaced.</p>
+</div>
+</div></section>
+
+<section class="early" id="early"><div class="wrap">
+<div class="box" data-reveal>
+<div class="l"><h2>Early access</h2><p class="p">from €99/mo<br>+ €290 setup</p><p>Priced below 3% of the £50,000 maximum initial ESOS penalty a participant can face. Excl. VAT.</p></div>
+<div class="r">
+<ul>
+<li>Setup: every participant you advise imported from the published Phase 3 data.</li>
+<li>A review draft and evidence-pack checklist for each participant, updated when new progress update data is published.</li>
+<li>One calendar of Phase 4 dates across your client list.</li>
+<li>Up to 5 participants included, then €15/month for each extra participant.</li>
+</ul>
+<a class="btn" href="https://tally.so/r/YjQWaB?ref=site-early">Start with the free review draft <span aria-hidden="true">→</span></a>
+<p class="meta">Early access is a waitlist: no payment is taken now. Tick “interested in the paid version” in the form.</p>
+</div>
+</div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+<h2 data-reveal>FAQ</h2>
+<div data-reveal>
+<details><summary>Is this an ESOS assessment?</summary><p>No. It is a desk draft built from public data. The lead assessor's review of the assessment and the director's sign-off of the ESOS report stay exactly where the regulations put them.</p></details>
+<details><summary>Which data do you use?</summary><p>The Environment Agency's published ESOS datasets on data.gov.uk (Open Government Licence v3.0) and the answers in your form. We do not ask for client energy bills or meter data for the free draft.</p></details>
+<details><summary>What if the participant has no published Phase 3 action plan?</summary><p>We tell you so in the draft and still send the Phase 4 dates and an evidence-pack checklist for that participant.</p></details>
+<details><summary>Can I use the draft in my own report?</summary><p>Yes. It is written so you can paste and edit it. Check every line against your own records first.</p></details>
+<details><summary>Who runs ESOS Review Desk?</summary><p>Štefan Toporcer, an individual based in Slovakia. Contact: toporcer.stefan@gmail.com.</p></details>
+</div>
+</div></section>
+</main>
+
+<section class="privacy" id="privacy"><div class="wrap">
+<h2>Privacy</h2>
+<p>ESOS Review Desk is operated by Štefan Toporcer, an individual based in Slovakia (not a registered company). Contact: toporcer.stefan@gmail.com</p>
+<p>The form collects your work email, company, website, name, country, role, the ESOS participant you name and your answers about it. They are used only to prepare and send your free review draft and, if you ask for it, early-access information. Tools used: Tally (form), Gmail (email) and Anthropic Claude (preparing the draft). Data is kept for 12 months. You can ask for access to your data or its deletion at any time by email.</p>
+<p><b>Analytics.</b> This site counts visits and clicks with PostHog (EU servers) in cookieless mode: nothing is stored on your device and IP addresses are anonymised. It is used only to see how the page is used, not to identify you.</p>
+<p>The review draft is indicative and is not legal advice, an ESOS assessment or a professional opinion.</p>
+</div></section>
+
+<footer><div class="wrap">
+<p class="big">Two minutes for one participant.</p>
+<div><a class="btn" href="https://tally.so/r/YjQWaB?ref=site-footer">Get the free review draft <span aria-hidden="true">→</span></a></div>
+<div class="fine"><span>Designed and built by Štefan Toporcer · <a href="https://projektargo.com/">Projekt Argo</a></span><span>ESOS Review Desk is an independent service, not affiliated with the Environment Agency or DESNZ.</span></div>
+</div></footer>
+<script>
+(function(){var t=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)){t.forEach(function(e){e.classList.add('is-in');});}
+else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});t.forEach(function(e){io.observe(e);});}
+window.__pageReady=true;})();
+</script>
+<script>
+(function(){
+/* Scroll moment – stage #review (300svh, pinned). Beats as windows of progress:
+   0.06–0.78  measures 01–06 are marked one by one (each ~0.12 window)
+   0.84       stamp "Review draft ready" lands */
+var st=document.getElementById('review'); if(!st) return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+var rows=[].slice.call(st.querySelectorAll('.row[data-i]')), stamp=st.querySelector('.stamp'), bar=st.querySelector('.bar i');
+var c={rev:st.querySelector('[data-c=rev]'),done:st.querySelector('[data-c=done]'),miss:st.querySelector('[data-c=miss]'),chk:st.querySelector('[data-c=chk]')};
+var kind=['done','miss','done','miss','chk','miss'], last=-2;
+function render(p){
+ var n=Math.max(0,Math.min(6,Math.floor((p-0.06)/0.12)+1)); if(p<0.06)n=0;
+ if(n===last) {bar.style.transform='scaleX('+Math.min(1,Math.max(0,p/0.84)).toFixed(3)+')';return;} last=n;
+ var k={done:0,miss:0,chk:0};
+ rows.forEach(function(r,i){var on=i<n;r.classList.toggle('on',on);r.classList.toggle('cur',i===n-1&&p<0.84);if(on)k[kind[i]]++;});
+ c.rev.textContent=n+' / 6';c.done.textContent=k.done;c.miss.textContent=k.miss;c.chk.textContent=k.chk;
+ stamp.classList.toggle('on',p>=0.84);
+ bar.style.transform='scaleX('+Math.min(1,Math.max(0,p/0.84)).toFixed(3)+')';
+}
+function tick(){var r=st.getBoundingClientRect(),vh=window.innerHeight;
+ if(!(r.bottom<0||r.top>vh)){var p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));try{render(p);}catch(e){}}
+ requestAnimationFrame(tick);}
+render(0);requestAnimationFrame(tick);
+})();
+</script>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
