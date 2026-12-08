@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-1Wm9Fa355bPAitMzKEsLLY2wGddtT3Kg8BwS3SmXg98=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-dh1MdRc0+4FznpnlvApzdyk2Grb9TChGAa42UHg1fZ8=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarifa Desk PT · Cost-recovery map for municipal water tariffs</title>
+<meta name="description" content="Free cost-recovery map for Portuguese municipal water, wastewater and waste tariffs: coverage by service, the increase ERSAR flags and the road to the RTA in 2029.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/tarifa-desk-pt/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/tarifa-desk-pt/">
+<link rel="alternate" hreflang="pt" href="https://projektargo.com/tarifa-desk-pt-pt/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/tarifa-desk-pt/">
+<meta property="og:title" content="Tarifa Desk PT · Cost-recovery map for municipal water tariffs">
+<meta property="og:description" content="Free cost-recovery map for Portuguese municipal water, wastewater and waste tariffs: coverage by service, the increase ERSAR flags and the road to the RTA in 2029.">
+<meta property="og:url" content="https://projektargo.com/tarifa-desk-pt/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://projektargo.com/tarifa-desk-pt/#service", "name": "Tarifa Desk PT", "url": "https://projektargo.com/tarifa-desk-pt/", "serviceType": "Water, wastewater and waste tariff cost-recovery analysis", "description": "Free cost-recovery map for Portuguese municipal water, wastewater and waste tariffs: coverage by service, the increase ERSAR flags and the road to the RTA in 2029.", "inLanguage": "en", "areaServed": {"@type": "Country", "name": "Portugal"}, "provider": {"@type": "Person", "@id": "https://projektargo.com/#person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}}</script>
+<style>
+/* Tarifa Desk PT – azulejo reservoir gauge: a cobalt-on-whitewash tile panel in a municipal water works, with a level staff (régua) that shows how much of the cost each tariff recovers and fills up year by year as you scroll */
+:root{--lime:#F6F3EC;--lime2:#ECE6DA;--tile:#FFFFFF;--cob:#1C3F94;--cob-d:#122B66;--cob-t:#DCE4F6;--ink:#141A2B;--text:#363D4F;--muted:#535B6E;--och:#D9A23A;--och-t:#F6E6C4;--rust:#A4401E;--max:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--lime);color:var(--ink);font:17px/1.6 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+section{scroll-margin-top:76px}
+.w{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"Spline Sans Mono",ui-monospace,monospace}
+.kick{font:600 12px/1.3 "Spline Sans Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cob)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.02;color:var(--ink)}
+h1 em,h2 em{font-style:italic;color:var(--cob)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cob);color:#fff;text-decoration:none;font-weight:700;padding:15px 22px;border-radius:2px;border:2px solid var(--cob);transition:background .15s}
+.btn:hover{background:var(--cob-d)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--och);outline-offset:3px}
+.btn.sm{padding:8px 13px;font-size:14px}
+.tl{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--och);text-decoration-thickness:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.95);border-bottom:1px solid #D8D0C0}
+.hd{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{flex:none}
+.hd nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.hd nav a{text-decoration:none;color:var(--text)}
+.hd nav a:hover{color:var(--cob)}
+.hd nav a.btn{color:#fff}
+.lang{display:flex;border:1px solid var(--cob);border-radius:2px;font:600 12px/1 "Spline Sans Mono",monospace}
+.lang a,.lang span{padding:7px 8px;text-decoration:none}
+.lang span{background:var(--cob);color:#fff}
+/* hero */
+.hero{padding:36px 0 56px;background:linear-gradient(180deg,var(--lime) 0,var(--lime) 70%,var(--lime2) 100%)}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,74px);margin:12px 0 16px}
+.lead{font-size:18px;color:var(--text);max-width:36em}
+.offer{margin:20px 0 22px;border-left:4px solid var(--och);padding:4px 0 4px 18px;max-width:34em}
+.offer b{display:block;font-size:17px}
+.offer p{color:var(--text);font-size:15.5px;margin-top:4px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.price{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.price b{color:var(--ink)}
+/* azulejo panel */
+.panel{position:relative;background:var(--tile);border:1px solid #CFC6B4;padding:18px;box-shadow:10px 10px 0 var(--cob-t)}
+.panel .tiles{display:block;width:100%;height:auto}
+.panel figcaption{font:400 12.5px/1.45 "Spline Sans Mono",monospace;color:var(--muted);margin-top:12px}
+/* facts */
+.facts{padding:80px 0;background:var(--lime2)}
+.facts h2,.how h2,.get h2,.ea h2,.faq h2,.priv h2,.run h2{font-size:clamp(34px,4.4vw,56px);margin:10px 0 30px;max-width:18em}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.fi{padding:22px 26px 24px 0;border-bottom:1px solid #C9BFAC}
+.fi:nth-child(odd){border-right:1px solid #C9BFAC}
+.fi:nth-child(even){padding-left:26px}
+.fi strong{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--cob);margin-bottom:6px}
+.fi p{color:var(--text);font-size:16px}
+.fi small{display:block;margin-top:8px;font:400 12px/1.45 "Spline Sans Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+/* scroll moment */
+.run{position:relative;height:280vh;height:280svh;background:var(--cob-d);color:#fff}
+.stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:flex;align-items:center}
+.run h2{color:#fff;margin-bottom:10px}
+.run h2 em{color:var(--och)}
+.run .kick{color:#AFC2EE}
+.rg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;width:100%}
+.run p{color:#D5DEF3;max-width:30em}
+.yr{font:600 15px/1.3 "Spline Sans Mono",monospace;color:#fff;margin-top:22px}
+.yr b{font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1;color:var(--och);display:block}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;height:min(56vh,440px);height:min(56svh,440px)}
+.g{position:relative;display:flex;flex-direction:column}
+.g .tube{position:relative;flex:1;background:repeating-linear-gradient(180deg,transparent 0 9.6%,rgba(255,255,255,.22) 9.6% 10%),#0B1C45;border:2px solid #9FB4E6;overflow:hidden}
+.g .fill{position:absolute;left:0;right:0;bottom:0;height:var(--v,0%);background:linear-gradient(180deg,#5C86E6,#2C55C2)}
+.g .fill.full{background:linear-gradient(180deg,var(--och),#B7801E)}
+.g .pct{position:absolute;left:8px;top:8px;font:600 22px/1 "Spline Sans Mono",monospace;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.g .nm{font:600 12.5px/1.35 "Spline Sans Mono",monospace;color:#D5DEF3;margin-top:10px;min-height:2.7em}
+.run .note{font:400 12.5px/1.5 "Spline Sans Mono",monospace;color:#AFC2EE;margin-top:18px}
+/* how */
+.how{padding:84px 0}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:2px dashed var(--cob)}
+.steps li{position:relative;padding:0 26px 0 0}
+.steps li::before{counter-increment:s;content:"0" counter(s);display:grid;place-items:center;width:56px;height:56px;background:var(--lime);border:2px solid var(--cob);font:600 17px "Spline Sans Mono",monospace;color:var(--cob);margin-bottom:18px;position:relative}
+.steps h3{font-size:28px;margin-bottom:8px}
+.steps p{color:var(--text);font-size:16px}
+/* get – sample sheet */
+.get{padding:84px 0;background:var(--lime2)}
+.gg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.gg ul{list-style:none;border-top:1px solid #C9BFAC}
+.gg li{padding:13px 0;border-bottom:1px solid #C9BFAC;color:var(--text);font-size:16px}
+.gg li b{color:var(--ink)}
+.sheet{background:var(--tile);border:1px solid #CFC6B4;padding:26px 26px 22px;position:relative;transform:rotate(-.6deg);box-shadow:-8px 8px 0 var(--och-t)}
+.sheet .tag{position:absolute;top:-13px;right:18px;background:var(--rust);color:#fff;font:600 11px/1 "Spline Sans Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px}
+.sheet h3{font-size:30px;margin-bottom:4px}
+.sheet .src{font:400 12px/1.45 "Spline Sans Mono",monospace;color:var(--muted);margin-bottom:16px;overflow-wrap:anywhere}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}
+.sheet th,.sheet td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #E2DACB;vertical-align:top}
+.sheet th{font:600 11.5px/1.3 "Spline Sans Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sheet td.n{font-family:"Spline Sans Mono",monospace;white-space:nowrap}
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grp div{border-top:3px solid var(--cob);padding-top:8px;font-size:13.5px;color:var(--text)}
+.grp div b{display:block;font-size:13px;color:var(--ink)}
+/* early access */
+.ea{padding:84px 0}
+.eab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink)}
+.eab>div{padding:30px}
+.eab .pr{background:var(--cob);color:#fff}
+.eab .pr .big{font-family:"Instrument Serif",serif;font-size:58px;line-height:1}
+.eab .pr p{color:#D5DEF3;margin-top:10px;font-size:15.5px}
+.eab ul{list-style:none}
+.eab li{padding:9px 0 9px 22px;position:relative;color:var(--text);font-size:16px;border-bottom:1px solid #DCD4C4}
+.eab li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;background:var(--och)}
+/* faq */
+.faq{padding:84px 0;background:var(--lime2)}
+.faq details{border-top:1px solid #C9BFAC;padding:18px 0;max-width:52em}
+.faq details:last-of-type{border-bottom:1px solid #C9BFAC}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;gap:12px}
+.faq summary::before{content:"+";font-family:"Spline Sans Mono",monospace;color:var(--cob)}
+.faq details[open] summary::before{content:"–"}
+.faq details p{margin-top:10px;color:var(--text);max-width:46em}
+/* privacy + footer */
+.priv{padding:72px 0}
+.priv p{color:var(--text);font-size:15.5px;max-width:52em;margin-bottom:12px}
+.disc{font-size:14.5px;color:var(--muted);border-left:3px solid var(--rust);padding-left:14px;max-width:52em}
+footer{background:var(--ink);color:#C9CEDA;padding:44px 0;font-size:14.5px}
+.fg{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+footer .btn{background:var(--och);border-color:var(--och);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+ .g .fill{transition:height .25s linear}
+ .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+ .js .rv.in{opacity:1;transform:none}
+}
+@media (max-width:980px){
+ .hg,.rg,.gg,.eab{grid-template-columns:minmax(0,1fr)}
+ .hg{gap:40px}
+ .hd nav a.nl{display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .w{padding:0 16px}
+ .hd{gap:10px;height:60px}
+ .hd nav{gap:10px}
+ .logo span{font-size:15px}
+ .hero{padding:22px 0 46px}
+ .hero h1{font-size:38px;margin:10px 0 12px}
+ .lead{font-size:15.5px;line-height:1.5}
+ .offer{margin:16px 0 16px}
+ .offer p{font-size:14px}
+ .price{font-size:13.5px}
+ .fl{grid-template-columns:minmax(0,1fr)}
+ .fi,.fi:nth-child(even){padding:18px 0}
+ .fi:nth-child(odd){border-right:0}
+ .steps{grid-template-columns:minmax(0,1fr);gap:26px}
+ .steps::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--cob)}
+ .steps li{padding:0 0 0 76px}
+ .steps li::before{position:absolute;left:0;top:0}
+ .run{height:240vh;height:240svh}
+ .stage{top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px)}
+ .rg{gap:20px}
+ .run h2{font-size:32px;margin-bottom:6px}
+ .run p{font-size:14.5px}
+ .yr{margin-top:10px}.yr b{font-size:44px}
+ .gauges{height:34vh;height:34svh;gap:10px}
+ .g .pct{font-size:16px;left:5px}
+ .g .nm{font-size:11px}
+ .sheet{padding:22px 16px 18px;transform:none}
+ .sheet th:nth-child(4),.sheet td:nth-child(4){display:none}
+ .sheet td.n{white-space:normal}
+ .sheet th{letter-spacing:0;font-size:10.5px}
+ .grp{grid-template-columns:minmax(0,1fr)}
+ .eab>div{padding:22px}
+ .eab .pr .big{font-size:46px}
+}
+@media (max-width:360px){
+ .hd .btn.sm{padding:7px 9px;font-size:13px}
+ .logo span{display:none}
+ .hero{padding-top:16px}
+ .hero h1{font-size:32px}
+ .lead{font-size:14.5px}
+ .kick{font-size:11px}
+ .sheet table{font-size:13.5px}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<header><div class="w hd">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#1C3F94"/><path d="M15 4 L18 12 L26 15 L18 18 L15 26 L12 18 L4 15 L12 12 Z" fill="#F6F3EC"/><circle cx="15" cy="15" r="2.6" fill="#D9A23A"/></svg><span>Tarifa Desk PT</span></a>
+<nav aria-label="Main"><a class="nl" href="#why">Why now</a><a class="nl" href="#get">What you get</a><a class="nl" href="#access">Early access</a>
+<span class="lang"><span lang="en">EN</span><a href="https://projektargo.com/tarifa-desk-pt-pt/" hreflang="pt" lang="pt">PT</a></span>
+<a class="btn sm" href="https://tally.so/r/GezYlO?ref=site-nav">Free map</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="w hg">
+<div>
+<p class="kick">For Portuguese municipalities, SMAS and associations</p>
+<h1>How far are your tariffs from <em>covering the cost?</em></h1>
+<p class="lead">Before approval, your tariffs go to ERSAR for an opinion. Tarifa Desk PT turns that opinion into one page your câmara can act on: coverage by service, the increase ERSAR considers necessary and how many years it takes at your current pace.</p>
+<div class="offer"><b>Free: your cost-recovery map within 2 working days</b><p>All services of one entity, from your latest ERSAR opinion and published tariffs. No payment, no obligation.</p><p class="price"><b>Paid version from 290 €/month + 1 200 € setup, excl. VAT.</b> Why: in one published municipal study, costs exceeded tariff revenue by about 506 000 € in 2023.</p></div>
+<div class="ctas"><a class="btn" href="https://tally.so/r/GezYlO?ref=site-hero">Get the free cost-recovery map →</a><a class="tl" href="#get">See an example</a></div>
+</div>
+<figure class="panel"><svg class="tiles" viewBox="0 0 480 400" role="img" aria-label="Illustrative gauge: water 100 percent, wastewater 38 percent, waste 58 percent cost coverage">
+<defs><pattern id="az" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#FFFFFF"/><rect x=".5" y=".5" width="59" height="59" fill="none" stroke="#D3DBEE"/><path d="M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24 Z" fill="none" stroke="#1C3F94" stroke-width="1.6"/><circle cx="30" cy="30" r="5" fill="#1C3F94"/><path d="M0 0 Q12 4 10 14 M60 0 Q48 4 50 14 M0 60 Q12 56 10 46 M60 60 Q48 56 50 46" fill="none" stroke="#1C3F94" stroke-width="1.4"/></pattern></defs>
+<rect width="480" height="400" fill="url(#az)"/>
+<rect x="34" y="28" width="412" height="344" fill="#F6F3EC" stroke="#1C3F94" stroke-width="3"/>
+<text x="54" y="62" font-family="Spline Sans Mono, monospace" font-size="13" fill="#363D4F" letter-spacing="1.5">COST COVERAGE · 2026 TARIFFS</text>
+<g font-family="Spline Sans Mono, monospace" font-size="11" fill="#535B6E">
+<text x="54" y="103">100%</text><text x="62" y="193">50%</text><text x="70" y="283">0%</text>
+</g>
+<line x1="98" y1="99" x2="430" y2="99" stroke="#D9A23A" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#C9BFAC"><line x1="98" y1="189" x2="430" y2="189"/><line x1="98" y1="279" x2="430" y2="279"/></g>
+<rect x="118" y="99" width="70" height="180" fill="#D9A23A"/>
+<rect x="228" y="210.6" width="70" height="68.4" fill="#2C55C2"/>
+<rect x="338" y="174.6" width="70" height="104.4" fill="#2C55C2"/>
+<g font-family="Spline Sans Mono, monospace" font-size="15" font-weight="600" fill="#141A2B" text-anchor="middle">
+<text x="153" y="91">100%</text><text x="263" y="202">38%</text><text x="373" y="166">58%</text></g>
+<g font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="#141A2B" text-anchor="middle">
+<text x="153" y="303">Water</text><text x="263" y="303">Wastewater</text><text x="373" y="303">Waste</text></g>
+<g font-family="Figtree, sans-serif" font-size="12" fill="#A4401E" text-anchor="middle">
+<text x="263" y="324">about +165%</text><text x="373" y="324">about +75%</text></g>
+<text x="54" y="356" font-family="Spline Sans Mono, monospace" font-size="11" fill="#535B6E">Source: ERSAR opinion I-001399/2025 · illustrative</text>
+</svg><figcaption>Illustrative: 2026 cost coverage from a published ERSAR opinion on municipal tariffs (I-001399/2025). Dashed line = full cost recovery.</figcaption></figure>
+</div></section>
+
+<section class="facts" id="why"><div class="w">
+<p class="kick">Why now</p><h2>The rules for municipal tariffs are <em>tightening</em>.</h2>
+<div class="fl"><div class="fi rv"><strong>ERSAR opinion</strong><p>Municipal water, wastewater and waste tariffs are subject to an opinion from ERSAR before they are approved.</p><small>Lei n.º 73/2013, art. 21(7), as cited in ERSAR opinion I-001399/2025</small></div><div class="fi rv"><strong>Most do not recover costs</strong><p>In 2024 most managing entities did not recover their costs, especially municipal services.</p><small>ERSAR data via Observador, 27 Feb 2026</small></div><div class="fi rv"><strong>1 January 2029</strong><p>The new tariff regulation for water services (RTA, Regulamento n.º 1160/2026) sets one framework for state and municipal entities; tariff structures must be adapted by 1 January 2029.</p><small>Jornal Económico, 10 Sep 2026</small></div><div class="fi rv"><strong>15 days · 15 years</strong><p>Approved tariffs go to the ERSAR portal within 15 days of approval, and ERSAR recommends projections for at least 15 years.</p><small>DL n.º 194/2009, art. 11.º-A(3); ERSAR opinion I-001399/2025</small></div></div>
+</div></section>
+
+<section class="run" id="pace" aria-label="Illustrative path to full cost recovery"><div class="stage"><div class="w rg">
+<div><p class="kick">Illustrative calculation</p><h2>At +5% a year, <em>how long</em> until 100%?</h2><p>Scroll to move the years. Coverage starts at the 2026 values of the published opinion above and grows 5% a year in real terms, with costs held constant. Wastewater reaches full recovery after about 20 years, waste after about 12.</p>
+<p class="yr" aria-live="off">Year <b id="yr">0</b></p></div>
+<div><div class="gauges"><div class="g"><div class="tube"><div class="fill" data-start="100" data-pace="0" style="--v:100%"></div><span class="pct">100%</span></div><div class="nm">Water</div></div><div class="g"><div class="tube"><div class="fill" data-start="38" data-pace="0.05" style="--v:38%"></div><span class="pct">38%</span></div><div class="nm">Wastewater</div></div><div class="g"><div class="tube"><div class="fill" data-start="58" data-pace="0.05" style="--v:58%"></div><span class="pct">58%</span></div><div class="nm">Waste</div></div></div><p class="note">Illustrative only: a fixed 5% yearly increase is an assumption, not a recommendation. Your map uses your own figures.</p></div>
+</div></div></section>
+
+<section class="how" id="how"><div class="w">
+<p class="kick">How it works</p><h2>Three steps, <em>two working days</em>.</h2>
+<ol class="steps"><li class="rv"><h3>Fill in 2 short pages</h3><p>Entity, services and, if you have it, the link to your latest ERSAR opinion. No financial data needed.</p></li><li class="rv"><h3>We read the public file</h3><p>Your ERSAR opinion, published tariffs and accounts. Every figure in the map points to its source.</p></li><li class="rv"><h3>You get the map by email</h3><p>One page in Portuguese or English, ready to share with the vereador and the finance team.</p></li></ol>
+</div></section>
+
+<section class="get" id="get"><div class="w gg">
+<div><p class="kick">What you get</p><h2>Your cost-recovery map, <em>on one page</em>.</h2><ul><li><b>Coverage by service:</b> water, wastewater and waste, as stated by ERSAR.</li><li><b>Necessary increase:</b> the increase ERSAR considers necessary for full cost recovery.</li><li><b>Years to 100%:</b> at the pace of your current tariff proposal, with costs held constant.</li><li><b>ERSAR remarks in 3 groups:</b> tariff structure for the RTA, waste rules, data and reporting.</li><li><b>Calendar:</b> ERSAR portal deadline, RTA 1 January 2029 and the next tariff cycle.</li><li><b>Data list:</b> what is still missing to put a euro figure on the gap.</li></ul></div>
+<div class="sheet rv"><span class="tag">Illustrative example</span>
+<h3>Cost-recovery map · 2026</h3><p class="src">Based on published ERSAR opinion I-001399/2025 (a municipality in direct management). Not a client.</p>
+<table><thead><tr><th>Service</th><th>Coverage</th><th>ERSAR: needed</th><th>Note</th></tr></thead><tbody><tr><td>Water</td><td class="n">100%</td><td class="n">–</td><td>Full recovery</td></tr><tr><td>Wastewater</td><td class="n">38%</td><td class="n">about +165%</td><td>Largest gap</td></tr><tr><td>Waste</td><td class="n">58%</td><td class="n">about +75%</td><td>Check RGGR rules</td></tr></tbody></table>
+<div class="grp"><div><b>A · Structure</b>Tariff blocks and social tariff to align with the RTA by 2029.</div><div><b>B · Waste</b>Tariff basis and ancillary service tariffs to review.</div><div><b>C · Data</b>Cost reporting that ERSAR could not validate.</div></div>
+</div>
+</div></section>
+
+<section class="ea" id="access"><div class="w">
+<p class="kick">Early access</p><h2>The paid version: <em>the tariff file, every year</em>.</h2>
+<div class="eab"><div class="pr"><div class="big">from 290 €/month</div><p>+ 1 200 € setup, excl. VAT. Priced for entities where costs and tariff revenue are hundreds of thousands of euros apart; the first year (4 680 €) is below 1% of the gap in the published study above. No payment now: you join the list via the form.</p><p style="margin-top:22px"><a class="btn" style="background:#fff;color:#1C3F94;border-color:#fff" href="https://tally.so/r/GezYlO?ref=site-access">Join early access</a></p></div>
+<div><ul><li>Annual tariff proposal for water, wastewater and waste, aligned with the RTA and ERSAR remarks</li><li>15-year economic and financial projection</li><li>Plan for the transition to the RTA by 1 January 2029</li><li>Supporting note where you deviate from ERSAR recommendations</li><li>Monthly watch of ERSAR publications that affect your tariffs</li></ul></div></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="w">
+<p class="kick">FAQ</p><h2>Questions</h2>
+<details><summary>Is this a legal or financial opinion?</summary><p>No. The map is an indicative summary of public documents. Decisions on tariffs stay with your câmara or board and their advisers.</p></details><details><summary>Do you need our accounts?</summary><p>Not for the free map. It uses your ERSAR opinion and published documents. For a euro figure on the gap, the map lists what is needed.</p></details><details><summary>In which language is the map?</summary><p>In the language of the form you fill in: Portuguese or English.</p></details><details><summary>Are you linked to ERSAR?</summary><p>No. Tarifa Desk PT is independent and uses only what ERSAR and your entity publish.</p></details><details><summary>What does early access mean?</summary><p>You tell us you are interested in the paid version. Nothing is charged and there is no commitment.</p></details>
+</div></section>
+
+<section class="priv" id="privacy"><div class="w">
+<p class="kick">Privacy</p><h2>Who runs this and <em>what happens to your data</em></h2>
+<p>Tarifa Desk PT is operated by Štefan Toporcer, an individual based in Slovakia (not a registered company). Contact: <a href="mailto:toporcer.stefan@gmail.com">toporcer.stefan@gmail.com</a></p><p>The form collects your work email, entity, website, name, role and answers about your services. They are used only to prepare and send your map and, if you ask, to contact you about early access. Tools: Tally (form), Gmail (email), Anthropic Claude (analysis of public documents). Data is kept for 12 months. You can ask for access or deletion at any time by email.</p><p><b>Analytics.</b> This site counts visits and clicks with PostHog (EU servers) in cookieless mode: nothing is stored on your device and IP addresses are anonymised. It is used only to see how the page is used, not to identify you.</p>
+<p class="disc">The map is indicative and is not a legal, financial or regulatory opinion. Figures on this page come from the public sources named next to them.</p>
+</div></section>
+</main>
+<footer><div class="w fg">
+<p>Designed and built by Štefan Toporcer · <a href="https://projektargo.com/">Projekt Argo</a></p>
+<a class="btn" href="https://tally.so/r/GezYlO?ref=site-footer">Get the free cost-recovery map →</a>
+</div></footer>
+<script>/* tarifa pace gauges */(function(){document.documentElement.classList.add('js');var run=document.getElementById('pace');if(!run)return;var f=[].slice.call(run.querySelectorAll('.fill')),yr=document.getElementById('yr'),Y=20,tick=false;function up(){tick=false;var r=run.getBoundingClientRect(),h=run.offsetHeight-window.innerHeight,p=h>0?Math.min(1,Math.max(0,-r.top/h)):1,y=Math.round(p*Y);yr.textContent=y;f.forEach(function(el){var s=+el.dataset.start,k=+el.dataset.pace,v=Math.min(100,s*Math.pow(1+k,y));el.style.setProperty('--v',v.toFixed(1)+'%');el.classList.toggle('full',v>=99.95);el.nextElementSibling.textContent=Math.round(v)+'%';});}function on(){if(!tick){tick=true;requestAnimationFrame(up);}}window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);up();var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'}):null;[].forEach.call(document.querySelectorAll('.rv'),function(el){if(io)io.observe(el);else el.classList.add('in');});})();</script>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';if(q){document.querySelectorAll('a[hreflang],link[rel="alternate"][hreflang]').forEach(function(l){var v=new URL(l.href,location.href);if(v.origin===location.origin){v.searchParams.set('ref',q);l.href=v.toString();}});}document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
