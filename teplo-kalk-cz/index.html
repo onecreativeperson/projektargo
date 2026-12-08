@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-hqo+KwVSFDdNChRdrGaBZEseNjGIMx5+GmCVCCBSMOE=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-U303x/mvRCjb4HmVH5SQ4uWpVDUO3GWJeDAuAUXi7Bc=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teplo Kalk Desk CZ · Heat price calculation check for ERÚ licence holders</title>
+<meta name="description" content="Free check of one heat price location against ERÚ price decision 6/2025 and its 2027 amendment 9/2026: cost items at risk, billed price vs. final calculation, what changes for 2027.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/teplo-kalk-cz/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/teplo-kalk-cz/">
+<link rel="alternate" hreflang="cs" href="https://projektargo.com/teplo-kalk-cz-cs/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/teplo-kalk-cz/">
+<meta property="og:title" content="Teplo Kalk Desk CZ · Your heat price, checked before ERÚ does">
+<meta property="og:description" content="Free check of one heat price location against ERÚ price decision 6/2025 and its 2027 amendment 9/2026: cost items at risk, billed price vs. final calculation, what changes for 2027.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="Teplo Kalk Desk CZ · Your heat price, checked before ERÚ does">
+<meta property="og:url" content="https://projektargo.com/teplo-kalk-cz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAD5C4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&amp;family=Wix+Madefor+Text:wght@400;500;700&amp;family=Kode+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Teplo Kalk Desk CZ", "url": "https://projektargo.com/teplo-kalk-cz/", "serviceType": "Heat price calculation check under ERÚ price decisions", "description": "Free check of one heat price location against ERÚ price decision 6/2025 and its 2027 amendment 9/2026: cost items at risk, billed price vs. final calculation, what changes for 2027.", "inLanguage": "en", "areaServed": ["CZ"], "provider": {"@type": "Person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Get the free check"}}</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Teplo Kalk Desk CZ – fireclay boiler front: a kiln-brick wall with a cast-iron nameplate gauge (billed vs. calculated CZK/GJ) between a supply-red and a return-blue pipe; scrolling stamps the price calculation row by row. */
+:root{
+  --clay:#EAD5C4;--clay2:#F5E9DF;--brick:#DCBBA4;--mortar:#F1E2D6;
+  --soot:#231915;--soot2:#4E3D34;--iron:#2E2622;--iron2:#3C322D;
+  --flow:#B4301B;--flowtx:#9C2814;--ret:#245685;--ok:#2F6B3A;--warn:#8A5A00;
+  --line:#CDAE98;--paper:#FBF5EF;
+  --fd:'Teko',Impact,'Arial Narrow',sans-serif;
+  --ft:'Wix Madefor Text',system-ui,sans-serif;
+  --fm:'Kode Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--clay);color:var(--soot);overflow-x:clip}
+body{font-family:var(--ft);font-size:17px;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--flowtx)}
+:focus-visible{outline:3px solid var(--ret);outline-offset:3px;border-radius:4px}
+section[id]{scroll-margin-top:84px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:var(--iron);color:var(--paper);padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(234,213,196,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--soot);font-family:var(--fd);font-size:27px;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap;direction:ltr}
+.brand svg{flex:none}
+.brand small{font-family:var(--fm);font-size:11px;letter-spacing:.12em;color:var(--soot2);margin-left:2px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--soot);text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover{color:var(--flowtx)}
+.lang{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--soot);text-decoration:none;border:1.5px solid var(--soot);border-radius:4px;padding:5px 8px;line-height:1}
+.lang:hover{background:var(--soot);color:var(--clay)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--flow);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 24px;font-size:16px;line-height:1.2;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:#9A2412;transform:translateY(-1px)}
+.btn.sm{padding:10px 16px;font-size:14px;white-space:nowrap}
+.tlink{font-weight:700;color:var(--soot);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--ret)}
+.nav .nav-r{display:flex;align-items:center;gap:12px;margin-left:24px}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);
+  background:
+   repeating-linear-gradient(0deg,transparent 0 46px,var(--mortar) 46px 49px),
+   var(--clay)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 118px,var(--mortar) 118px 121px);
+  -webkit-mask:repeating-linear-gradient(0deg,#000 0 49px,transparent 49px 98px);mask:repeating-linear-gradient(0deg,#000 0 49px,transparent 49px 98px);opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 58px,var(--mortar) 58px 61px,transparent 61px 121px);
+  -webkit-mask:repeating-linear-gradient(0deg,transparent 0 49px,#000 49px 98px);mask:repeating-linear-gradient(0deg,transparent 0 49px,#000 49px 98px);opacity:.9}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:48px;padding-bottom:56px}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:36px 36px 30px;box-shadow:0 1px 0 #fff inset,0 18px 40px -24px rgba(35,25,21,.45)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--soot2)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--flow);flex:none}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(46px,6.2vw,84px);line-height:.9;letter-spacing:-0.01em;margin:14px 0 18px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--flowtx)}
+.lead{font-size:18px;margin:0 0 24px;max-width:56ch}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.price{margin:22px 0 0;padding-top:16px;border-top:1px dashed var(--line);font-size:15px;color:var(--soot2)}
+.price b{color:var(--soot);font-variant-numeric:tabular-nums}
+.fine{font-size:13.5px;color:var(--soot2);margin:8px 0 0}
+.gauge-card{position:relative}
+.gauge-card svg{width:100%;height:auto;display:block}
+.cap{display:block;margin-top:10px;text-align:center;color:var(--soot2)}
+
+/* stage */
+.stage{position:relative;height:340vh;height:340svh;background:var(--iron);color:var(--paper)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.pin .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+.stage h2{color:var(--paper)}
+.stage .kicker{color:#E9B9A6}
+.sheet{background:var(--paper);color:var(--soot);border-radius:6px;padding:20px 22px;box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid var(--soot);padding-bottom:8px;margin-bottom:4px}
+.sheet-h strong{font-family:var(--fd);font-size:26px;font-weight:600;line-height:1}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #E6D6C9;font-size:15px}
+.row .amt{font-family:var(--fm);font-size:13.5px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.chip{justify-self:end;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:4px 7px;border:1.5px solid currentColor;opacity:.18}
+.chip.ok{color:var(--ok)}.chip.chk{color:var(--warn)}.chip.risk{color:var(--flowtx)}
+.row .why{grid-column:1/-1;font-size:13px;color:var(--soot2);margin-top:-2px;display:none}
+.row.on .chip{opacity:1}
+.row.on .why{display:block}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding-top:10px;font-weight:700;font-size:15px}
+.tot span:nth-child(even){font-family:var(--fm);text-align:right;font-variant-numeric:tabular-nums}
+.read{font-family:var(--fm)}
+.read .step{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E9B9A6;min-height:3em}
+.read h2{font-family:var(--fd);font-weight:600;font-size:clamp(38px,4.4vw,60px);line-height:.95;margin:8px 0 18px;letter-spacing:-0.01em}
+.meter{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.meter li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #56483F;padding-bottom:8px;font-size:14px}
+.meter b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:600}
+.meter .r b{color:#FF9C85}.meter .b b{color:#9CC3EA}
+.illu{margin-top:16px;font-size:12px;color:#CDBDB2;letter-spacing:.04em}
+
+/* sections */
+.sec{padding:88px 0}
+.sec.alt{background:var(--clay2)}
+h2{font-family:var(--fd);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:.95;letter-spacing:-0.01em;margin:6px 0 20px;text-wrap:balance}
+.kicker{color:var(--flowtx)}
+.intro{max-width:62ch;font-size:18px;margin:0 0 36px}
+/* why now: a pipe timeline */
+.pipe{position:relative;display:grid;gap:0;margin:0;padding:0;list-style:none}
+.pipe::before{content:"";position:absolute;left:21px;top:6px;bottom:6px;width:8px;border-radius:4px;background:linear-gradient(var(--flow),var(--flow) 55%,var(--ret))}
+.pipe li{position:relative;display:grid;grid-template-columns:52px minmax(0,190px) minmax(0,1fr);gap:20px;padding:0 0 34px}
+.pipe .valve{width:50px;height:50px;border-radius:50%;background:var(--paper);border:3px solid var(--iron);display:grid;place-items:center;position:relative;z-index:1}
+.pipe .valve::after{content:"";width:22px;height:4px;background:var(--iron);border-radius:2px}
+.pipe .when{font-family:var(--fd);font-size:34px;font-weight:600;line-height:1;padding-top:8px}
+.pipe p{margin:6px 0 0}
+.src{display:block;font-size:13px;color:var(--soot2);margin-top:6px}
+.src a{color:var(--soot2)}
+.stat{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:8px;padding:22px 26px;background:var(--iron);color:var(--paper);border-radius:6px}
+.stat b{font-family:var(--fd);font-size:56px;font-weight:600;line-height:.9;color:#FF9C85}
+.stat div{flex:1 1 240px}
+.stat p{margin:6px 0 0;font-size:15px}
+.stat .src,.stat .src a{color:#D5C6BC}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s;border-top:3px solid var(--soot)}
+.steps li{list-style:none;padding:24px 28px 8px 0;margin-right:28px;border-right:1px dashed var(--line);counter-increment:s}
+.steps li:last-child{border-right:0;margin-right:0}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--fm);font-size:13px;letter-spacing:.14em;color:var(--flowtx);margin-bottom:8px}
+.steps h3{font-family:var(--fd);font-weight:600;font-size:32px;line-height:1;margin:0 0 8px}
+.steps ol,.steps{padding:0;margin:0}
+/* get */
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.out{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 28px;position:relative}
+.out::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,var(--flow) 50%,var(--ret) 50%)}
+.out ol{margin:10px 0 0;padding-left:22px}
+.out li{margin:0 0 10px}
+.not{border-left:4px solid var(--ret);padding:4px 0 4px 18px;margin-top:24px}
+.not h3,.out h3{font-family:var(--fd);font-weight:600;font-size:30px;line-height:1;margin:0}
+.not ul{margin:10px 0 0;padding-left:20px}
+/* access */
+.access{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.tag{background:var(--iron);color:var(--paper);border-radius:6px;padding:30px;position:relative}
+.tag .big{font-family:var(--fd);font-size:clamp(64px,8vw,96px);font-weight:600;line-height:.85;color:#FF9C85;font-variant-numeric:tabular-nums}
+.tag p{margin:10px 0 0}
+.tag .mono{color:#E9B9A6}
+.tag ul{margin:14px 0 0;padding-left:20px}
+/* faq */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--fm);font-size:20px;color:var(--flowtx);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;max-width:70ch}
+/* privacy + footer */
+.privacy{font-size:15px}
+.privacy p{max-width:80ch}
+.privacy h3{font-family:var(--fd);font-weight:600;font-size:28px;margin:22px 0 4px}
+.privacy p{margin:0 0 10px}
+.foot{background:var(--iron);color:var(--paper);padding:56px 0 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.foot h2{color:var(--paper);margin:0;font-size:clamp(36px,4vw,52px)}
+.foot a{color:#F2D8CB}
+.foot .meta{width:100%;font-size:14px;color:#D5C6BC;border-top:1px solid #4A3F39;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* reveals */
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.btn{transition:none}}
+
+@media (max-width:1060px){.nav ul{display:none}}
+@media (max-width:900px){
+  .hero .wrap,.get,.access{grid-template-columns:minmax(0,1fr);gap:28px}
+  .gauge-card{max-width:440px;margin:0 auto;width:100%}
+  .pin .wrap{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pin{align-items:flex-start;padding-top:76px}
+  .read h2{font-size:30px;margin:2px 0 8px}
+  .read .step{min-height:0}
+  .meter{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .meter li{flex-direction:column;gap:2px;font-size:12px}
+  .meter b{font-size:18px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li{border-right:0;margin-right:0;border-bottom:1px dashed var(--line);padding:20px 0}
+  .pipe li{grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
+  .pipe li>div{grid-column:2}
+  .pipe .when{grid-column:2}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:10px;height:58px}
+  .brand{font-size:22px}
+  .brand small{display:none}
+  .brand .bd{display:none}
+  .nav .nav-r{margin-left:auto;gap:8px}
+  .btn.sm{padding:9px 12px;font-size:13px}
+  .hero .wrap{padding-top:16px;padding-bottom:32px}
+  .plate{padding:22px 18px 20px}
+  h1{font-size:44px;margin:10px 0 12px}
+  .lead{font-size:16px;margin-bottom:18px}
+  .price{margin-top:16px;padding-top:12px;font-size:14px}
+  .sec{padding:60px 0}
+  .sheet{padding:12px 14px}
+  .sheet-h strong{font-size:21px}
+  .row{grid-template-columns:minmax(0,1fr) auto 70px;gap:6px;padding:4px 0;font-size:13px}
+  .row .amt{font-size:12px}
+  .row .why{font-size:12px}
+  .chip{font-size:9.5px;padding:3px 4px;letter-spacing:.04em}
+  .tot{font-size:13px;padding-top:6px}
+  .meter li{font-size:10.5px}
+  .meter b{font-size:16px}
+  .read .step{font-size:11px}
+  .illu{margin-top:8px;font-size:11px}
+  #gapline{display:none}
+  .pin{padding-top:68px}
+  .read h2{font-size:26px}
+  .pipe::before{left:17px}
+  .pipe li{grid-template-columns:40px minmax(0,1fr)}
+  .pipe .valve{width:40px;height:40px}
+  .stat b{font-size:46px}
+}
+@media (max-width:360px){h1{font-size:38px}.btn.sm{padding:8px 10px;font-size:12px}.brand{font-size:20px}.brand svg{width:24px;height:24px}.row{grid-template-columns:minmax(0,1fr) 64px}.row .amt{display:none}}
+@media (max-height:620px){.stage{height:auto}.pin{position:relative;height:auto;padding:48px 0}.row .chip{opacity:1}.row .why{display:block}}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Teplo Kalk Desk CZ">
+   <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#FBF5EF" stroke="#231915" stroke-width="2"/><path d="M6 17a8 8 0 0 1 16 0" fill="none" stroke="#231915" stroke-width="1.5"/><line x1="14" y1="17" x2="19" y2="10" stroke="#B4301B" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="17" r="2" fill="#231915"/></svg>
+   <span>Teplo Kalk<span class="bd"> Desk</span></span><small>CZ</small></a>
+  <ul>
+   <li><a href="#example">Example</a></li>
+   <li><a href="#why">Why now</a></li>
+   <li><a href="#how">How it works</a></li>
+   <li><a href="#access">Early access</a></li>
+   <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-r">
+   <a class="lang" href="https://projektargo.com/teplo-kalk-cz-cs/" hreflang="cs" lang="cs" title="Česká verze">CZ</a>
+   <a class="btn sm" href="https://tally.so/r/GezQzZ?ref=site-nav">Free check</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+ <div class="wrap">
+  <div class="plate">
+   <span class="eyebrow mono"><span class="dot"></span>For ERÚ heat licence holders · Czechia</span>
+   <h1>Your heat price, <em>checked</em> before ERÚ does.</h1>
+   <p class="lead">Send us one price location. Within 2 working days you get a free check against price decision 6/2025 and its 2027 amendment 9/2026: which cost items are at risk, whether the billed price matches your final calculation, and what changes for 2027.</p>
+   <div class="cta-row">
+    <a class="btn" href="https://tally.so/r/GezQzZ?ref=site-hero">Get the free check</a>
+    <a class="tlink" href="#example">See an example</a>
+   </div>
+   <p class="price"><b>Early access from €149/month</b> for up to 3 locations + €590 setup, excl. VAT. Why: one corrective measure means a fine and refunds to customers.</p>
+   <p class="fine">Free check: no payment, no obligation. Indicative, not a legal or expert opinion.</p>
+  </div>
+  <figure class="gauge-card" style="margin:0">
+   <svg viewBox="0 0 400 400" role="img" aria-labelledby="gt">
+    <title id="gt">Illustrative gauge: calculated price 629 CZK/GJ, billed price 655 CZK/GJ</title>
+    <rect x="0" y="300" width="400" height="22" fill="#B4301B"/>
+    <rect x="0" y="336" width="400" height="22" fill="#245685"/>
+    <rect x="186" y="286" width="28" height="86" rx="3" fill="#2E2622"/>
+    <text x="12" y="316" font-family="Kode Mono, monospace" font-size="12" fill="#FBF5EF" letter-spacing="1.5">SUPPLY</text>
+    <text x="12" y="352" font-family="Kode Mono, monospace" font-size="12" fill="#FBF5EF" letter-spacing="1.5">RETURN</text>
+    <circle cx="200" cy="160" r="142" fill="#2E2622"/>
+    <circle cx="200" cy="160" r="128" fill="#FBF5EF"/>
+    <g stroke="#231915" stroke-linecap="round">
+     <line x1="115.1" y1="244.9" x2="125.0" y2="235.0" stroke-width="2.5"/>
+     <line x1="85.9" y1="197.1" x2="93.5" y2="194.6" stroke-width="1.5"/>
+     <line x1="81.5" y1="141.2" x2="89.4" y2="142.5" stroke-width="1.5"/>
+     <line x1="102.9" y1="89.5" x2="109.4" y2="94.2" stroke-width="1.5"/>
+     <line x1="145.5" y1="53.1" x2="149.2" y2="60.2" stroke-width="1.5"/>
+     <line x1="200.0" y1="40.0" x2="200.0" y2="54.0" stroke-width="2.5"/>
+     <line x1="254.5" y1="53.1" x2="250.8" y2="60.2" stroke-width="1.5"/>
+     <line x1="297.1" y1="89.5" x2="290.6" y2="94.2" stroke-width="1.5"/>
+     <line x1="318.5" y1="141.2" x2="310.6" y2="142.5" stroke-width="1.5"/>
+     <line x1="314.1" y1="197.1" x2="306.5" y2="194.6" stroke-width="1.5"/>
+     <line x1="284.9" y1="244.9" x2="275.0" y2="235.0" stroke-width="2.5"/>
+    </g>
+    <path d="M232.5 68.6 A97 97 0 0 1 258.5 82.7" fill="none" stroke="#B4301B" stroke-width="12" opacity=".35"/>
+    <g font-family="Kode Mono, monospace" font-size="12" fill="#4E3D34" text-anchor="middle">
+     <text x="118.7" y="130.3">500</text>
+     <text x="200.0" y="76.0">600</text>
+     <text x="281.3" y="130.3">700</text>
+    </g>
+    <text x="200" y="276" text-anchor="middle" font-family="Teko, sans-serif" font-size="22" fill="#231915" letter-spacing="1">CZK / GJ</text>
+    <line x1="200" y1="160" x2="262.8" y2="77.1" stroke="#245685" stroke-width="5" stroke-linecap="round"/>
+    <line x1="200" y1="160" x2="232.8" y2="67.7" stroke="#B4301B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="200" cy="160" r="10" fill="#231915"/>
+    <g font-family="Kode Mono, monospace" font-size="12">
+     <rect x="128" y="190" width="144" height="58" rx="3" fill="#F1E2D6"/>
+     <circle cx="141" cy="207" r="5" fill="#B4301B"/><text x="152" y="211" fill="#231915">Calculated 629</text>
+     <circle cx="141" cy="230" r="5" fill="#245685"/><text x="152" y="234" fill="#231915">Billed 655</text>
+    </g>
+   </svg>
+   <figcaption class="cap mono">Illustrative · TEST location</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="stage" id="example" aria-labelledby="exh">
+ <div class="pin">
+  <div class="wrap">
+   <div class="sheet" role="group" aria-label="Illustrative price calculation of a TEST location">
+    <div class="sheet-h"><strong>Final calculation 2025</strong><span class="mono">TEST location · CZK</span></div>
+    <div class="row"><span>Fuel – natural gas</span><span class="amt">6,120,000</span><span class="chip ok">OK</span></div>
+    <div class="row"><span>Electricity for own use</span><span class="amt">410,000</span><span class="chip ok">OK</span></div>
+    <div class="row"><span>Wages and insurance</span><span class="amt">1,380,000</span><span class="chip ok">OK</span></div>
+    <div class="row"><span>Depreciation</span><span class="amt">920,000</span><span class="chip chk">Check</span><span class="why">One listed asset is not used for heat: keep it out of the calculation.</span></div>
+    <div class="row"><span>Repairs and maintenance</span><span class="amt">640,000</span><span class="chip ok">OK</span></div>
+    <div class="row"><span>Company overheads</span><span class="amt">1,150,000</span><span class="chip risk">Risk</span><span class="why">Split by revenue with no documented key; 9/2026 refines fixed-cost allocation from 2027.</span></div>
+    <div class="row"><span>Profit</span><span class="amt">1,020,000</span><span class="chip chk">Check</span><span class="why">Compare with the reasonable-profit limit in ERÚ’s helper calculation.</span></div>
+    <div class="tot">
+     <span>Costs incl. profit</span><span>11,640,000</span>
+     <span>Heat sold</span><span>18,500 GJ</span>
+     <span>Calculated price</span><span>629 CZK/GJ</span>
+    </div>
+   </div>
+   <div class="read" aria-live="off">
+    <div class="step" id="stepl">TEST location · year 2025</div>
+    <h2 id="exh">One location, read line by line.</h2>
+    <ul class="meter">
+     <li class="r"><span>Calculated</span><b id="m1">629</b></li>
+     <li class="b"><span>Billed</span><b>655</b></li>
+     <li><span>Gap</span><b id="m3">26</b></li>
+    </ul>
+    <p class="illu" id="gapline">Gap 26 CZK/GJ × 18,500 GJ ≈ CZK 481,000 billed above the calculation.</p>
+    <p class="illu">Illustrative example with invented TEST data, not a real supplier.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="why">
+ <div class="wrap">
+  <span class="mono kicker">Why now</span>
+  <h2 class="rv">2027 heat prices are calculated under new rules</h2>
+  <p class="intro rv">ERÚ has already amended the heat price decision for 2027 and is publishing fines for calculations that do not hold up.</p>
+  <ol class="pipe">
+   <li class="rv"><span class="valve" aria-hidden="true"></span><span class="when">1 Jan 2026</span><div><p>ERÚ price decision 6/2025 on heat prices takes effect. It sets which costs are economically justified and how the reasonable profit is calculated, for every price location.</p><span class="src">Source: <a href="https://eru.gov.cz/energeticky-regulacni-vestnik-102025">ERÚ, Energy Regulatory Bulletin 10/2025</a>; <a href="https://www.tzb-info.cz/pravni-predpisy/predpisy-ktere-stanovuji-vysi-regulovanych-cen-aktualni-cenova-rozhodnuti-energetickeho-regulacniho-uradu">tzb-info.cz, list of ERÚ price decisions</a></span></div></li>
+   <li class="rv"><span class="valve" aria-hidden="true"></span><span class="when">30 Sep 2026</span><div><p>ERÚ issued price decision 9/2026 amending 6/2025: the conditions for calculating heat prices in 2027. It refines the allocation of fixed costs and how gas and solid-fuel tax in combined heat and power enters economically justified costs.</p><span class="src">Source: <a href="https://eru.gov.cz/energeticky-regulacni-vestnik-112026">ERÚ, Energy Regulatory Bulletin 11/2026</a>; <a href="https://zpravy.kurzy.cz/876469-eru-vydal-sest-novych-cenovych-vymeru-na-rok-2027/">kurzy.cz, 30 Sep 2026</a></span></div></li>
+   <li class="rv"><span class="valve" aria-hidden="true"></span><span class="when">Nov 2026</span><div><p>ERÚ published final decisions on overpriced heat: Teplo HB (Havlíčkův Brod) – CZK 3.657 million for 2023–2024 plus a corrective measure to return the overcharge to customers; Terea Cheb (Aš) – CZK 1.3 million for 2022, where ERÚ found the final price calculations were prepared “essentially formally”.</p><span class="src">Source: <a href="https://ekonomickydenik.cz/predrazene-teplo-mesta-milionove-pokuty/">Ekonomický deník, 3 Nov 2026</a></span></div></li>
+   <li class="rv"><span class="valve" aria-hidden="true"></span><span class="when">From 2026</span><div><p>Reporting decree 508/2025 Coll.: holders of heat licences 31 and 32 report the price calculation separately for each price location – planned figures for the current year and actual figures for the past year.</p><span class="src">Source: <a href="https://www.tzb-info.cz/pravni-predpisy/vyhlaska-c-508-2025-sb-o-regulacnim-vykaznictvi">tzb-info.cz, decree 508/2025 Coll.</a></span></div></li>
+  </ol>
+  <div class="stat rv">
+   <div><b>650+</b><p>entities hold a licence to produce or sell heat in Czechia, according to the Heating Association of the Czech Republic.</p><span class="src">Source: <a href="https://www.ceskovdatech.cz/clanek/182-vytapeni-v-cesku/">Česko v datech, 12 Dec 2024</a></span></div>
+   <div><b>3.657</b><p>CZK million – the ERÚ fine for Teplo HB published in November 2026, on top of returning the overcharge to customers.</p><span class="src">Source: <a href="https://ekonomickydenik.cz/predrazene-teplo-mesta-milionove-pokuty/">Ekonomický deník, 3 Nov 2026</a></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="how">
+ <div class="wrap">
+  <span class="mono kicker">How it works</span>
+  <h2 class="rv">Three steps, no call</h2>
+  <ol class="steps">
+   <li class="rv"><h3>Send one location</h3><p>Five-minute form: licence, price location, GJ sold, billed price, 2025 costs by item (or upload your calculation).</p></li>
+   <li class="rv"><h3>We read it against the rules</h3><p>Each item against price decision 6/2025, the overhead key, billed vs. calculated price, and what 9/2026 changes for your heat source from 2027.</p></li>
+   <li class="rv"><h3>Check in your inbox</h3><p>Within 2 working days, in the language of the form. No call, no payment.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="get">
+ <div class="wrap">
+  <span class="mono kicker">What you get</span>
+  <h2 class="rv">A check you can hand to your accountant</h2>
+  <div class="get">
+   <div class="out rv">
+    <h3>Your Heat Price Check (max. 2 pages)</h3>
+    <ol>
+     <li>A verdict for the location in three lines.</li>
+     <li>Item-by-item table: OK / check / risk, with the reason and the rule it relates to.</li>
+     <li>Billed price vs. your final calculation: the gap in CZK/GJ and in CZK for the year.</li>
+     <li>Overhead and fixed-cost key: is it documented and consistent, what changes in 2027.</li>
+     <li>2027 changes from price decision 9/2026 that apply to your heat source.</li>
+     <li>Documents to keep ready if ERÚ inspects the location.</li>
+    </ol>
+   </div>
+   <div>
+    <p class="intro rv" style="margin-bottom:0">Built from your form answers and public ERÚ documents (price decisions, the Energy Regulatory Bulletin, published decisions). Every rule cited comes with its source.</p>
+    <div class="not rv">
+     <h3>What it does not do</h3>
+     <ul>
+      <li>It is not a legal or expert opinion and does not replace your auditor or tax adviser.</li>
+      <li>It does not file anything with ERÚ or change your prices.</li>
+      <li>The free check covers one price location; the reasonable-profit limit is computed in full only in the paid version.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="access">
+ <div class="wrap access">
+  <div>
+   <span class="mono kicker">Early access</span>
+   <h2 class="rv">Teplo Kalk Watch</h2>
+   <p class="intro rv">For suppliers with more locations: every year we recompute the preliminary and final calculation, document the overhead key and tell you when ERÚ changes the heat price decision. Not on sale yet – join the early-access list with the same form and tick “Yes” at the end.</p>
+   <div class="cta-row"><a class="btn" href="https://tally.so/r/GezQzZ?ref=site-access">Join early access</a></div>
+  </div>
+  <div class="tag rv">
+   <span class="mono">from</span>
+   <div class="big">€149</div>
+   <p>per month for up to 3 price locations + €590 one-off setup, excl. VAT</p>
+   <ul>
+    <li>Preliminary and final calculation for each location</li>
+    <li>Reasonable-profit limit via ERÚ’s helper calculation</li>
+    <li>Overhead key documented for an inspection</li>
+    <li>Alert when ERÚ issues or changes a heat price decision</li>
+   </ul>
+   <p style="font-size:14px;color:#D5C6BC">Why this price: a single corrective measure means refunding customers and a fine – in November 2026 a CZK 3.657 million ERÚ fine was published for one city-owned heat supplier.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="wrap">
+  <span class="mono kicker">FAQ</span>
+  <h2 class="rv">Questions</h2>
+  <div class="faq">
+   <details><summary>Is this a legal opinion?</summary><p>No. It is an indicative check based on your numbers and public ERÚ documents. Decisions stay with you and your advisers.</p></details>
+   <details><summary>Which data do you need?</summary><p>Only one price location: GJ sold, the billed price and the 2025 costs by item. You can upload your calculation export instead. Company-wide accounts are not needed.</p></details>
+   <details><summary>We supply heat in Slovakia too.</summary><p>The check follows Czech ERÚ rules only. Slovak price regulation is set by ÚRSO and is not covered.</p></details>
+   <details><summary>Who is behind Teplo Kalk Desk CZ?</summary><p>Štefan Toporcer, an individual based in Slovakia, who builds small tools for regulated businesses under Projekt Argo. Contact: <a href="mailto:toporcer.stefan@gmail.com">toporcer.stefan@gmail.com</a></p></details>
+   <details><summary>What happens after the check?</summary><p>Nothing automatic. If you want the yearly version, tick “Yes” in the form or reply to the e-mail.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec alt" id="privacy">
+ <div class="wrap privacy">
+  <span class="mono kicker">Privacy</span>
+  <h2>Privacy and data</h2>
+  <p>Teplo Kalk Desk CZ is operated by Štefan Toporcer, an individual based in Slovakia (not a registered company). Contact: <a href="mailto:toporcer.stefan@gmail.com">toporcer.stefan@gmail.com</a></p>
+  <p><b>What the form collects and why.</b> Work e-mail, company, website, name, country, role and the price-location data you enter (licence type, location, GJ, billed price, cost items, optional calculation file, overhead key, heat source, interest in the paid version). It is used only to prepare and send your check and, if you ask, to contact you about early access.</p>
+  <p><b>Tools.</b> Tally (form), Gmail (sending the check), Anthropic Claude (preparing the check).</p>
+  <p><b>Retention and your rights.</b> Data is kept for 12 months, then deleted. You can ask for access or deletion at any time by e-mail to <a href="mailto:toporcer.stefan@gmail.com">toporcer.stefan@gmail.com</a>.</p>
+  <p><b>Analytics.</b> This site counts visits and clicks with PostHog (EU servers) in cookieless mode: nothing is stored on your device and IP addresses are anonymised. It is used only to see how the page is used, not to identify you.</p>
+  <p><b>Disclaimer.</b> The check is indicative and is not a legal or expert opinion.</p>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <h2>One location. Two working days. Free.</h2>
+  <a class="btn" href="https://tally.so/r/GezQzZ?ref=site-footer">Get the free check</a>
+  <div class="meta">
+   <span>Designed and built by Štefan Toporcer · <a href="https://projektargo.com/">Projekt Argo</a></span>
+   <span><a href="#privacy">Privacy</a></span>
+   <span><a href="https://projektargo.com/teplo-kalk-cz-cs/" hreflang="cs" lang="cs">Česká verze</a></span>
+  </div>
+ </div>
+</footer>
+<script>
+(function(){
+  var io;
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+  // stage beats (progress 0-1 through #example)
+  // 0.04-0.70  rows stamped one by one (7 rows)
+  // 0.72-0.90  totals: gap counter runs up
+  var stage=document.getElementById('example');
+  var rows=stage.querySelectorAll('.row');
+  var stepl=document.getElementById('stepl');
+  var m3=document.getElementById('m3');
+  var steps=["TEST location · year 2025", "Step 1 · cost items vs. economically justified costs", "Step 2 · overhead key and profit", "Step 3 · billed price vs. final calculation"];
+  var last=-1,lastStep=-1;
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function frame(){
+    var r=stage.getBoundingClientRect(),vh=window.innerHeight;
+    if(r.bottom>0&&r.top<vh){
+      var p=clamp(-r.top/Math.max(1,r.height-vh));
+      if(Math.abs(p-last)>0.0005){
+        last=p;
+        var n=Math.floor(clamp((p-0.04)/0.66)*rows.length+0.0001);
+        if(p>=0.70)n=rows.length;
+        for(var i=0;i<rows.length;i++){rows[i].classList.toggle('on',i<n);}
+        var t=clamp((p-0.72)/0.18);
+        m3.textContent=String(Math.round(26*(p<0.72?0:t)));
+        var s=p<0.04?0:(n<6?1:(p<0.72?2:3));
+        if(s!==lastStep){lastStep=s;stepl.textContent=steps[s];}
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  if(window.matchMedia('(max-height:620px)').matches){rows.forEach(function(x){x.classList.add('on');});stepl.textContent=steps[3];}
+  else{m3.textContent='0';requestAnimationFrame(frame);}
+})();
+</script>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';if(q){document.querySelectorAll('a[hreflang],link[rel="alternate"][hreflang]').forEach(function(l){var v=new URL(l.href,location.href);if(v.origin===location.origin){v.searchParams.set('ref',q);l.href=v.toString();}});}document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
