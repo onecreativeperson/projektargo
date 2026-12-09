@@ -557,6 +557,9 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   .wm-wrap { overflow-x: clip; margin-top: 2.5rem; }
   .wordmark { display: inline-block; white-space: nowrap; line-height: .9; padding-top: .08em; font-weight: 700; letter-spacing: .02em; font-size: 14vw; color: var(--ink); }
   .wordmark .r { color: var(--red); }
+  .wordmark--lock { display: inline-flex; align-items: center; gap: .26em; letter-spacing: .1em; }
+  .wordmark--lock svg { width: 1.61em; height: 1.61em; flex: none; display: block; }
+  .brand { direction: ltr; unicode-bidi: isolate; }   /* the logo never mirrors, also right-to-left */
   .close .cta-row { margin-top: 2rem; }
   footer { padding: 1.75rem clamp(1.25rem, 5vw, 5rem) 2.25rem; border-top: 1px solid var(--line); display: grid; gap: 1rem; color: var(--ink3); font-size: .875rem; }
   footer .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
@@ -566,7 +569,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </style>
 <section class="close" aria-label="Start">
   <p class="label label--red" data-reveal>Your next lap</p>
-  <div class="wm-wrap" data-reveal style="--i:1"><span class="wordmark" data-fit>HOT<span class="r">LAP</span></span></div>
+  <div class="wm-wrap" data-reveal style="--i:1"><span class="wordmark wordmark--lock" data-fit><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#E51A1A"/><path d="M110 146Q110 116 140 116L176 116Q206 116 206 146L206 192Q206 222 236 222L276 222Q306 222 306 192L306 146Q306 116 336 116L372 116Q402 116 402 146L402 366Q402 396 372 396L336 396Q306 396 306 366L306 320Q306 290 276 290L236 290Q206 290 206 320L206 366Q206 396 176 396L140 396Q110 396 110 366Z" fill="none" stroke="#F5F6F7" stroke-width="44" stroke-linejoin="round"/><rect x="88" y="234" width="22" height="22" fill="#09090B"/><rect x="110" y="256" width="22" height="22" fill="#09090B"/></svg><span>HOTLAP</span></span></div>
   <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=en">Try the app</a><a class="btn btn--line" href="#tracks">I run a track</a><p class="demo-note">No registration needed. Without signing in, your times stay in this browser. Sign in with Google or Facebook and you have them on every device and appear on the track leaderboard.</p></div>
 </section>
 </main>
