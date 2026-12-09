@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-21MEzoA3oUI+x96lium+7Bcwc3kTSSIix/ohFqemvgA=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-E9vFpa8vUP4WRF+bxrzoMIPI0qnfqQicx8ZoDMhaoyI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-21MEzoA3oUI+x96lium+7Bcwc3kTSSIix/ohFqemvgA=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-+wH9YOklVCnHTm2eMzI302M4RymhEDtJIk31zl0KU4M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Štefan Toporcer · Product designer building boring engines</title>
@@ -15,7 +15,7 @@
 /* Layout: an operating system for boring engines. Lock screen hero (depth effect + notifications), home screen of widgets and app icons, apps open as sheets. Soft glass, springs, one tint. */
 :root{
   --bg:#F2F2F6; --bg-2:#FFFFFF; --ink:#1D1D1F; --ink-2:#6A6A70; --line:rgba(60,60,67,.14);
-  --card:#FFFFFF; --card-2:#F7F7FA;
+  --card:#FFFFFF; --card-2:#F7F7FA; --glare-c:rgba(10,122,255,.09);
   --ico-tile:rgba(255,255,255,.58); --ico-rim:rgba(255,255,255,.95); --glass:rgba(255,255,255,.74); --glass-strong:rgba(255,255,255,.78); --glass-edge:rgba(255,255,255,.7); --glass-hi:rgba(255,255,255,.95); --glass-solid:rgba(255,255,255,.86);
   --tint:#0A5FE0; --tint-bg:#0A5FE0; --tint-ink:#FFFFFF;
   --lg-fill:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.68) 46%,rgba(255,255,255,.46) 62%,rgba(255,255,255,.8) 100%);
@@ -45,7 +45,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#000000; --bg-2:#0B0B0E; --ink:#F5F5F7; --ink-2:#A1A1A8; --line:rgba(235,235,245,.14);
-    --card:#1C1C1F; --card-2:#232327;
+    --card:#1C1C1F; --card-2:#232327; --glare-c:rgba(255,255,255,.13);
     --ico-tile:rgba(28,28,34,.72); --ico-rim:rgba(255,255,255,.16); --glass:rgba(30,30,33,.76); --glass-strong:rgba(36,36,40,.78); --glass-edge:rgba(255,255,255,.12); --glass-hi:rgba(255,255,255,.16); --glass-solid:rgba(30,30,33,.9);
     --tint:#3D8BFF; --tint-bg:#1F6FEB; --tint-ink:#FFFFFF;
     --lg-fill:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.1) 100%),rgba(46,46,54,.8);
@@ -67,7 +67,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#000000; --bg-2:#0B0B0E; --ink:#F5F5F7; --ink-2:#A1A1A8; --line:rgba(235,235,245,.14);
-  --card:#1C1C1F; --card-2:#232327;
+  --card:#1C1C1F; --card-2:#232327; --glare-c:rgba(255,255,255,.13);
   --ico-tile:rgba(28,28,34,.72); --ico-rim:rgba(255,255,255,.16); --glass:rgba(30,30,33,.76); --glass-strong:rgba(36,36,40,.78); --glass-edge:rgba(255,255,255,.12); --glass-hi:rgba(255,255,255,.16); --glass-solid:rgba(30,30,33,.9);
   --tint:#3D8BFF; --tint-bg:#1F6FEB; --tint-ink:#FFFFFF;
   --lg-fill:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.1) 100%),rgba(46,46,54,.8);
@@ -137,7 +137,48 @@ button{font:inherit;color:inherit}
 .hero-lead{margin:22px 0 0;max-width:34em;font:400 clamp(17px, 1.45vw, 20px)/1.5 var(--sans);color:var(--ink-2)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .hero-cta .cap.glass{color:var(--ink)}
-.dock{position:relative;border-radius:var(--r-xl);padding:clamp(18px, 2.2vw, 28px);--dock-t:translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px + var(--sy, 0px)), 0);transform:var(--dock-t)}
+.dock{position:relative;border-radius:var(--r-xl);padding:clamp(18px, 2.2vw, 28px);--tk:1;--dock-t:perspective(1300px) translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px + var(--sy, 0px) + var(--lift-y, 0px)), 0) rotateX(calc(var(--py, 0) * var(--tk) * -10deg + var(--lift-r, 0deg))) rotateY(calc(var(--px, 0) * var(--tk) * 14deg)) scale(var(--lift-s, 1));transform:var(--dock-t)}
+/* 3D: layers float above the glass at three depths and drift toward the pointer as the card turns to face it */
+.dock-h,.rh-bar,.rh-legend{translate:calc(var(--px, 0) * var(--tk, 1) * 6px) calc(var(--py, 0) * var(--tk, 1) * 5px)}
+.rh-run{translate:calc(var(--px, 0) * var(--tk, 1) * 11px) calc(var(--py, 0) * var(--tk, 1) * 8px)}
+.rh-stack{translate:calc(var(--px, 0) * var(--tk, 1) * 18px) calc(var(--py, 0) * var(--tk, 1) * 13px)}
+.rh-ics{--dir:1}[dir="rtl"] .rh-ics{--dir:-1}
+.rh-ics>:nth-child(2){translate:calc(var(--spread, 0) * var(--dir) * 7px) 0}.rh-ics>:nth-child(3){translate:calc(var(--spread, 0) * var(--dir) * 14px) 0}.rh-ics>:nth-child(4){translate:calc(var(--spread, 0) * var(--dir) * 21px) 0}.rh-ics>:nth-child(5){translate:calc(var(--spread, 0) * var(--dir) * 28px) 0}.rh-ics>:nth-child(6){translate:calc(var(--spread, 0) * var(--dir) * 35px) 0}.rh-ics>:nth-child(7){translate:calc(var(--spread, 0) * var(--dir) * 42px) 0}
+@media (hover: hover) and (pointer: fine){
+  .dock::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(110% 85% at calc(50% + var(--px, 0) * 130%) calc(30% + var(--py, 0) * 130%), var(--glare-c, rgba(255,255,255,.13)), transparent 60%)}
+  .lock:hover .dock::after{opacity:1}
+}
+@media (hover: none){.dock{--tk:.45}}
+/* focus: the engine under the pointer (or keyboard focus) rises out of the glass toward the viewer, the rest steps back */
+.rh-ic{position:relative;display:inline-flex;flex:none}
+.rh-ic::after{content:attr(data-n);position:absolute;bottom:calc(100% + 10px);left:50%;z-index:4;padding:6px 10px;border-radius:10px;background:var(--ink);color:var(--card);
+  font:600 12px/1.2 var(--sans);letter-spacing:-.005em;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%, 4px) scale(.96);transform-origin:50% 100%;
+  box-shadow:0 10px 24px -12px var(--shadow);transition:opacity .2s ease, transform .35s var(--spring)}
+@media (hover: hover) and (pointer: fine){
+  .rh-run .rh-row{position:relative;transition:transform .5s var(--spring), background .25s ease, box-shadow .5s var(--spring), opacity .3s ease}
+  .rh-row .appicon{transition:transform .55s var(--spring), box-shadow .55s var(--spring)}
+  .rh-row .chev{transition:translate .4s var(--spring)}
+  .rh-row:hover,.rh-row:focus-visible{z-index:2;background:var(--card-2);
+    transform:translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px - 3px), 0) scale(1.04);
+    box-shadow:inset 0 0 0 1px var(--line), 0 22px 40px -22px var(--shadow), 0 8px 16px -12px var(--shadow)}
+  .rh-row:hover .appicon,.rh-row:focus-visible .appicon{transform:translateY(-3px) scale(1.12);box-shadow:0 16px 22px -12px var(--shadow)}
+  .rh-row:hover .chev{translate:3px 0}
+  [dir="rtl"] .rh-row:hover .chev{translate:-3px 0}
+  .rh-run:has(.rh-row:hover) .rh-row:not(:hover){opacity:.5}
+  .rh-ic{transition:transform .45s var(--spring)}
+  .rh-ic .appicon{transition:box-shadow .45s var(--spring)}
+  .rh-ics .rh-ic:hover{z-index:3;transform:translateY(-9px) scale(1.24)}
+  .rh-ics .rh-ic:hover .appicon{box-shadow:0 0 0 2px var(--card), 0 16px 24px -12px var(--shadow)}
+  .rh-ic:hover::after{opacity:1;transform:translate(-50%, -2px) scale(.81)}
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 641px){
+  .room-l .room-c{transition:transform .5s var(--spring), box-shadow .5s var(--spring), background .25s ease}
+  .room-l .room-c .appicon{transition:transform .55s var(--spring), box-shadow .55s var(--spring)}
+  .room-l .room-c:hover,.room-l .room-c:focus-visible{transform:translateY(-5px) scale(1.015);background:var(--card);
+    box-shadow:inset 0 0 0 1px var(--line), 0 26px 44px -24px var(--shadow), 0 10px 18px -14px var(--shadow)}
+  .room-l .room-c:hover .appicon,.room-l .room-c:focus-visible .appicon{transform:translateY(-3px) scale(1.1);box-shadow:0 18px 24px -12px var(--shadow)}
+}
+@media (hover: none){.rh-row:active{transform:scale(.985)}}
 .dock-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 4px 18px}
 .dock-h b{font:700 20px/1.15 var(--display);letter-spacing:-.03em}
 .dock-h span{font:500 14px/1.2 var(--sans);color:var(--ink-2)}
@@ -697,6 +738,10 @@ dialog.sheet.on::backdrop{opacity:1}
   html{scroll-behavior:auto}
   .tabbar,.js .tabbar.off{transition:none}
   .wall,.date,.clock,.dock{transform:none!important}
+  .dock-h,.rh-bar,.rh-legend,.rh-run,.rh-stack,.rh-ics>*{translate:none!important}
+  .dock::after{display:none}
+  .rh-row,.rh-row .appicon,.rh-ic,.room-c,.room-c .appicon,.rh-ic::after{transform:none!important;transition:none!important}
+  .rh-row .chev{translate:none!important}
 }
 
 </style>
@@ -802,7 +847,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#hotlap-rh-gs)"><g transform="translate(512 470) scale(.46) translate(-512 -528)"><path d="M285.7 357.5Q285.7 311 332.2 311L388 311Q434.5 311 434.5 357.5L434.5 428.8Q434.5 475.3 481 475.3L543 475.3Q589.5 475.3 589.5 428.8L589.5 357.5Q589.5 311 636 311L691.8 311Q738.3 311 738.3 357.5L738.3 698.5Q738.3 745 691.8 745L636 745Q589.5 745 589.5 698.5L589.5 627.2Q589.5 580.7 543 580.7L481 580.7Q434.5 580.7 434.5 627.2L434.5 698.5Q434.5 745 388 745L332.2 745Q285.7 745 285.7 698.5Z" fill="none" stroke="#fff" stroke-width="68.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="251.6" y="493.9" width="34.1" height="34.1" fill="url(#hotlap-rh-inl)"/><rect x="285.7" y="528" width="34.1" height="34.1" fill="url(#hotlap-rh-inl)"/></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><span class="rh-t"><b>Hotlap</b><span>Lap times from every track</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="rh-sec"><a class="rh-stack" href="#motory" data-go="warm"><span class="rh-k">Early access · 42</span><span class="rh-ics" aria-hidden="true"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+</svg><span class="rh-t"><b>Hotlap</b><span>Lap times from every track</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li></ul></div><div class="rh-sec"><a class="rh-stack" href="#motory" data-go="warm"><span class="rh-k">Early access · 42</span><span class="rh-ics" aria-hidden="true"><span class="rh-ic" data-n="Renewal Notice Desk UK"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="m-renewal-desk-uk-rs-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#F2B8C6"/><stop offset="1" stop-color="#7A1E3A"/></linearGradient>
 <radialGradient id="m-renewal-desk-uk-rs-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -825,7 +870,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#m-renewal-desk-uk-rs-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M14 3.5V7.5h4"/><path d="M9 14l2 2 4-4"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+</svg></span><span class="rh-ic" data-n="Odpadový strážca"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="m-odpady-strazca-rs-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#A3E635"/><stop offset="1" stop-color="#4D7C0F"/></linearGradient>
 <radialGradient id="m-odpady-strazca-rs-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -848,7 +893,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#m-odpady-strazca-rs-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l7-7"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+</svg></span><span class="rh-ic" data-n="EAA Shop Check"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="m-eaa-shop-check-rs-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#FF6B9A"/><stop offset="1" stop-color="#A3135C"/></linearGradient>
 <radialGradient id="m-eaa-shop-check-rs-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -871,7 +916,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#m-eaa-shop-check-rs-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.3"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+</svg></span><span class="rh-ic" data-n="Teplo Kalk Desk CZ"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="m-teplo-kalk-cz-rs-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#E4D9CF"/><stop offset="1" stop-color="#5A4636"/></linearGradient>
 <radialGradient id="m-teplo-kalk-cz-rs-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -894,7 +939,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#m-teplo-kalk-cz-rs-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+</svg></span><span class="rh-ic" data-n="Tarifa Desk PT"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="m-tarifa-desk-pt-rs-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#BCCBFA"/><stop offset="1" stop-color="#1B3A8F"/></linearGradient>
 <radialGradient id="m-tarifa-desk-pt-rs-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -917,7 +962,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#m-tarifa-desk-pt-rs-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+</svg></span><span class="rh-ic" data-n="Accreditation Desk CY"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="m-accred-desk-cy-rs-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#F3C7A6"/><stop offset="1" stop-color="#9A4A1C"/></linearGradient>
 <radialGradient id="m-accred-desk-cy-rs-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -940,7 +985,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <g filter="url(#m-accred-desk-cy-rs-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M14 3.5V7.5h4"/><path d="M9 14l2 2 4-4"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><span class="rh-plus">+36</span></span></a></div><a class="rh-all" href="#motory" data-go="all">All engines<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</svg></span><span class="rh-plus">+36</span></span></a></div><a class="rh-all" href="#motory" data-go="all">All engines<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -2739,14 +2784,19 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 (() => {
   if (reduce || !fine) return;
   const lock = document.querySelector('.lock');
-  let raf = 0;
+  let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
+  const step = () => {   /* the card eases after the pointer like a real panel, then rests */
+    cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+    if (Math.abs(tx - cx) < .0008 && Math.abs(ty - cy) < .0008) { cx = tx; cy = ty; raf = 0; }
+    else raf = requestAnimationFrame(step);
+    lock.style.setProperty('--px', cx.toFixed(4)); lock.style.setProperty('--py', cy.toFixed(4));
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(step); };
   lock.addEventListener('pointermove', e => {
     const r = lock.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => { lock.style.setProperty('--px', x.toFixed(3)); lock.style.setProperty('--py', y.toFixed(3)); });
+    tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; go();
   });
-  lock.addEventListener('pointerleave', () => { lock.style.setProperty('--px', 0); lock.style.setProperty('--py', 0); });
+  lock.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
 })();
 
 /* scroll choreography: staged reveals, depth parallax on scroll (works on touch too), progress line, magnetic CTAs */
@@ -2762,6 +2812,11 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (prog) prog.style.setProperty('--p', (max > 0 ? y / max : 0).toFixed(4));
     if (!reduce) {
       if (y < vh * 1.2) { wall.style.setProperty('--sy', (y * .18).toFixed(1) + 'px'); dock.style.setProperty('--sy', (y * -.22).toFixed(1) + 'px'); }
+      if (!fine && y < vh * 1.6) {   /* phones: the card rises from a slight lean as it scrolls in, its icons fan out */
+        const r = dock.getBoundingClientRect(), p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .55))), q = 1 - Math.pow(1 - p, 3);
+        dock.style.setProperty('--lift-r', ((1 - q) * 14).toFixed(2) + 'deg'); dock.style.setProperty('--lift-y', ((1 - q) * 22).toFixed(1) + 'px');
+        dock.style.setProperty('--lift-s', (.96 + q * .04).toFixed(4)); dock.style.setProperty('--spread', q.toFixed(3));
+      }
       for (const o of depth) {
         const r = o.el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) continue;
@@ -3098,7 +3153,7 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (run.length) h += `<div class="rh-sec"><p class="rh-k">${esc(st('run'))} · ${c.run}</p><ul class="rh-run">${run.slice(0, RUN).map(e =>
       `<li><button class="rh-row" type="button" data-eng="${e.id}" aria-label="${esc(e.name)}, ${esc(st('run'))}">${ico(e.id, 'rh')}<span class="rh-t"><b>${esc(e.name)}</b><span>${esc(e.line || e.tagline)}</span></span>${CHEV}</button></li>`).join('')}</ul></div>`;
     if (warm.length) h += `<div class="rh-sec"><a class="rh-stack" href="#motory" data-go="warm"><span class="rh-k">${esc(st('warm'))} · ${c.warm}</span>`
-      + `<span class="rh-ics" aria-hidden="true">${warm.slice(0, STACK).map(e => ico(e.id, 'rs')).join('')}${warm.length > STACK ? `<span class="rh-plus">+${warm.length - STACK}</span>` : ''}</span></a></div>`;
+      + `<span class="rh-ics" aria-hidden="true">${warm.slice(0, STACK).map(e => `<span class="rh-ic" data-n="${esc(e.name)}">${ico(e.id, 'rs')}</span>`).join('')}${warm.length > STACK ? `<span class="rh-plus">+${warm.length - STACK}</span>` : ''}</span></a></div>`;
     return h + `<a class="rh-all" href="#motory" data-go="all">${esc(T.all)}${ARR}</a>`;
   }
   function card(e){
