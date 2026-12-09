@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-gDMhXfjmHUZ289NHZVTPamwz6wXs2p0XE+pWaBjYsuQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-9Jqke54VEywp32xfSk9HSupspz7aj7ZTRJ0xfk+3kXU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -66,9 +66,9 @@ input::placeholder,textarea::placeholder{color:var(--ink3);opacity:1}
 
 /* ---------- topbar ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px 12px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:.04em}
-.logo .mark{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;flex:none}
-.logo .mark svg{width:15px;height:15px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:.1em}
+.logo .mark{width:26px;height:26px;display:block;flex:none}
+.logo .mark svg{width:100%;height:100%;display:block}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.06em;
       padding:6px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--ink2)}
 .pill b{color:var(--ink);font-family:'JetBrains Mono',monospace}
@@ -411,7 +411,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <div id="app">
   <div class="top">
     <div class="logo">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M13 3 5 14h6l-2 7 9-12h-6l1-6Z"/></svg></span>
+      <span class="mark"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#E51A1A"/><path d="M110 146Q110 116 140 116L176 116Q206 116 206 146L206 192Q206 222 236 222L276 222Q306 222 306 192L306 146Q306 116 336 116L372 116Q402 116 402 146L402 366Q402 396 372 396L336 396Q306 396 306 366L306 320Q306 290 276 290L236 290Q206 290 206 320L206 366Q206 396 176 396L140 396Q110 396 110 366Z" fill="none" stroke="#F5F6F7" stroke-width="44" stroke-linejoin="round"/><rect x="88" y="234" width="22" height="22" fill="#09090B"/><rect x="110" y="256" width="22" height="22" fill="#09090B"/></svg></span>
       HOTLAP
     </div>
     <div class="pill" id="streakChip">séria <b>0</b></div>
@@ -4635,7 +4635,7 @@ const ACT={
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261207-4d209a41';
+const APP_VER='20261209-e0261241';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }

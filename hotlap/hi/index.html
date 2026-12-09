@@ -82,9 +82,9 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 
 <style>
   .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem clamp(1rem, 4vw, 2.5rem); background: linear-gradient(var(--bg) 40%, rgba(9,9,11,0)); }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
-  .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--redfill); display: grid; place-items: center; flex: none; }
-  .mark svg { width: 16px; height: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .1em; color: var(--ink); text-decoration: none; }
+  .mark { width: 28px; height: 28px; display: block; flex: none; }
+  .mark svg { width: 100%; height: 100%; display: block; }
   .nav__links { display: flex; align-items: center; gap: 1.5rem; font-size: .9rem; }
   .nav__links a:not(.btn) { color: var(--ink2); text-decoration: none; }
   .nav__links a:not(.btn):hover { color: var(--ink); }
@@ -108,8 +108,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     .nav { padding: .7rem .75rem; gap: .5rem; }
     .nav__links { gap: .5rem; }
     .nav .brand { font-size: 16px; gap: 8px; }
-    .nav .mark { width: 24px; height: 24px; border-radius: 7px; }
-    .nav .mark svg { width: 14px; height: 14px; }
+    .nav .mark { width: 24px; height: 24px; }
+    
     .lang summary { padding: .3rem .55rem; }
     .lang summary .chev { display: none; }
     .nav .btn { padding: .45rem .75rem; font-size: .8rem; min-height: 36px; }
@@ -117,7 +117,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </style>
 <header class="nav">
   <a class="brand" href="#top" aria-label="Hotlap, ऊपर जाएँ">
-    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M13 3 5 14h6l-2 7 9-12h-6l1-6Z"/></svg></span>HOTLAP
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#E51A1A"/><path d="M110 146Q110 116 140 116L176 116Q206 116 206 146L206 192Q206 222 236 222L276 222Q306 222 306 192L306 146Q306 116 336 116L372 116Q402 116 402 146L402 366Q402 396 372 396L336 396Q306 396 306 366L306 320Q306 290 276 290L236 290Q206 290 206 320L206 366Q206 396 176 396L140 396Q110 396 110 366Z" fill="none" stroke="#F5F6F7" stroke-width="44" stroke-linejoin="round"/><rect x="88" y="234" width="22" height="22" fill="#09090B"/><rect x="110" y="256" width="22" height="22" fill="#09090B"/></svg></span>HOTLAP
   </a>
   <nav class="nav__links" aria-label="मुख्य नेविगेशन">
     <a href="#how">यह कैसे काम करता है</a><a href="#xp">XP और स्तर</a><a href="#duels">टीमें और मुकाबले</a><a href="#plans">कीमत</a><a href="#tracks">ट्रैक के लिए</a>
@@ -572,7 +572,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </main>
 
 <footer>
-  <div class="top"><span><span class="brand" style="font-size:16px;margin-bottom:8px"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M13 3 5 14h6l-2 7 9-12h-6l1-6Z"/></svg></span>HOTLAP</span><br /><span>Projekt Argo · स्लोवाकिया</span></span><span><span>ट्रैक: हमें बताइए आपके पास कौन-सी टाइमिंग प्रणाली है।</span> · <a href="https://projektargo.com">projektargo.com</a></span></div>
+  <div class="top"><span><span class="brand" style="font-size:16px;margin-bottom:8px"><span class="mark" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#E51A1A"/><path d="M110 146Q110 116 140 116L176 116Q206 116 206 146L206 192Q206 222 236 222L276 222Q306 222 306 192L306 146Q306 116 336 116L372 116Q402 116 402 146L402 366Q402 396 372 396L336 396Q306 396 306 366L306 320Q306 290 276 290L236 290Q206 290 206 320L206 366Q206 396 176 396L140 396Q110 396 110 366Z" fill="none" stroke="#F5F6F7" stroke-width="44" stroke-linejoin="round"/><rect x="88" y="234" width="22" height="22" fill="#09090B"/><rect x="110" y="256" width="22" height="22" fill="#09090B"/></svg></span>HOTLAP</span><br /><span>Projekt Argo · स्लोवाकिया</span></span><span><span>ट्रैक: हमें बताइए आपके पास कौन-सी टाइमिंग प्रणाली है।</span> · <a href="https://projektargo.com">projektargo.com</a></span></div>
   <nav class="langs" aria-label="अन्य भाषाएँ"><a href="https://projektargo.com/hotlap/" hreflang="en" lang="en">English</a><a href="https://projektargo.com/hotlap/sk/" hreflang="sk" lang="sk">Slovensky</a><a href="https://projektargo.com/hotlap/de/" hreflang="de" lang="de">Deutsch</a><a href="https://projektargo.com/hotlap/fr/" hreflang="fr" lang="fr">Français</a><a href="https://projektargo.com/hotlap/es/" hreflang="es" lang="es">Español</a><a href="https://projektargo.com/hotlap/it/" hreflang="it" lang="it">Italiano</a><a href="https://projektargo.com/hotlap/pl/" hreflang="pl" lang="pl">Polski</a><a href="https://projektargo.com/hotlap/el/" hreflang="el" lang="el">Ελληνικά</a><a href="https://projektargo.com/hotlap/ru/" hreflang="ru" lang="ru">Русский</a><a href="https://projektargo.com/hotlap/ar/" hreflang="ar" lang="ar">العربية</a><a href="https://projektargo.com/hotlap/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
 </footer>
 
