@@ -1,7 +1,7 @@
 /* Hotlap service worker: appka na plochu, offline otvorenie, nova verzia a upozornenia (push).
    Cez kes ide len stranka appky a jej subory z vlastnej domeny. Ine domeny (Firestore, prihlasenie, pisma,
    meranie, server upozorneni) a vsetko okrem GET prehliadac posiela rovno, bez service workera. */
-const VER = 'hotlap-20261209-36c44823';
+const VER = 'hotlap-20261210-2c0cb250';
 const SCOPE = new URL('./', self.location).pathname;            // /hotlap/app/
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge-96.png'];
 const NAV_WAIT = 4000;
