@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-VRILInHGg/ggRrm0x3pn0cUD4Pfq9NFgdnvAMqiXWgQ=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA=' 'sha256-Q7tWoqrFb1Jp/NQeCcAR8D8znjjEfUsYR7nkRJpoQk8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argo UX Audit · Sken prístupnosti a UX e-shopu s opravou v kóde</title>
+<meta name="description" content="Argo UX Audit Engine rozloží stránku e-shopu na vrstvy, nájde chyby prístupnosti podľa WCAG 2.1 AA a ku každej pridá opravu v kóde. Quick Check zdarma do 2 pracovných dní.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/ux-audit-sk/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/ux-audit/">
+<link rel="alternate" hreflang="sk" href="https://projektargo.com/ux-audit-sk/">
+<link rel="alternate" hreflang="cs" href="https://projektargo.com/ux-audit-cs/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/ux-audit/">
+<meta property="og:title" content="Argo UX Audit · Vidíme web vrstvu po vrstve">
+<meta property="og:description" content="Argo UX Audit Engine rozloží stránku e-shopu na vrstvy, nájde chyby prístupnosti podľa WCAG 2.1 AA a ku každej pridá opravu v kóde. Quick Check zdarma do 2 pracovných dní.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="Argo UX Audit · Vidíme web vrstvu po vrstve">
+<meta property="og:url" content="https://projektargo.com/ux-audit-sk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDEBE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Argo UX Audit","url":"https://projektargo.com/ux-audit-sk/","serviceType":"Sken prístupnosti a UX e-shopov podľa WCAG 2.1 AA","description":"Argo UX Audit Engine rozloží stránku e-shopu na vrstvy, nájde chyby prístupnosti podľa WCAG 2.1 AA a ku každej pridá opravu v kóde. Quick Check zdarma do 2 pracovných dní.","inLanguage":"sk","areaServed":["SK","CZ"],"provider":{"@type":"Person","name":"Štefan Toporcer","url":"https://projektargo.com/"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Quick Check"},{"@type":"Offer","price":"290","priceCurrency":"EUR","name":"EAA audit"}]}</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Concept: X-ray of a web page – a 60s technical drawing on paper; scroll explodes one product page into four layers (what people see, HTML, what a screen reader says, keyboard path), an orange scanner plane passes through them, each layer gets a numbered defect, then they fold back fixed. */
+:root{--paper:#EDEBE4;--paper-2:#E4E1D8;--sheet:#F7F5EF;--ink:#14171C;--ink-2:#1E222A;--mute:#4B525C;--line:#9AA3AE;--rule:#C9C6BD;--or:#FF5A1F;--or-t:#A33500;--nav-h:60px;
+--f-d:"Archivo",system-ui,sans-serif;--f-t:"IBM Plex Sans",system-ui,sans-serif;--f-m:"IBM Plex Mono",ui-monospace,monospace;--e-out:cubic-bezier(0.16,1,0.3,1);--e-pop:cubic-bezier(0.34,1.56,0.64,1);--max:1240px}
+html,body{background:var(--paper);color:var(--ink);margin:0;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--f-t);font-size:17px;line-height:1.55;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;z-index:60}
+.skip:focus{left:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{scroll-margin-top:calc(var(--nav-h) + 12px)}
+.mono{font-family:var(--f-m);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.disp{font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;letter-spacing:-0.035em}
+.grid-bg{background-image:linear-gradient(rgba(20,23,28,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,23,28,.055) 1px,transparent 1px);background-size:24px 24px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.nav .wrap{height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:16px;letter-spacing:-0.02em;white-space:nowrap;direction:ltr}
+.brand svg{width:28px;height:28px;flex:none}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+.links a:hover{color:var(--ink);text-decoration:underline}
+.langs{display:flex;gap:2px;font-family:var(--f-m);font-size:12px}
+.langs a,.langs span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;border-radius:3px;color:var(--mute);text-decoration:none}
+.langs span{min-height:30px;min-width:30px;align-self:center}
+.langs-m{display:none}
+.langs span{color:var(--paper);background:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:var(--ink);text-decoration:none;font-family:var(--f-d);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;border-radius:999px;padding:15px 26px;font-size:16px;border:1.5px solid var(--ink);transition:transform .2s var(--e-out),box-shadow .2s var(--e-out)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.sm{padding:0 16px;min-height:44px;font-size:14px;white-space:nowrap}
+.btn.ghost{background:transparent}
+.btn .arr{font-family:var(--f-m)}
+/* hero */
+.hero{padding:56px 0 80px;border-bottom:1.5px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--or);border:1.5px solid var(--ink)}
+h1{font-size:clamp(40px,5.6vw,82px);line-height:.95;margin:20px 0 24px}
+.lead{font-size:19px;max-width:620px;margin:0 0 30px;color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.textlink{font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0;border-top:1.5px solid var(--ink);max-width:640px}
+.specs div{padding:14px 14px 0 0;border-right:1px solid var(--rule)}
+.specs div+div{padding-left:14px}.specs div:last-child{border-right:0}
+.specs dt{font-family:var(--f-m);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.specs dd{margin:4px 0 0}
+.specs .amt{display:block;font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:26px;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.specs small{display:block;color:var(--mute);font-size:13.5px}
+.vat{font-family:var(--f-m);font-size:11.5px;color:var(--mute);margin:10px 0 0}
+p.mono,.vat,.formula{width:fit-content;max-width:100%}
+.why-price{color:var(--mute);font-size:16px;max-width:38em;margin:6px 0 0}
+.hero-art{position:relative;height:440px;perspective:1400px}
+.mini{position:absolute;left:50%;top:50%;width:260px;height:340px;margin:-170px 0 0 -130px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-38deg)}
+.mini i{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:4px;background:var(--sheet)}
+.mini i:nth-child(1){transform:translateZ(0)}
+.mini i:nth-child(2){transform:translateZ(34px);background:var(--ink)}
+.mini i:nth-child(3){transform:translateZ(68px)}
+.mini i:nth-child(4){transform:translateZ(102px);background:transparent;border-style:dashed}
+.mini i::after{content:attr(data-n);position:absolute;right:10px;top:8px;font-family:var(--f-m);font-style:normal;font-size:12px;color:var(--mute)}
+.mini i:nth-child(2)::after{color:var(--paper)}
+.mini b{position:absolute;left:18px;right:18px;height:10px;border-radius:2px;background:var(--paper-2)}
+.mini i:nth-child(2) b{background:#3A404C}
+.mini b.o{background:var(--or)}.mini .b1{top:38px;height:120px}.mini .b2{top:176px;right:120px}.mini .b3{top:204px;right:60px}
+/* stage */
+.stage{position:relative;height:460vh;height:460svh;border-bottom:1.5px solid var(--ink)}
+.pin{position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));display:flex;align-items:center;overflow:hidden}
+.pin .wrap{width:100%;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px;align-items:center}
+.stage h2,.sec h2{font-size:clamp(30px,3.6vw,52px);line-height:1;margin:12px 0 22px}
+.beats{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:b}
+.beats li{counter-increment:b;border-top:1px solid var(--rule);padding:12px 0 10px 46px;position:relative}
+.beats li::before{content:"0" counter(b);position:absolute;left:0;top:13px;font-family:var(--f-m);font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.beats h3{font-family:var(--f-d);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:18px;margin:0;letter-spacing:-0.01em}
+.beats p{margin:4px 0 0;color:var(--mute);font-size:16px;max-width:38em}
+.js .beats li{opacity:.42;transition:opacity .3s var(--e-out)}
+.js .beats li.on{opacity:1}
+.js .beats li.on::before{color:var(--ink);background:var(--or);padding:1px 4px;left:-4px;top:12px}
+.readout{display:flex;gap:22px;margin:18px 0 0;padding-top:14px;border-top:1.5px solid var(--ink)}
+.readout span{font-family:var(--f-m);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.readout b{display:block;font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.scene{position:relative;height:min(78vh,700px);perspective:1800px;pointer-events:none}
+.iso{position:absolute;left:50%;top:62%;width:300px;height:400px;margin:-200px 0 0 -150px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-38deg)}
+.plane{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.plane[data-i="1"]{transform:translateZ(80px)}.plane[data-i="2"]{transform:translateZ(160px)}.plane[data-i="3"]{transform:translateZ(240px)}
+.pl{display:block;width:100%;height:100%;overflow:visible}
+.tag{position:absolute;right:0;bottom:-32px;font-family:var(--f-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--ink);background:var(--paper);padding:2px 6px;border:1px solid var(--ink)}
+.beam{position:absolute;inset:-14px;border:2px solid var(--or);background:rgba(255,90,31,.10);border-radius:6px;opacity:0;will-change:transform,opacity}
+.beam::after{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;background:var(--or)}
+.sh{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5}
+.sh-ink{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.sh-wire{fill:rgba(237,235,228,.55);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5}
+.sh-bar{fill:var(--paper-2)}.sh-img{fill:var(--paper-2)}.sh-btn{fill:var(--ink)}.sh-field{fill:#fff;stroke:#8A8F98;stroke-width:1.2}
+.shade{fill:var(--or);stroke:var(--ink);stroke-width:2}
+.tx{font-family:var(--f-t);fill:var(--ink)}
+.tb{font-weight:600;font-size:14px}.th{font-family:var(--f-d);font-stretch:112%;font-weight:700;font-size:18px}.tp{font-weight:600;font-size:18px}.tm{font-size:13px;fill:var(--mute)}.ts{font-size:13.5px}
+.cd{font-family:var(--f-m);font-size:11px;fill:#D7DAE0}
+.cd-m{fill:#8E95A1;font-size:10.5px;letter-spacing:.1em}.cd-d{fill:var(--mute);font-size:10.5px;letter-spacing:.1em}
+.cd-ok{fill:#FFB08F}
+.spk{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.wire rect{fill:none;stroke:#8A8F98;stroke-width:1.2;stroke-dasharray:3 4}
+.route{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round}
+.stop circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}.stop text{font-family:var(--f-m);font-size:11px;text-anchor:middle;fill:var(--ink)}
+.ring{fill:none;stroke:var(--ink);stroke-width:3.5}
+.mk-dot{fill:var(--or);stroke:var(--ink);stroke-width:1.5;transition:fill .3s}
+.mk-n{font-family:var(--f-m);font-size:11px;font-weight:500;text-anchor:middle;fill:var(--ink)}
+.mk-ok{fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mk-l{font-family:var(--f-m);font-size:11px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.plane[data-i="1"] .mk-l{stroke:var(--ink);fill:#FFB08F}
+.good-only,.mk-good{display:none}
+.plane.fixed .good-only,.plane.fixed .mk-good{display:inline}
+.plane.fixed .bad-only,.plane.fixed .mk-bad{display:none}
+.plane.fixed .mk-dot{fill:var(--ink);stroke:var(--paper)}
+.js .mk{opacity:0;transition:opacity .25s}
+.js .plane.hit .mk{opacity:1}
+/* sections */
+.sec{padding:104px 0;border-bottom:1.5px solid var(--ink)}
+.sec .sub{color:var(--mute);margin:-8px 0 40px;max-width:640px}
+.head{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:24px;align-items:end;margin-bottom:8px}
+.steps{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:80px minmax(0,.7fr) minmax(0,1.3fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.steps li::before{content:"0" counter(s);font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:28px;letter-spacing:-0.03em}
+.steps h3{font-family:var(--f-d);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:19px;margin:0}
+.steps p{margin:0;color:var(--ink);max-width:38em}
+.formula{margin:14px 0 0;padding:14px 16px;border:1.5px solid var(--ink);background:var(--sheet);font-family:var(--f-m);font-size:14px;border-radius:3px}
+.formula small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.dark{background:var(--ink);color:var(--paper);border-bottom:1.5px solid var(--ink)}
+.dark h2{color:var(--paper)}.dark .sub{color:#B9BEC7}
+.dark a{color:var(--paper)}
+.proof{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--paper)}
+.proof li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr) minmax(0,.5fr);gap:28px;padding:22px 0;border-bottom:1px solid #3A404C;align-items:baseline}
+.proof .n{font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(30px,3.4vw,46px);letter-spacing:-0.035em;line-height:1;color:var(--or);font-variant-numeric:tabular-nums}
+.proof p{margin:0;color:#E3E1DA;max-width:38em}
+.proof .src a{display:inline-flex;align-items:center;min-height:44px}
+.proof .src{font-family:var(--f-m);font-size:12px;color:#B9BEC7}
+.plans{border-top:1.5px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(max-content,.55fr) minmax(0,1.6fr) minmax(0,.7fr);gap:24px;padding:24px 0 24px 18px;border-bottom:1px solid var(--rule);align-items:center;position:relative}
+.plan:first-child::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;background:var(--or)}
+.plan h3{font-family:var(--f-d);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:20px;margin:0}
+.plan .amt{white-space:nowrap;font-family:var(--f-d);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:30px;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.plan .amt small{display:block;font-family:var(--f-m);font-size:11.5px;font-weight:400;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.plan p{margin:0;max-width:38em}
+.plan .btn{justify-self:end}
+.note{color:var(--mute);font-size:16px;margin:18px 0 0;max-width:38em}
+.agency{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.tagline{display:inline-block;font-family:var(--f-m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);padding:3px 8px;border-radius:3px;background:var(--or)}
+.agency .lead{margin-bottom:26px}
+.ticks{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.ticks li{padding:14px 0 14px 34px;border-bottom:1px solid var(--rule);position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:22px;width:14px;height:8px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg)}
+.limits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.limits li{padding:18px 24px 18px 36px;border-bottom:1px solid var(--rule);position:relative}
+.limits li:nth-child(odd){border-right:1px solid var(--rule)}
+.limits li::before{content:"×";position:absolute;left:6px;top:13px;font-family:var(--f-m);font-size:20px;color:var(--or-t)}
+details{border-bottom:1px solid var(--rule);padding:10px 0}
+details:first-of-type{border-top:1.5px solid var(--ink)}
+summary{min-height:44px;align-items:center;cursor:pointer;font-family:var(--f-d);font-stretch:112%;font-variation-settings:"wdth" 112;font-size:19px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-m);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin:4px 0 8px;max-width:38em}
+.priv p{max-width:38em;margin:0 0 12px;font-size:16px;color:var(--mute)}
+.priv a{padding:12px 0}
+.priv p b{color:var(--ink)}
+footer{padding:64px 0 96px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+footer p{margin:0;font-size:16px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.reveal{transition:opacity .7s var(--e-out),transform .7s var(--e-out)}
+.js .reveal.pre{opacity:0;transform:translateY(18px)}
+@media (max-width:1060px){.links{display:none}}
+@media (max-width:900px){
+ .hero{padding:32px 0 56px}
+ .hero .wrap,.agency,.head{grid-template-columns:minmax(0,1fr);gap:28px}
+ .hero-art{height:300px;order:-1;margin:-8px 0 -24px}
+ .mini{transform:rotateX(56deg) rotateZ(-38deg) scale(.78)}
+ .pin .wrap{grid-template-columns:minmax(0,1fr);gap:0;align-content:start;padding-top:14px}
+ .stage h2{font-size:26px;margin:6px 0 10px}
+ .js .beats li:not(.on){display:none}
+ .beats li{padding:8px 0 6px 40px}
+ .readout{margin-top:8px;padding-top:8px}.readout b{font-size:22px}
+ .scene{height:52vh;height:52svh}
+ .iso{transform:rotateX(56deg) rotateZ(-38deg) scale(.6);top:58%}
+ .steps li{grid-template-columns:52px minmax(0,1fr);gap:8px 14px}.steps li p,.steps li .formula{grid-column:2}
+ .steps li::before{font-size:22px;grid-row:span 2}
+ .proof li{grid-template-columns:minmax(0,1fr);gap:6px}
+ .plan{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}.plan p{grid-column:1/-1}.plan .btn{justify-self:start;grid-column:1/-1}
+ .limits{grid-template-columns:minmax(0,1fr)}.limits li:nth-child(odd){border-right:0}
+ .sec{padding:72px 0}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ .nav .wrap{gap:10px}
+ .brand span{display:none}
+ .btn.sm{padding:0 14px;font-size:13px;margin-left:auto}
+ .brand{min-width:44px;justify-content:center}
+ .nav .langs{display:none}
+ .langs-m{display:flex;justify-content:flex-end;gap:4px;margin:-24px 0 0}
+ .langs-m a{min-width:44px}
+ h1{font-size:clamp(34px,10.4vw,46px)}
+ .lead{font-size:17px}
+ .specs{grid-template-columns:minmax(0,1fr)}.specs div,.specs div+div{padding:10px 0;border-right:0;border-bottom:1px solid var(--rule)}
+ .iso{transform:rotateX(56deg) rotateZ(-38deg) scale(.5)}
+ .hero-art{display:none}
+ .specs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}.specs div{padding:10px 8px 0 0}.specs div+div{padding-left:8px}.specs .amt{font-size:19px}.specs small{font-size:12px;line-height:1.35}.specs dt{font-size:10px;letter-spacing:.08em}
+}
+@media (max-width:360px){.ctas .btn{font-size:15px;padding-left:16px;padding-right:16px;gap:8px}}
+@media (max-height:520px) and (orientation:landscape){.stage{height:auto}.pin{position:static;height:auto;padding:40px 0}.scene{height:420px}.js .beats li:not(.on){display:block}.js .beats li{opacity:1}}
+@media (prefers-reduced-motion:reduce){.reveal,.beats li,.mk,.mk-dot,.btn{transition:none}.js .reveal.pre{opacity:1;transform:none}}
+html:not(.js) .stage{height:auto}html:not(.js) .pin{position:static;height:auto;padding:64px 0}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top" aria-label="Argo UX Audit"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 26 9 14 15 2 9Z" fill="#FF5A1F" stroke="#14171C" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.5 13.6 14 18.3l9.5-4.7M4.5 18.4 14 23.1l9.5-4.7" fill="none" stroke="#14171C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Argo UX Audit</span></a>
+<nav class="links" aria-label="Menu"><a href="#xray">Ako to funguje</a><a href="#why">Prečo to funguje</a><a href="#shops">Pre e-shopy</a><a href="#agencies">Pre agentúry</a></nav>
+<div class="langs"><a href="https://projektargo.com/ux-audit/" hreflang="en" lang="en" title="English version">EN</a><span lang="sk" aria-current="true">SK</span><a href="https://projektargo.com/ux-audit-cs/" hreflang="cs" lang="cs" title="Česká verze">CZ</a></div>
+<a class="btn sm" href="https://tally.so/r/WJNZeL?ref=uxa-nav">Quick Check zdarma</a>
+</div></header>
+<main id="main">
+<section class="hero grid-bg" id="top" aria-labelledby="h1"><div class="wrap">
+<div class="hero-copy">
+<div class="langs langs-m"><a href="https://projektargo.com/ux-audit/" hreflang="en" lang="en" title="English version">EN</a><span lang="sk" aria-current="true">SK</span><a href="https://projektargo.com/ux-audit-cs/" hreflang="cs" lang="cs" title="Česká verze">CZ</a></div>
+<p class="eyebrow mono">Argo UX Audit Engine · prístupnosť a UX</p>
+<h1 class="disp" id="h1">Vidíme váš e&#8209;shop vrstvu po&nbsp;vrstve.</h1>
+<p class="lead">Sken prejde stránku tak, ako ju vidí zákazník, čítačka obrazovky aj klávesnica. Ku každej chybe dostanete úryvok kódu a opravu. Pre e-shopy, na ktoré sa od 28. 6. 2025 vzťahuje zákon o prístupnosti, a pre agentúry, ktoré ich robia.</p>
+<div class="ctas"><a class="btn" href="https://tally.so/r/WJNZeL?ref=uxa-hero">Získať Quick Check zdarma <span class="arr" aria-hidden="true">→</span></a><a class="textlink" href="#xray">Pozrieť, ako to funguje</a></div>
+<dl class="specs"><div><dt>Quick Check</dt><dd><span class="amt">0 €</span><small>2 pracovné dni</small></dd></div><div><dt>EAA audit</dt><dd><span class="amt">290 €</span><small>5 šablón, ručná kontrola</small></dd></div><div><dt>Strážca</dt><dd><span class="amt">25 €/mes.</span><small>mesačný sken</small></dd></div></dl>
+<p class="vat">ceny bez DPH</p>
+<p class="why-price">Prvý rok plného auditu so Strážcom stojí 590 €, teda menej ako 3 % najvyššej pokuty SOI 20 000 € za neprijatie nápravných opatrení (§ 10 zákona č. 351/2022 Z. z.).</p>
+</div>
+<div class="hero-art" aria-hidden="true"><div class="mini"><i data-n="01"><b class="b1"></b><b class="b2 o"></b><b class="b3"></b></i><i data-n="02"><b class="b1"></b><b class="b2"></b><b class="b3"></b></i><i data-n="03"><b class="b1"></b><b class="b2"></b><b class="b3"></b></i><i data-n="04"></i></div></div>
+</div></section>
+
+<section class="stage grid-bg" id="xray" aria-labelledby="xray-h"><div class="pin"><div class="wrap">
+<div class="stage-copy">
+<p class="eyebrow mono">Röntgen stránky</p>
+<h2 class="disp" id="xray-h">Jedna stránka, štyri vrstvy, štyri dôkazy.</h2>
+<ol class="beats"><li class="on"><h3>Rozložíme stránku</h3><p>Produktová stránka sa rozdelí na to, čo vidí človek, HTML kód, čo počuje čítačka obrazovky a cestu klávesnicou.</p></li><li><h3>Prejdeme ju skenerom</h3><p>Pravidlá axe-core pre WCAG 2.1 AA bežia v skutočnom prehliadači Chrome v mobilnom zobrazení 375 px.</p></li><li><h3>Každý nález má dôkaz</h3><p>Selektor prvku, úryvok kódu a kritérium WCAG. Bez dôkazu nález neuvedieme.</p></li><li><h3>Opravíme a overíme</h3><p>Ku každej chybe pripravíme opravený kód a pravidlo spustíme znova. Prejde až overená oprava.</p></li></ol>
+<p class="readout"><span>Vrstvy<b>4</b></span><span>Nálezy<b data-r="found">4</b></span><span>Opravené<b data-r="fixed">0</b></span></p>
+</div>
+<div class="scene" aria-hidden="true"><div class="iso">
+<div class="plane" data-i="0"><svg viewBox="0 0 300 400" class="pl"><rect class="sh" x="1" y="1" width="298" height="398" rx="4"/>
+<rect class="sh-bar" x="1" y="1" width="298" height="34" rx="4"/><text class="tx tb" x="16" y="23">Obchod</text><g transform="translate(266 9)" fill="none" stroke="#14171C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 2h3l2.2 9.5h9.3L18 5H5.2"/><circle cx="8" cy="15.5" r="1.4"/><circle cx="14.5" cy="15.5" r="1.4"/></g>
+<rect class="sh-img" x="16" y="48" width="268" height="168" rx="3"/>
+<g class="lamp" fill="none" stroke="#14171C" stroke-width="2.2" stroke-linecap="round"><ellipse cx="128" cy="200" rx="34" ry="6"/><path d="M128 194 L150 130 L206 104"/><circle cx="150" cy="130" r="3.2" fill="#14171C"/></g><path class="shade" d="M196 92 L232 84 L246 120 L200 128 Z"/>
+<text class="tx th" x="16" y="244">Stolová lampa Oblúk</text>
+<text class="tx tp bad-only" x="16" y="272" fill="#B5B1A6">49 €</text><text class="tx tp good-only" x="16" y="272">49 €</text>
+<rect class="sh-btn" x="16" y="290" width="64" height="40" rx="20"/><g transform="translate(39 301)" fill="none" stroke="#EDEBE4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 2h3l2.2 9.5h9.3L18 5H5.2"/><circle cx="8" cy="15.5" r="1.4"/><circle cx="14.5" cy="15.5" r="1.4"/></g>
+<rect class="sh-field" x="16" y="346" width="268" height="36" rx="3"/><text class="tx tm" x="28" y="369">E-mail</text>
+<g class="mk"><circle class="mk-dot" cx="92" cy="267" r="10"/><text class="mk-n mk-bad" x="92" y="271">1</text><path class="mk-ok mk-good" d="M87.5 267l3 3.2 6-6.4"/><text class="mk-l mk-bad" x="108" y="271" text-anchor="start">kontrast 2,0 : 1</text><text class="mk-l mk-good" x="108" y="271" text-anchor="start">kontrast 16,5 : 1</text></g></svg><span class="tag">01 · Čo vidí človek</span></div>
+<div class="plane" data-i="1"><svg viewBox="0 0 300 400" class="pl"><rect class="sh-ink" x="1" y="1" width="298" height="398" rx="4"/>
+<text class="cd cd-m" x="18" y="30">index.html</text>
+<text class="cd " x="18" y="64">&lt;a href=&quot;/&quot;&gt;Obchod&lt;/a&gt;</text>
+<text class="cd " x="18" y="96">&lt;h1&gt;Stolová lampa Oblúk&lt;/h1&gt;</text>
+<text class="cd " x="18" y="128">&lt;p class=&quot;cena&quot;&gt;49 €&lt;/p&gt;</text>
+<text class="cd bad-only" x="18" y="160">&lt;button&gt;</text><text class="cd good-only cd-ok" x="18" y="160">&lt;button aria-label=&quot;Do košíka&quot;&gt;</text>
+<text class="cd " x="18" y="178">  &lt;svg&gt;…&lt;/svg&gt;</text><text class="cd " x="18" y="196">&lt;/button&gt;</text>
+<text class="cd bad-only" x="18" y="236">&lt;img src=&quot;lampa.webp&quot;&gt;</text><text class="cd good-only cd-ok" x="18" y="236">&lt;img src=&quot;lampa.webp&quot;</text><text class="cd good-only cd-ok" x="18" y="254">     alt=&quot;Stolová lampa Oblúk&quot;&gt;</text>
+<text class="cd " x="18" y="296">&lt;label for=&quot;e&quot;&gt;E-mail&lt;/label&gt;</text><text class="cd " x="18" y="314">&lt;input type=&quot;email&quot; id=&quot;e&quot;&gt;</text>
+<g class="mk"><circle class="mk-dot" cx="182" cy="232" r="10"/><text class="mk-n mk-bad" x="182" y="236">2</text><path class="mk-ok mk-good" d="M177.5 232l3 3.2 6-6.4"/><text class="mk-l mk-bad" x="198" y="236" text-anchor="start">chýba alt</text><text class="mk-l mk-good" x="198" y="236" text-anchor="start">alt doplnený</text></g></svg><span class="tag">02 · HTML kód</span></div>
+<div class="plane" data-i="2"><svg viewBox="0 0 300 400" class="pl"><rect class="sh" x="1" y="1" width="298" height="398" rx="4"/>
+<text class="cd cd-d" x="18" y="30">NVDA</text>
+<g class=""><path class="spk" d="M18 59h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="68">Obchod, odkaz</text></g>
+<g class="bad-only"><path class="spk" d="M18 95h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="104">obrázok, bez popisu</text></g><g class="good-only"><path class="spk" d="M18 95h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="104">Stolová lampa Oblúk, obrázok</text></g>
+<g class=""><path class="spk" d="M18 131h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="140">Stolová lampa Oblúk, nadpis 1</text></g>
+<g class=""><path class="spk" d="M18 167h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="176">49 €</text></g>
+<g class="bad-only"><path class="spk" d="M18 203h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="212">tlačidlo</text></g><g class="good-only"><path class="spk" d="M18 203h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="212">Do košíka, tlačidlo</text></g>
+<g class=""><path class="spk" d="M18 239h4l5-4v14l-5-4h-4z"/><text class="tx ts" x="36" y="248">E-mail, pole na úpravu</text></g>
+<g class="mk"><circle class="mk-dot" cx="-2" cy="207" r="10"/><text class="mk-n mk-bad" x="-2" y="211">3</text><path class="mk-ok mk-good" d="M-6.5 207l3 3.2 6-6.4"/><text class="mk-l mk-bad" x="36" y="230" text-anchor="start">tlačidlo bez názvu</text><text class="mk-l mk-good" x="36" y="230" text-anchor="start">názov doplnený</text></g></svg><span class="tag">03 · Čo počuje čítačka</span></div>
+<div class="plane" data-i="3"><svg viewBox="0 0 300 400" class="pl"><rect class="sh-wire" x="1" y="1" width="298" height="398" rx="4"/>
+<g class="wire"><rect x="16" y="10" width="60" height="18" rx="2"/><rect x="262" y="8" width="24" height="22" rx="2"/><rect x="16" y="48" width="268" height="168" rx="3"/><rect x="16" y="230" width="190" height="20" rx="2"/><rect x="16" y="290" width="64" height="40" rx="20"/><rect x="16" y="346" width="268" height="36" rx="3"/></g>
+<path class="route" d="M46 19 C150 -6 250 -6 274 19 C300 120 120 230 48 310 C40 340 120 330 150 364"/>
+<rect class="ring good-only" x="9" y="283" width="78" height="54" rx="27"/>
+<g class="stop"><circle cx="46" cy="19" r="11"/><text x="46" y="23">1</text></g><g class="stop"><circle cx="274" cy="19" r="11"/><text x="274" y="23">2</text></g><g class="stop"><circle cx="48" cy="310" r="11"/><text x="48" y="314">3</text></g><g class="stop"><circle cx="150" cy="364" r="11"/><text x="150" y="368">4</text></g>
+<g class="mk"><circle class="mk-dot" cx="120" cy="300" r="10"/><text class="mk-n mk-bad" x="120" y="304">4</text><path class="mk-ok mk-good" d="M115.5 300l3 3.2 6-6.4"/><text class="mk-l mk-bad" x="136" y="304" text-anchor="start">fokus neviditeľný</text><text class="mk-l mk-good" x="136" y="304" text-anchor="start">fokus viditeľný</text></g></svg><span class="tag">04 · Cesta klávesnicou</span></div>
+<div class="beam"></div>
+</div></div>
+</div></div></section>
+
+<section class="sec" id="process" aria-labelledby="process-h"><div class="wrap">
+<div class="head reveal"><div><p class="eyebrow mono">Ako to funguje</p><h2 class="disp" id="process-h">Od adresy po opravu</h2></div><p class="sub">Päť krokov, rovnaký postup pri každom e-shope.</p></div>
+<ol class="steps reveal"><li><h3>Pošlete adresu</h3><div><p>Formulár na 2 minúty: adresa e-shopu, krajina, počet zamestnancov, platforma.</p></div></li><li><h3>Sken v prehliadači</h3><div><p>Playwright otvorí úvodnú a produktovú stránku v mobilnom zobrazení, zavrie cookie lištu a spustí pravidlá axe-core. Jedna požiadavka za sekundu, žiadna objednávka, žiadne prihlásenie.</p></div></li><li><h3>Poradie podľa dopadu na nákup</h3><div><p>Chyba v pokladni váži viac ako chyba na úvodnej stránke:</p><p class="formula">P = vplyv × váha šablóny × (1 + log<sub>10</sub> výskytov) × istota<small>vplyv: kritická 4 … nízka 1 · váha: pokladňa 1,0 … úvod 0,5 · istota: automat 1,0 … odhad 0,5</small></p></div></li><li><h3>Oprava v kóde</h3><div><p>Ku každej z 5 najzávažnejších chýb úryvok z vášho webu a opravený kód. Chyby šablóny platformy (Shoptet, Shopify, Upgates) označíme na nahlásenie platforme.</p></div></li><li><h3>Výsledok e-mailom</h3><div><p>Quick Check do 2 pracovných dní, v slovenčine, češtine alebo angličtine.</p></div></li></ol>
+</div></section>
+
+<section class="sec dark" id="why" aria-labelledby="why-h"><div class="wrap">
+<div class="head reveal"><div><p class="mono">Prečo to funguje</p><h2 class="disp" id="why-h">Prečo to funguje</h2></div><p class="sub">Čísla, ktoré sa dajú overiť.</p></div>
+<ul class="proof reveal"><li><span class="n">57 %</span><p>chýb odhalil automatický test v dátach z 2 000+ auditov a 13 000 stránok. Test bežal na otvorenej knižnici axe-core, ktorú používame aj my.</p><span class="src"><a href="https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues" rel="noopener">Deque, 2021</a></span></li><li><span class="n">WCAG 2.1 AA</span><p>je dnes právny základ: norma EN 301 549 v3.2.1 v Úradnom vestníku EÚ. Kritériá WCAG 2.2 z novej verzie v4.1.1 (ETSI, 2. 9. 2026) označujeme zvlášť.</p><span class="src"><a href="https://www.deque.com/en-301-549-compliance/" rel="noopener">Deque – EN 301 549</a></span></li><li><span class="n">19 z 20</span><p>zámerne vložených chýb našiel sken na našej testovacej stránke; dvadsiatu označil na ručné overenie. Na čistej stránke nenašiel nič.</p><span class="src">test 10. 12. 2026</span></li><li><span class="n">11 z 11</span><p>typov opráv prešlo opätovným spustením pravidla na opravenom kóde. Neoverenú opravu označíme na ručné spracovanie.</p><span class="src">test 10. 12. 2026</span></li><li><span class="n">48 s</span><p>trval ostrý sken projektargo.com: zadanie v databáze, beh v GitHub Actions, výsledok späť.</p><span class="src">beh 10. 12. 2026</span></li><li><span class="n">100 %</span><p>chýb v poradí a viditeľnosti fokusu našiel v dátach Deque človek, nie automat. Preto plný audit prechádza nákup klávesnicou a čítačkou obrazovky NVDA.</p><span class="src"><a href="https://www.deque.com/automated-accessibility-coverage-report/" rel="noopener">Deque – pokrytie testov</a></span></li></ul>
+</div></section>
+
+<section class="sec" id="shops" aria-labelledby="shops-h"><div class="wrap">
+<div class="head reveal"><div><p class="eyebrow mono">EAA · WCAG 2.1 AA</p><h2 class="disp" id="shops-h">Pre e-shopy</h2></div><p class="sub">Quick Check je zadarmo. Platené časti si objednáte, až keď ich chcete.</p></div>
+<div class="plans reveal"><div class="plan"><h3>Quick Check</h3><p class="amt">0 €<small>do 2 pracovných dní</small></p><p>2 stránky (úvod a produkt), 5 najzávažnejších chýb s opravou v kóde, či sa na vás vzťahuje zákon, či máte informácie o prístupnosti.</p><a class="btn" href="https://tally.so/r/WJNZeL?ref=uxa-quick">Získať zdarma</a></div><div class="plan"><h3>EAA audit</h3><p class="amt">290 €<small>jednorazovo</small></p><p>5 šablón (úvod, kategória, produkt, košík, pokladňa), 10 chýb s opravou, ručná kontrola klávesnicou a čítačkou NVDA, PDF a video do 5 minút, text informácií o prístupnosti.</p><a class="btn ghost" href="https://tally.so/r/WJNZeL?ref=uxa-audit">Získať ponuku</a></div><div class="plan"><h3>Strážca prístupnosti</h3><p class="amt">25 €/mes.<small>mesačne</small></p><p>Každý mesiac sken 5 šablón a upozornenie, keď po zmene webu pribudne nová chyba.</p><a class="btn ghost" href="https://tally.so/r/WJNZeL?ref=uxa-watch">Získať ponuku</a></div></div>
+<p class="note">Ceny bez DPH. Na mikropodniky (menej ako 10 zamestnancov a obrat do 2 mil. €) sa zákon nevzťahuje; sken pošleme aj tak.</p>
+</div></section>
+
+<section class="sec grid-bg" id="agencies" aria-labelledby="ag-h"><div class="wrap agency">
+<div class="reveal"><p class="tagline">Skorý prístup</p><h2 class="disp" id="ag-h">Pre agentúry: UX Sprint</h2><p class="lead">Senior UX/UI dizajn ako subdodávka. Do 5 pracovných dní od dodania podkladov: UX audit, redizajn 3 kľúčových obrazoviek a klikateľný prototyp v kóde.</p><a class="btn" href="mailto:toporcer.stefan@gmail.com?subject=UX%20Sprint">Dohodnúť UX Sprint e-mailom <span class="arr" aria-hidden="true">→</span></a></div>
+<ul class="ticks reveal"><li>Predbežný audit robí tento engine; vzory z overených aplikácií (Mobbin), návrh vo Figme a prototyp v HTML alebo Reacte podľa vášho stacku.</li><li>Prototyp prejde rovnakým skenom bez kritických a závažných chýb.</li><li>Pevná cena dohodnutá pred začatím. Jeden projekt naraz.</li><li>Navrhuje Štefan Toporcer, produktový dizajnér od roku 2009 (fintech, zdravotníctvo).</li></ul>
+</div></section>
+
+<section class="sec" id="limits" aria-labelledby="lim-h"><div class="wrap">
+<h2 class="disp reveal" id="lim-h">Čo nerobíme</h2>
+<ul class="limits reveal"><li>Netvrdíme, že je web v súlade so zákonom. Sken zachytí len časť problémov.</li><li>Nedávame právne stanovisko.</li><li>Neodporúčame prekryvné widgety (overlay); opravujeme kód.</li><li>Nemeníme váš web bez dohody a nesledujeme jeho návštevníkov.</li></ul>
+</div></section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap">
+<h2 class="disp" id="faq-h">Otázky</h2>
+<details><summary>Je sken bezpečný pre môj e-shop?</summary><p>Áno. Číta len verejné stránky, najviac 1 požiadavka za sekundu, nič neodosiela, neprihlasuje sa a ochranu proti robotom neobchádza. V prehliadači sa predstaví ako ProjektArgo-A11yCheck.</p></details>
+<details><summary>Ktoré platformy?</summary><p>Shoptet, Upgates, Shopify, WooCommerce, PrestaShop aj vlastné riešenia. Platformu rozpoznáme automaticky.</p></details>
+<details><summary>Ako sa líši od bezplatných skenerov?</summary><p>Slovenský a český zákon a jazyk, oprava v kóde ku každej chybe, poradie podľa dopadu na nákup a pri audite ručná kontrola.</p></details>
+</div></section>
+
+<section class="sec priv" id="privacy" aria-labelledby="priv-h"><div class="wrap">
+<h2 class="disp" id="priv-h">Ochrana údajov</h2>
+<p>Argo UX Audit prevádzkuje Štefan Toporcer, fyzická osoba so sídlom na Slovensku (nie registrovaná firma). Kontakt: <a href="mailto:toporcer.stefan@gmail.com">toporcer.stefan@gmail.com</a></p><p>Táto stránka nemá vlastný formulár. Tlačidlá vedú na formulár EAA Shop Check v Tally; čo zbiera, je uvedené pri ňom.</p><p><b>Meranie návštevnosti.</b> Návštevy a kliky počítam cez PostHog (servery v EÚ) bez cookies: do vášho zariadenia sa nič neukladá a IP adresy sú anonymizované. Slúži len na to, aby som videl, ako sa stránka používa, nie na vašu identifikáciu.</p><p>Výstup je orientačný a nie je právnym ani odborným stanoviskom.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<a class="btn" href="https://tally.so/r/WJNZeL?ref=uxa-footer">Získať Quick Check zdarma</a>
+<p><a href="https://projektargo.com/">Navrhol a postavil Štefan Toporcer · Projekt Argo</a></p>
+</div></footer>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';if(q){document.querySelectorAll('a[hreflang],link[rel="alternate"][hreflang]').forEach(function(l){var v=new URL(l.href,location.href);if(v.origin===location.origin){v.searchParams.set('ref',q);l.href=v.toString();}});}document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script>(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))},range=function(p,a,b){return clamp((p-a)/(b-a),0,1)},sm=function(t){return t*t*(3-2*t)};
+var stage=document.getElementById('xray');
+if(stage){
+ var planes=[].slice.call(stage.querySelectorAll('.plane')),beam=stage.querySelector('.beam'),iso=stage.querySelector('.iso'),beats=[].slice.call(stage.querySelectorAll('.beats li')),rf=stage.querySelector('[data-r=found]'),rx=stage.querySelector('[data-r=fixed]');
+ var gap=124,k=.84,last=-1,ticking=false;
+ var measure=function(){var w=window.innerWidth;gap=w<560?66:w<900?76:124;k=w<560?.5:w<900?.6:.84;last=-1;};
+ var progress=function(){var r=stage.getBoundingClientRect(),tot=r.height-window.innerHeight;return tot>0?clamp(-r.top/tot,0,1):0;};
+ var render=function(p){
+  var spread=sm(range(p,.04,.24))*(1-sm(range(p,.86,.98)));
+  iso.style.transform='rotateX(56deg) rotateZ('+(-40+8*p).toFixed(2)+'deg) scale('+k+')';
+  planes.forEach(function(pl,i){pl.style.transform='translate3d(0,0,'+(i*gap*spread).toFixed(1)+'px)';});
+  var sc=range(p,.26,.5),top=3*gap+70,bz=top-(top+40)*sc;
+  beam.style.transform='translate3d(0,0,'+bz.toFixed(1)+'px)';beam.style.opacity=(sc>0&&sc<1)?'1':'0';
+  var found=0,fixed=0,fx=range(p,.64,.82);
+  planes.forEach(function(pl,i){var hit=p>=.26&&(sc>=1||bz<=i*gap*spread+2);pl.classList.toggle('hit',hit);if(hit)found++;var f=fx>(i+.5)/4;pl.classList.toggle('fixed',f);if(f)fixed++;});
+  rf.textContent=found;rx.textContent=fixed;
+  var b=p<.25?0:p<.48?1:p<.64?2:3;beats.forEach(function(li,j){li.classList.toggle('on',j===b);});
+ };
+ var tick=function(){ticking=false;var p=progress();if(Math.abs(p-last)>.0004){last=p;render(p);}};
+ var req=function(){if(!ticking){ticking=true;requestAnimationFrame(tick);}};
+ measure();render(progress());
+ window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',function(){measure();req();});
+}
+var art=document.querySelector('.hero-art'),mini=art&&art.querySelector('.mini');
+if(mini&&!reduce&&window.matchMedia('(hover: hover)').matches){
+ art.addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mini.style.transform='rotateX('+(56-y*10).toFixed(2)+'deg) rotateZ('+(-38+x*12).toFixed(2)+'deg)';});
+ art.addEventListener('pointerleave',function(){mini.style.transform='';});
+}
+var rv=[].slice.call(document.querySelectorAll('.reveal'));
+if('IntersectionObserver' in window&&!reduce){
+ rv.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>window.innerHeight)el.classList.add('pre');});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+ rv.forEach(function(el){io.observe(el);});
+}
+})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
