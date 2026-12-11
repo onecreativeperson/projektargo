@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-EvtIK4ZnooiZourVbL1coRS0EUrwAXn51Lv5yVsmKCw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-u+F8rXWKeOIgLm8Gq3cCEobxQMvlDCZdKLZGL4xZHKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -773,11 +773,14 @@ const SEED_TRACKS=[
   layouts:[L('l1','Hlavná dráha',null,420)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]},
  {id:'t6',name:'Motokáry Sliač',city:'Sliač',country:'SK',indoor:null,verified:true,claimed:false,shape:1,
   address:'Československej armády 1636, 962 31 Sliač',
-  layouts:[L('l1','Hlavná dráha',null,300)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]}
+  layouts:[L('l1','Hlavná dráha',null,300)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]},
+ {id:'t7',name:'Motokáry Tatry',city:'Svit',country:'SK',indoor:null,verified:true,claimed:false,shape:2,
+  address:'SNP 722/1A, 059 21 Svit',
+  layouts:[L('l1','Hlavná dráha',null,230)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]}
 ];
 /* Cislo sady vstavanych trati. Ked pribudne nova, appka ju doplni aj jazdcom, ktori uz maju ulozene data. */
-const SEED_VER=4;
-const SEED_SINCE={t5:2,t6:4};      // od ktorej sady trat existuje; starsie trate ma kazdy od zaciatku
+const SEED_VER=5;
+const SEED_SINCE={t5:2,t6:4,t7:5};      // od ktorej sady trat existuje; starsie trate ma kazdy od zaciatku
 const BGS=['img/bg1.webp','img/bg2.webp','img/bg3.webp','img/bg4.webp'];
 const bgFor=t=>t.photo||BGS[(typeof t.bg==='number'?t.bg:0)%BGS.length];
 function pl(n,one,few,many){const a=Math.abs(n), sk=a===1?one:(a>=2&&a<=4?few:many); if(LANG==='sk') return sk;
@@ -1137,7 +1140,7 @@ function logout(){
 /* ---- vlastna fotka jazdca (len v tomto zariadeni) ---- */
 let coverTarget=null;
 /* Logo trate. Vstavane loga su subory appky; admin moze kazdej trati nahrat vlastne (ide do spolocnej databazy). */
-const SEED_LOGOS={t3:'img/logo-kart-one-arena.png',t5:'img/logo-monaco-grand-prix.png',t6:'img/logo-motokary-sliac.png'};
+const SEED_LOGOS={t3:'img/logo-kart-one-arena.png',t5:'img/logo-monaco-grand-prix.png',t6:'img/logo-motokary-sliac.png',t7:'img/logo-motokary-tatry.png'};
 function logoFor(t){
  if(!t) return '';
  if(t.logo==='none') return '';
@@ -4638,7 +4641,7 @@ const ACT={
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261210-2c0cb250';
+const APP_VER='20261211-3deb8e7b';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
