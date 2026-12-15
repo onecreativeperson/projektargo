@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-X07bJHtAJDvUjYxmFMDRB8ItP5IaUeItuaWh2ioM7os=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-TXIi2tnzQs1nUVTMu9PJlfu+zVSYqVANDbfLup1lu6k=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEOM Check FR · Contrôle gratuit du ratio TEOM avant le vote du taux</title>
+<meta name="description" content="Contrôle gratuit de 1 à 2 pages pour les collectivités : produit de la TEOM face au coût net du service des déchets, à partir de vos documents budgétaires publics, avant le vote du taux. Sous 2 jours ouvrés.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/teom-check-fr-fr/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/teom-check-fr/">
+<link rel="alternate" hreflang="fr" href="https://projektargo.com/teom-check-fr-fr/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/teom-check-fr/">
+<meta property="og:title" content="TEOM Check FR · Votre TEOM est-elle en rapport avec le coût du service ?">
+<meta property="og:description" content="Contrôle gratuit du ratio TEOM pour EPCI, syndicats et communes : produit de la TEOM face au coût net du service, à partir de vos documents budgétaires. Sous 2 jours ouvrés.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="TEOM Check FR · Votre TEOM est-elle en rapport avec le coût du service ?">
+<meta property="og:url" content="https://projektargo.com/teom-check-fr-fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECEFE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "TEOM Check FR", "url": "https://projektargo.com/teom-check-fr-fr/", "serviceType": "Contrôle du ratio TEOM / coût du service pour les collectivités", "description": "Contrôle gratuit de 1 à 2 pages pour les collectivités : produit de la TEOM face au coût net du service des déchets, à partir de vos documents budgétaires publics, avant le vote du taux. Sous 2 jours ouvrés.", "areaServed": {"@type": "Country", "name": "France"}, "audience": {"@type": "Audience", "audienceType": "Collectivités (EPCI, syndicats, communes)"}, "inLanguage": "fr", "provider": {"@type": "Person", "name": "Stefan Toporcer", "url": "https://projektargo.com/"}, "offers": {"@type": "Offer", "name": "Contrôle du ratio TEOM", "price": "0", "priceCurrency": "EUR"}}</script>
+<style>
+/* Concept: the "état spécial" annex of a French municipal budget turned into a ledger folio – ruled grey-green recycled paper, blue-black ink figures, a red pencil margin rule and a rubber stamp; scroll moment: the ledger lines are entered one by one and a balance needle swings to the TEOM-to-cost gap. */
+:root{--paper:#ECEFE4;--paper2:#E2E6D8;--sheet:#F6F7F1;--ink:#1D2638;--muted:#4A5468;--rule:#C3CBB6;--red:#A3271B;--redsoft:#F1D9D3;--blue:#22407F;--ok:#2F6B4F;--f-d:'Playfair Display',Georgia,serif;--f-b:'Nunito Sans',system-ui,sans-serif;--f-m:'Anonymous Pro',ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html,body{overflow-x:clip}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-b);font-optical-sizing:auto}
+a{color:var(--blue)}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:50}.skip:focus{left:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:84px}
+.k{font:700 13px/1.2 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1,h2{font-family:var(--f-d);font-weight:900;line-height:1.06;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,48px);max-width:18ch;margin-top:10px}
+/* nav */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--rule);backdrop-filter:saturate(1.2)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font:900 21px/1 var(--f-d);color:var(--ink);text-decoration:none;white-space:nowrap;direction:ltr}.brand b{color:var(--red)}
+.links{display:flex;gap:22px;margin-left:auto}.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.links a:hover{color:var(--red)}
+.lang{font:700 14px/1 var(--f-m);border:1px solid var(--ink);padding:7px 9px;text-decoration:none;color:var(--ink);border-radius:2px}
+.navcta{background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:10px 16px;border-radius:2px;white-space:nowrap}
+.navcta:hover{background:#86200F}
+/* hero */
+.hero{padding:56px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.hero h1{font-size:clamp(36px,5.2vw,68px);margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--red)}
+.lead{font-size:19px;max-width:56ch;color:var(--muted);margin:0 0 26px}
+.ctarow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.btn{display:inline-block;background:var(--red);color:#fff;font:800 18px/1.2 var(--f-b);padding:17px 24px;text-decoration:none;border-radius:2px;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.tl{font-weight:700;color:var(--ink)}
+.ctasub{font-size:14px;color:var(--muted);margin:12px 0 0}
+.price{margin:26px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule);max-width:60ch}
+.price b{display:block;font-size:16px}.price span{font-size:14px;color:var(--muted)}
+/* folio */
+.folio{background:var(--sheet);border:1px solid var(--rule);position:relative;padding:22px 22px 64px 46px;box-shadow:0 1px 0 var(--rule),8px 10px 0 var(--paper2);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 54px}
+.folio::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--red);opacity:.7}
+.fh{display:flex;justify-content:space-between;font:700 12px/1.2 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);height:32px}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:baseline;height:34px;font-size:15px}
+.row .s{font:700 15px var(--f-m);color:var(--red)}.row .v{font:700 16px var(--f-m);white-space:nowrap}
+.row.tot{font-weight:800}.row.gap .v{color:var(--red)}
+.stamp{position:absolute;right:16px;bottom:-14px;transform:rotate(-6deg);border:3px solid var(--red);color:var(--red);font:700 13px/1.1 var(--f-m);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;background:color-mix(in srgb,var(--sheet) 80%,transparent);text-align:center}
+.stamp strong{display:block;font:900 26px/1 var(--f-d);letter-spacing:0}
+/* scroll moment */
+.calc{background:var(--ink);color:#E8ECE0;margin-top:48px}
+.calc .k{color:#F0A795}.calc h2{color:#fff}
+.stage{height:220vh;height:220svh;position:relative}
+.pin{position:sticky;top:64px;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:14px 0}
+.calc h2{font-size:clamp(28px,3vw,40px)}
+.steps-c{list-style:none;margin:22px 0 0;padding:0;counter-reset:c}
+.steps-c li{padding:7px 0 7px 44px;position:relative;border-top:1px solid #36415A;transition:opacity .4s var(--ease)}
+.steps-c li::before{counter-increment:c;content:counter(c,decimal-leading-zero);position:absolute;left:0;top:12px;font:700 14px var(--f-m);color:#F0A795}
+.steps-c b{display:block;color:#fff;font-size:16px}.steps-c span{font-size:14px;line-height:1.45;color:#BFC6D4}
+.js .steps-c li{opacity:.28}.js .steps-c li.on{opacity:1}
+.board{background:var(--sheet);color:var(--ink);padding:20px 20px 18px 42px;position:relative;background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 52px}
+.board::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--red);opacity:.7}
+.board .row{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.js .board .row{opacity:0;transform:translateX(-8px)}.js .board .row.on{opacity:1;transform:none}
+.gauge{margin-top:12px;border-top:2px solid var(--ink);padding-top:8px}
+.gauge svg{width:100%;max-width:290px;height:auto;display:block;margin:0 auto}
+.gk{font:700 12px/1.2 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.leg{font-size:13px;line-height:1.4;color:var(--muted);margin:8px 0 0;padding-left:16px;position:relative}.leg::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px}
+.leg.a::before{background:var(--ok)}.leg.b::before{background:var(--red)}
+#needle{transform-origin:200px 190px;transition:transform .2s linear}
+/* why */
+.why{padding:96px 0 40px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.fact{padding:24px 28px 26px 0;border-bottom:1px solid var(--rule)}
+.fact:nth-child(even){padding-left:28px;border-left:1px solid var(--rule)}
+.fact h3{font:900 26px/1.1 var(--f-d);margin:0 0 8px;color:var(--red)}
+.fact p{margin:0 0 10px}.fact small{font:400 13px/1.4 var(--f-m);color:var(--muted)}
+/* how */
+.how{padding:72px 0}
+.tline{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
+.tline::before{content:"";position:absolute;left:0;right:0;top:19px;border-top:2px dashed var(--ink)}
+.tline li{position:relative;padding-top:54px}
+.tline li i{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font:700 16px/36px var(--f-m);text-align:center;font-style:normal}
+.tline li:nth-child(2){margin-top:28px}.tline li:nth-child(3){margin-top:56px}
+.tline h3{font:900 22px/1.15 var(--f-d);margin:0 0 6px}.tline p{margin:0;color:var(--muted)}
+/* output */
+.out{padding:72px 0;background:var(--paper2)}
+.out .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.memo{background:var(--sheet);border:1px solid var(--rule);padding:26px;margin-top:22px;position:relative}
+.memo .note{font:700 12px/1.3 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.memo table{width:100%;border-collapse:collapse;font-size:15px}
+.memo td{padding:9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.memo td+td{text-align:right;font:700 15px var(--f-m);padding-left:12px}
+.memo tr:last-child td{border-bottom:0;color:var(--red);font-weight:800}
+.ticks{list-style:none;padding:0;margin:22px 0 0}
+.ticks li{padding:12px 0 12px 34px;border-bottom:1px solid var(--rule);position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:14px;height:8px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+/* early access */
+.ea{padding:80px 0}
+.ea .box{border:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);background:var(--sheet)}
+.ea .l{padding:34px}.ea .r{padding:34px;border-left:2px solid var(--ink);background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ea .r strong{font:900 clamp(28px,3vw,40px)/1 var(--f-d)}.ea .r span{color:#C9D0DC}
+.ea .r .btn{margin-top:14px;align-self:flex-start;box-shadow:4px 4px 0 #F0A795}
+.ea p{max-width:60ch}.ea small{display:block;color:var(--muted);font-size:14px}
+/* faq */
+.faq{padding:40px 0 72px}
+.faq details{border-bottom:1px solid var(--rule);max-width:880px}
+.faq details:first-of-type{border-top:2px solid var(--ink);margin-top:26px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font:800 18px/1.35 var(--f-b);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font:400 28px var(--f-m);color:var(--red)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 18px;color:var(--muted);max-width:72ch}
+/* privacy + footer */
+.priv{padding:56px 0;background:var(--paper2);font-size:15px}
+.priv h2{font-size:30px}.priv p{max-width:78ch;color:var(--muted)}
+footer{background:var(--ink);color:#C9D0DC;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+@media (prefers-reduced-motion:no-preference){.hero .folio{animation:rise .7s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .board .row,.js .steps-c li{opacity:1;transform:none}#needle{transition:none}}
+@media (max-width:960px){
+ .links{display:none}.top .wrap{gap:12px}.lang{margin-left:auto}
+ .hero .wrap,.out .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+ .hero{padding-top:34px}
+ .pin{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px 0}
+ .ea .box{grid-template-columns:minmax(0,1fr)}.ea .r{border-left:0;border-top:2px solid var(--ink)}
+}
+@media (max-width:640px){
+ .wrap{padding:0 16px}body{font-size:16px}
+ .brand{font-size:18px}.navcta{padding:9px 11px;font-size:14px}
+ .hero h1{font-size:clamp(30px,9vw,40px)}.lead{font-size:17px}
+ .btn{font-size:17px;padding:15px 18px;width:100%;text-align:center}
+ .folio{padding-left:38px}.folio::before{left:24px}.folio,.board{background-image:none}.row{font-size:13.5px;height:auto;min-height:34px;padding:7px 0;line-height:1.3;border-bottom:1px solid var(--rule)}.row .v{font-size:14px}
+ .stage{height:auto}.pin{position:static;min-height:0;padding:40px 0}
+ .js .board .row,.js .steps-c li{opacity:1;transform:none}
+ .facts{grid-template-columns:minmax(0,1fr)}.fact,.fact:nth-child(even){padding:20px 0;border-left:0}
+ .tline{grid-template-columns:minmax(0,1fr);gap:8px}.tline::before{left:19px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--ink)}
+ .tline li,.tline li:nth-child(2),.tline li:nth-child(3){margin-top:0;padding:0 0 22px 58px}
+ .ea .l,.ea .r{padding:24px}.memo{padding:18px}.memo table{font-size:14px}
+}
+@media (max-width:360px){.navcta{display:none}.brand{font-size:17px}}
+@media (max-height:700px) and (min-width:641px){.stage{height:auto}.pin{position:static}.js .board .row,.js .steps-c li{opacity:1;transform:none}}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap"><a class="brand" href="#top">TEOM <b>Check</b> FR</a><nav class="links" aria-label="Menu"><a href="#how">Fonctionnement</a><a href="#output">Le résultat</a><a href="#early-access">Accès anticipé</a><a href="#faq">FAQ</a></nav><a class="lang" href="https://projektargo.com/teom-check-fr/" hreflang="en" lang="en">EN</a><a class="navcta" href="https://tally.so/r/q5b9j9?ref=site-nav">Contrôle gratuit</a></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap"><div>
+<p class="k">Pour les EPCI, syndicats de déchets et communes</p>
+<h1>Confrontez votre TEOM au coût réel du service des déchets <em>avant</em> le vote du taux.</h1>
+<p class="lead">TEOM Check FR lit vos propres documents budgétaires publics et met le produit de la TEOM en regard du coût net de la collecte et du traitement : le ratio, l'écart en euros et en pourcentage, et les lignes qui manquent.</p>
+<div class="ctarow"><a class="btn" href="https://tally.so/r/q5b9j9?ref=site-hero">Obtenir le contrôle TEOM gratuit</a><a class="tl" href="#how">Voir le fonctionnement</a></div>
+<p class="ctasub">1 à 2 pages · par e-mail sous 2 jours ouvrés · sans paiement, sans engagement</p>
+<div class="price"><b>Accès anticipé payant : à partir de 149 €/mois + 490 € de mise en place (HT).</b><span>Pourquoi ce prix : si le juge constate un taux manifestement disproportionné, toute la TEOM est déchargée pour les requérants, et depuis les impositions 2019 ces dégrèvements sont à la charge de la collectivité.</span></div>
+</div>
+<div class="folio" aria-hidden="true"><div class="fh"><span>Folio · illustratif</span><span>Collectivité fictive</span></div><div class="row"><span class="s" aria-hidden="true">R</span><span>Produit de la TEOM</span><span class="v">10 400 000</span></div><div class="row"><span class="s" aria-hidden="true">+</span><span>Dépenses de fonctionnement du service</span><span class="v">8 600 000</span></div><div class="row"><span class="s" aria-hidden="true">+</span><span>Dépenses d'investissement ou amortissements</span><span class="v">900 000</span></div><div class="row"><span class="s" aria-hidden="true">−</span><span>Recettes non fiscales du service</span><span class="v">650 000</span></div><div class="row tot"><span class="s" aria-hidden="true">=</span><span>Coût net à couvrir</span><span class="v">8 850 000</span></div><div class="row gap"><span class="s" aria-hidden="true">Δ</span><span>Écart</span><span class="v">1 550 000</span></div><div class="stamp"><strong>+17,5 %</strong>À examiner avant le vote</div></div>
+</div></section>
+<section class="calc" aria-labelledby="calc-h"><div class="wrap"><div class="stage"><div class="pin">
+<div><p class="k">Le calcul</p><h2 id="calc-h">Ligne par ligne, comme le lit le juge.</h2><ol class="steps-c"><li><b>Produit de la TEOM</b><span>Le produit voté pour l'année, tel qu'il figure dans l'annexe budgétaire.</span></li><li><b>Dépenses de fonctionnement</b><span>Dépenses réelles de fonctionnement de la collecte et du traitement (art. 1520 I 1° CGI).</span></li><li><b>Investissement ou amortissements</b><span>Dépenses réelles d'investissement ou dotations aux amortissements – pour chaque investissement, l'une ou l'autre, pas les deux (art. 1520 I 2°–3° CGI).</span></li><li><b>Recettes non fiscales</b><span>Ventes de matériaux, soutiens des éco-organismes et autres recettes non fiscales du service sont déduits (CE, 19 nov. 2025).</span></li><li><b>Coût net</b><span>Ce que la TEOM peut couvrir, estimé à la date du vote (CE, 19 nov. 2025, point 11).</span></li><li><b>L'écart</b><span>Produit moins coût net, en euros et en pourcentage. Notre contrôle s'arrête là : aucune conclusion juridique.</span></li></ol></div>
+<div class="board"><div class="fh"><span>Folio · illustratif</span><span>€</span></div><div class="row"><span class="s" aria-hidden="true">R</span><span>Produit de la TEOM</span><span class="v">10 400 000</span></div><div class="row"><span class="s" aria-hidden="true">+</span><span>Dépenses de fonctionnement du service</span><span class="v">8 600 000</span></div><div class="row"><span class="s" aria-hidden="true">+</span><span>Dépenses d'investissement ou amortissements</span><span class="v">900 000</span></div><div class="row"><span class="s" aria-hidden="true">−</span><span>Recettes non fiscales du service</span><span class="v">650 000</span></div><div class="row tot"><span class="s" aria-hidden="true">=</span><span>Coût net à couvrir</span><span class="v">8 850 000</span></div><div class="row gap"><span class="s" aria-hidden="true">Δ</span><span>Écart</span><span class="v">1 550 000</span></div><div class="gauge"><span class="gk">Lecture de l'écart</span><svg viewBox="0 0 400 240" role="img" aria-label="+17,5 %"><path d="M67.6 119.6 A150 150 0 0 1 332.4 119.6" fill="none" stroke="#C3CBB6" stroke-width="14"/><path d="M170.5 42.9 A150 150 0 0 1 185.5 40.7" fill="none" stroke="#2F6B4F" stroke-width="14"/><path d="M195.7 40.1 A150 150 0 0 1 204.3 40.1" fill="none" stroke="#A3271B" stroke-width="14"/><line x1="67.6" y1="119.6" x2="79.9" y2="126.2" stroke="#1D2638" stroke-width="2"/><text x="95.8" y="138.6" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">0%</text><line x1="100.9" y1="77.4" x2="110.2" y2="87.9" stroke="#1D2638" stroke-width="2"/><text x="122.1" y="105.4" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">5%</text><line x1="147.1" y1="49.7" x2="152.0" y2="62.8" stroke="#1D2638" stroke-width="2"/><text x="158.4" y="83.6" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">10%</text><line x1="200.0" y1="40.0" x2="200.0" y2="54.0" stroke="#1D2638" stroke-width="2"/><text x="200.0" y="76.0" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">15%</text><line x1="252.9" y1="49.7" x2="248.0" y2="62.8" stroke="#1D2638" stroke-width="2"/><text x="241.6" y="83.6" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">20%</text><line x1="299.1" y1="77.4" x2="289.8" y2="87.9" stroke="#1D2638" stroke-width="2"/><text x="277.9" y="105.4" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">25%</text><line x1="332.4" y1="119.6" x2="320.1" y2="126.2" stroke="#1D2638" stroke-width="2"/><text x="304.2" y="138.6" text-anchor="middle" font-family="Anonymous Pro,monospace" font-size="13" font-weight="700" fill="#4A5468">30%</text><g id="needle" style="transform:rotate(10.33deg)"><line x1="200" y1="190" x2="200" y2="56" stroke="#A3271B" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="190" r="9" fill="#1D2638"/></g><text x="200" y="234" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="30" font-weight="900" fill="#1D2638">+17,5 %</text></svg><p class="leg a">12,26 % et 13,66 % : pas manifestement disproportionné (CE, 19 nov. 2025)</p><p class="leg b">de l'ordre de 15 % : cité comme disproportion manifeste (DGFiP–DGCL, 15 mars 2022)</p></div></div>
+</div></div></div></section>
+<section class="why" id="why" aria-labelledby="why-h"><div class="wrap"><p class="k">Pourquoi maintenant</p><h2 id="why-h">Le vote du taux est un risque budgétaire, pas une formalité.</h2><div class="facts"><div class="fact"><h3>Depuis les impositions 2019</h3><p>Les dégrèvements consécutifs au constat par le juge d'un taux de TEOM manifestement disproportionné sont à la charge de la collectivité, et non de l'État (loi 2018-1317, art. 23).</p><small>Instruction DGFiP–DGCL du 15 mars 2022</small></div><div class="fact"><h3>Plus de 11 400 réclamations</h3><p>Depuis 2014, l'administration a reçu plus de 11 400 réclamations portant sur 467 M€ ; plus de 115 M€ de dégrèvements ont été pris en charge par l'État.</p><small>Instruction DGFiP–DGCL du 15 mars 2022</small></div><div class="fact"><h3>Tout ou rien</h3><p>Lorsque le taux est illégal pour disproportion manifeste, le juge accorde la décharge totale de la TEOM en litige, et non la seule réduction de l'excédent.</p><small>CE, 24 oct. 2018, n° 413895, cité par l'instruction de 2022</small></div><div class="fact"><h3>Avant le 15 avril</h3><p>Les collectivités notifient chaque année aux services fiscaux leurs délibérations relatives aux taux avant le 15 avril.</p><small>Art. 1639 A CGI ; BOFiP BOI-IF-COLOC-20-10</small></div></div></div></section>
+<section class="how" id="how" aria-labelledby="how-h"><div class="wrap"><p class="k">Fonctionnement</p><h2 id="how-h">Trois étapes, sans réunion.</h2><ol class="tline"><li><i>1</i><h3>Remplissez le formulaire</h3><p>E-mail professionnel, collectivité et quelques choix. Ajoutez le lien vers votre rapport annuel déchets (RPQS) ou l'annexe budgétaire si vous l'avez.</p></li><li><i>2</i><h3>Nous lisons vos documents</h3><p>Le RPQS et l'état spécial annexé au budget sur la TEOM (art. L.2313-1 CGCT) publiés par votre collectivité. Les lignes manquantes sont signalées, jamais devinées.</p></li><li><i>3</i><h3>Vous recevez le contrôle</h3><p>1 à 2 pages par e-mail sous 2 jours ouvrés, en français ou en anglais, avec la page source de chaque chiffre.</p></li></ol></div></section>
+<section class="out" id="output" aria-labelledby="out-h"><div class="wrap"><div><p class="k">Le résultat</p><h2 id="out-h">Ce que vous recevez.</h2><div class="memo"><p class="note">Exemple illustratif. Collectivité fictive, chiffres inventés.</p><table><tr><td>Produit de la TEOM (annexe budgétaire, p. 4)</td><td>10 400 000 €</td></tr><tr><td>Dépenses de fonctionnement (RPQS, p. 19)</td><td>8 600 000 €</td></tr><tr><td>Dépenses d'investissement (RPQS, p. 21)</td><td>900 000 €</td></tr><tr><td>Recettes non fiscales (RPQS, p. 21)</td><td>−650 000 €</td></tr><tr><td>Coût net</td><td>8 850 000 €</td></tr><tr><td>Écart</td><td>1 550 000 € · 17,5 %</td></tr></table></div></div><ul class="ticks"><li>Deux variantes : avec les dépenses d'investissement ou avec les amortissements</li><li>La position de l'écart face à la lecture du Conseil d'État de 2025</li><li>Éléments manquants : frais de structure, tableau d'amortissement, prévision à la date du vote</li><li>Liste des documents utilisés, avec les numéros de page</li></ul></div></section>
+<section class="ea" id="early-access" aria-labelledby="ea-h"><div class="wrap"><div class="box"><div class="l"><p class="k">Accès anticipé</p><h2 id="ea-h">Un suivi annuel avant chaque vote du taux.</h2><p>Pour les collectivités qui veulent le contrôle à chaque cycle : au débat d'orientation budgétaire, avant le vote du taux et après le compte administratif, avec une simulation du taux de l'année suivante.</p><p>Pourquoi ce prix : si le juge constate un taux manifestement disproportionné, toute la TEOM est déchargée pour les requérants, et depuis les impositions 2019 ces dégrèvements sont à la charge de la collectivité.</p><small>Inscription via le même formulaire (question sur la version payante). Aucun paiement n'est demandé maintenant.</small></div><div class="r"><strong>à partir de 149 €/mois</strong><span>+ 490 € de mise en place, HT</span><a class="btn" href="https://tally.so/r/q5b9j9?ref=site-ea">Obtenir le contrôle TEOM gratuit</a></div></div></div></section>
+<section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap"><p class="k">FAQ</p><h2 id="faq-h">Avant de demander.</h2><details><summary>Est-ce un avis juridique ?</summary><p>Non. Le contrôle compare les chiffres de vos propres documents et montre l'écart. Il ne dit pas si un taux est légal : cela relève de vos conseils et, en cas de litige, du juge.</p></details><details><summary>Quels documents utilisez-vous ?</summary><p>Le rapport annuel sur le service des déchets (RPQS) et l'état spécial annexé au budget qui retrace le produit de la TEOM et les dépenses du service (art. L.2313-1 CGCT). Sans lien de votre part, nous les cherchons sur votre site.</p></details><details><summary>Quel vote pouvez-vous contrôler ?</summary><p>Le dernier vote (taux 2026) ou la préparation du vote 2027. Pour la prévision, les dépenses sont celles estimées à la date du vote.</p></details><details><summary>Une collectivité peut-elle acheter la version payante sans mise en concurrence ?</summary><p>Le contrôle gratuit n'implique aucun achat. Depuis le 1er avril 2026, les marchés de services inférieurs à 60 000 € HT peuvent être passés sans publicité ni mise en concurrence préalables (décret n° 2025-1386). Votre acheteur choisit la procédure.</p></details><details><summary>Qui prépare le contrôle ?</summary><p>Štefan Toporcer, avec l'aide de l'IA (Anthropic Claude), uniquement à partir de documents publics. Chaque chiffre porte sa page source pour que votre service des finances puisse le vérifier.</p></details></div></section>
+<section class="priv" id="privacy" aria-labelledby="priv-h"><div class="wrap"><h2 id="priv-h">Données personnelles</h2><p>TEOM Check FR est exploité par Štefan Toporcer, personne physique établie en Slovaquie (pas une société immatriculée). Contact : <a href="mailto:stefan@projektargo.com">stefan@projektargo.com</a>.</p><p>Le formulaire collecte votre e-mail professionnel, le nom de votre collectivité, son site web et, si vous le souhaitez, votre nom, votre fonction et vos réponses. Ces données servent uniquement à préparer et envoyer le contrôle et, si vous le demandez, à vous présenter la version payante.</p><p>Outils : Tally (formulaire), Gmail (e-mail), Anthropic Claude (préparation du contrôle). Conservation : 12 mois. Vous pouvez demander l'accès à vos données ou leur suppression à tout moment par e-mail.</p><p><b>Mesure d'audience.</b> Ce site compte les visites et les clics avec PostHog (serveurs dans l'UE) sans cookies : rien n'est enregistré sur votre appareil et les adresses IP sont anonymisées. Cela sert uniquement à voir comment la page est utilisée, pas à vous identifier.</p><p>Le contrôle est indicatif et ne constitue pas un avis juridique ou professionnel.</p></div></section>
+</main>
+<footer><div class="wrap"><span>Conçu et réalisé par Štefan Toporcer · <a href="https://projektargo.com/">Projekt Argo</a></span><span>Contrôle indicatif, pas un avis juridique.</span><a class="navcta" href="https://tally.so/r/q5b9j9?ref=site-footer">Contrôle gratuit</a></div></footer>
+<script>/* teom stage */(function(){var d=document.documentElement;d.classList.add('js');var st=document.querySelector('.stage');if(!st)return;var rows=st.querySelectorAll('.board .row'),li=st.querySelectorAll('.steps-c li'),nd=document.getElementById('needle'),rm=matchMedia('(prefers-reduced-motion: reduce)');var MAX=-62+124*(17.5/30);function f(){var r=st.getBoundingClientRect(),h=st.offsetHeight-innerHeight;var p=h>0?Math.min(1,Math.max(0,-r.top/h)):1;if(rm.matches||getComputedStyle(st.querySelector('.pin')).position!=='sticky')p=1;var n=Math.min(rows.length,Math.floor(p/0.85*rows.length+0.3));for(var i=0;i<rows.length;i++){rows[i].classList.toggle('on',i<n);if(li[i])li[i].classList.toggle('on',i<n);}var a=n>=rows.length?MAX:-62;nd.style.transform='rotate('+a+'deg)';}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;f();});}}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f();})();</script>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';if(q){document.querySelectorAll('a[hreflang],link[rel="alternate"][hreflang]').forEach(function(l){var v=new URL(l.href,location.href);if(v.origin===location.origin){v.searchParams.set('ref',q);l.href=v.toString();}});}document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
