@@ -3,7 +3,7 @@
 > Štefan Toporcer, a product designer from Slovakia. I design digital products and, with the help of AI, build them too, from idea to finished product.
 
 - Website: https://projektargo.com/ (also called Projekt Argo)
-- Role: product designer
+- Role: product designer · AI orchestrator
 - Country: Slovakia
 - Designing digital products since 2009
 - Languages: I reply in Slovak, Czech or English.
@@ -18,30 +18,30 @@ Alongside design, I spent years in sales and tried running my own businesses sev
 
 Every idea ran into the same wall: without a development team, I couldn't build the product. With AI, I now can. That's how the boring engines started: small products I can build myself, meant to earn money.
 
-I do vibe coding: I build products with AI tools like Claude Code and Cursor, from the interface through the database to payments, and I test and verify every output. The goal is clear: work my way up from small tools to my own app or software that solves a bigger problem.
+I do vibe coding: I build products with AI tools like Claude Code and Cursor, from the interface through the database to payments, and I test and verify every output. I also work as an AI orchestrator: I design and run AI agents that scout ideas, build engine pages, write outreach and check quality. The goals and the decisions stay with me. The goal is clear: work my way up from small tools to my own app or software that solves a bigger problem.
 
 ## Boring engines
 
 Every project is an engine: a small automated machine for one boring problem. Some are running, some are in early access, others stand and wait their turn. This is the whole engine room.
 
 - [Permit Signal](https://getpermitsignal.com): A digest of new US regulatory records for small companies that repair and operate wastewater treatment plants. Market: USA: Texas, Louisiana, North Carolina. Status: Live.
-- [Poriadok.ai](https://projektargo.com/poriadok/): The operating rules document every beauty salon and hair salon is required to have. Tailored, in minutes, with a monthly legislation check. Market: Slovakia, Czechia. Status: Parked.
+- [Poriadok.ai](https://projektargo.com/poriadok/): The operating rules document every beauty salon and hair salon is required to have. Tailored, in minutes, with a monthly legislation check. Market: Slovakia, Czechia. Status: Archive.
 - [Feed Factory](https://projektargo.com/feedfactory/): Turns a small manufacturer's Excel or PDF catalogue into product data in the standard wholesalers ask for. Market: UK, Ireland, Belgium. Status: Early access.
 - [RMD Autopilot](https://projektargo.com/rmd/): Prepares and monitors mandatory FCC filings for small US VoIP providers, so they don't get removed from the database and cut off from the network. Market: USA. Status: Early access.
 - [Retrofit CE](https://projektargo.com/retrofit-ce/): A free screening that tells you in 5 minutes whether a machinery modification counts as substantial under the new EU Machinery Regulation. Market: Slovakia, Czechia, Austria and the EU. Status: Live.
-- Cross-Reference Engine: A neutral cross-brand guide to interchangeable parts for commercial washers and dryers. Market: Laundromats, hotels, hospitals. Status: Parked.
-- Practice Shield: OSHA compliance document packs for small US healthcare and beauty practices. Market: USA. Status: Parked.
-- Cyprus Compliance Bridge: English-language paperwork for foreign owners of Cyprus companies. Market: Cyprus. Status: Parked.
-- LoanReady Market: Market analysis built on US Census data, ready for an SBA or bank loan application. Market: USA. Status: Parked.
+- Cross-Reference Engine: A neutral cross-brand guide to interchangeable parts for commercial washers and dryers. Market: Laundromats, hotels, hospitals. Status: Archive.
+- Practice Shield: OSHA compliance document packs for small US healthcare and beauty practices. Market: USA. Status: Archive.
+- Cyprus Compliance Bridge: English-language paperwork for foreign owners of Cyprus companies. Market: Cyprus. Status: Archive.
+- LoanReady Market: Market analysis built on US Census data, ready for an SBA or bank loan application. Market: USA. Status: Archive.
 - RealAI.sk: A real estate listing rewriter: one brief in, three versions out (standard, emotional, premium) for Slovakia, Czechia and Cyprus. Market: Slovakia, Czechia, Cyprus. Status: Stripped for parts.
 - [sedne.](https://projektargo.com/sedne/): An app that shows you only the pieces that fit, put together as an outfit on your own photo, and sends you to the shop to buy them. Market: Slovakia and Czechia, then the EU. Status: Early access.
-- [SoHO Ready](https://projektargo.com/soho-ready/): A free gap report that shows IVF clinics and tissue banks where they stand against the EU SoHO Regulation. Market: European Union. Status: Early access.
-- [PWD Ready](https://projektargo.com/platform-work/): A free gap snapshot that shows digital labour platforms what the EU Platform Work Directive will ask of them. Market: European Union. Status: Early access.
-- [EstateAML CY](https://projektargo.com/estate-aml-cy/): A free AML readiness snapshot for estate agents and property developers in Cyprus. Market: Cyprus. Status: Early access.
+- [SoHO Ready](https://projektargo.com/soho-ready/): A free gap report that shows IVF clinics and tissue banks where they stand against the EU SoHO Regulation. Market: European Union. Status: Archive.
+- [PWD Ready](https://projektargo.com/platform-work/): A free gap snapshot that shows digital labour platforms what the EU Platform Work Directive will ask of them. Market: European Union. Status: Archive.
+- [EstateAML CY](https://projektargo.com/estate-aml-cy/): A free AML readiness snapshot for estate agents and property developers in Cyprus. Market: Cyprus. Status: Archive.
 - [Hotlap](https://projektargo.com/hotlap/): One profile for every karting track: your times, your records and your team, instead of a printout that is gone by the weekend. Market: Slovakia, Czechia and Cyprus, then the EU. Status: Live.
 - [Entsende-Check AT](https://projektargo.com/entsende-check/): Free check for Slovak and Czech firms posting workers to Austria: likely collective agreement wage group, minimum hourly wage vs. their rate, BUAK surcharges and missing documents. Market: Slovak and Czech firms posting workers to Austria. Status: Early access.
-- [LegioLog CY](https://projektargo.com/legiolog-cy/): Free Legionella readiness snapshot for Cyprus hotels, clinics and care homes, based on the Labour Inspection guidance of July 2026. Market: Hotels, private clinics and care homes in Cyprus. Status: Early access.
-- [IED EMS Ready](https://projektargo.com/ied-ems-ready/): Free Article 14a EMS readiness snapshot for IED installations: the rule in force (1 July 2027, audited) and the Council's Omnibus position (1 July 2030, not adopted). Market: EU industrial installations under the Industrial Emissions Directive. Status: Early access.
+- [LegioLog CY](https://projektargo.com/legiolog-cy/): Free Legionella readiness snapshot for Cyprus hotels, clinics and care homes, based on the Labour Inspection guidance of July 2026. Market: Hotels, private clinics and care homes in Cyprus. Status: Archive.
+- [IED EMS Ready](https://projektargo.com/ied-ems-ready/): Free Article 14a EMS readiness snapshot for IED installations: the rule in force (1 July 2027, audited) and the Council's Omnibus position (1 July 2030, not adopted). Market: EU industrial installations under the Industrial Emissions Directive. Status: Archive.
 - [PrefOrigin](https://projektargo.com/pref-origin/): Free preferential origin check for 1 product and 2 EU trade agreements: the rule of origin, the share of non-originating materials and the ex-works price below which origin is lost. Market: Manufacturers exporting from Slovakia and Czechia. Status: Early access.
 - [FCM DoC Desk](https://projektargo.com/fcm-doc-desk/): Regulation (EU) 2025/351 changed the declaration of compliance for plastic food contact materials. Free check of one DoC against Annex IV of Regulation 10/2011, by e-mail in 2 working days. Market: Plastic food packaging converters, importers and distributors in the EU. Status: Early access.
 - [PelletPlan EU](https://projektargo.com/pellet-plan/): Free readiness check for the EU pellet loss rules: from 17 Dec 2027, sites handling 5 t or more of plastic pellets a year need a risk management plan, a self-declaration and loss records. Market: Plastics processors, recyclers and pellet logistics in the EU. Status: Early access.
@@ -75,6 +75,14 @@ Every project is an engine: a small automated machine for one boring problem. So
 - [EAA Shop Check](https://projektargo.com/eaa-shop-check/): Free EAA Quick Check for online shops in Slovakia and Czechia: whether the accessibility law applies to you and the 5 most serious issues with a code fix. Market: Online shops in Slovakia and Czechia. Status: Early access.
 - [Odpadový strážca](https://projektargo.com/odpady-strazca/): Free overview for waste firms in Slovakia: which Slovak and EU waste law changes apply to your site, with date, status and 5 next steps. Market: Waste management firms in Slovakia. Status: Early access.
 - [Renewal Notice Desk UK](https://projektargo.com/renewal-desk-uk/): Free check of UK subscription sign-up, reminder notices and online exit against the DMCCA subscription rules for new contracts from 1 January 2027, with two draft notices. Market: UK consumer subscription businesses, 5–250 employees. Status: Early access.
+- [VO Precheck SK](https://projektargo.com/vo-precheck/): Free check of one EU-funded procurement before submission in Slovakia: missing documents against the provider's checklist, risks with their correction rate (5, 10, 25 or 100 %) and 5 steps. Market: Slovakia – private beneficiaries of Program Slovensko and the Recovery Plan. Status: Early access.
+- [Argo UX Audit](https://projektargo.com/ux-audit/): The engine behind our accessibility audits: it checks an online shop in a real browser, ranks issues by impact on purchases and writes code fixes. For online shops and the agencies that build them. Market: Online shops in Slovakia and Czechia, and the agencies that build them. Status: Live.
+- [CCA Buy-out Desk](https://projektargo.com/cca-buyout-desk/): Free forecast of a UK CCA facility's 2026 (TP7) result: adapted Novem target vs actual energy, the gap in tCO2e and the buy-out at £37 per tonne. Market: UK manufacturers with Climate Change Agreements. Status: Early access.
+- [Fast-Track Precheck CY](https://projektargo.com/fasttrack-check-cy/): Free pre-submission check of one Cyprus fast-track permit project: scope, recalculated building factor and coverage, setbacks, parking and the 12 common errors. Market: Architects, engineers and developers filing fast-track permits in Cyprus. Status: Early access.
+- [CCS Band Desk UK](https://projektargo.com/ccs-band-desk/): Free Band Recovery Snapshot for Environment Agency waste permits in England: CCS points, projected compliance band and its effect on the subsistence charge, within 2 working days. Market: Holders of Environment Agency waste permits in England. Status: Early access.
+- [NRW Desk US](https://projektargo.com/nrw-desk-us/): Free NRW Snapshot for municipal water utilities: non-revenue water in gallons and dollars from their public audit, compared with Indiana's averages, within 2 business days. Market: US municipal water utilities, Indiana first. Status: Early access.
+- [TEOM Check FR](https://projektargo.com/teom-check-fr/): Free check for French local authorities: TEOM revenue against the net cost of the waste service, from their own budget documents, before the rate vote. Market: France – EPCI, waste syndicates and communes. Status: Early access.
+- [NMW Headroom Desk UK](https://projektargo.com/nmw-headroom-uk/): Free NMW Headroom Snapshot for UK employers: the effective hourly rate of the lowest-paid role after deductions and unpaid time, and the headroom today and from 1 April 2027. Market: UK employers with staff near the minimum wage. Status: Early access.
 
 Parked engines wait until one of the running ones proves demand. Stripped ones have become parts.
 Newer product pages: https://projektargo.com/sitemap-motory.xml
