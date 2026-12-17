@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-BX9+6kroB75hTON8a0VelX7fMr/UfCvslPy2QBcClEc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-0Goff7K58f5GX2kZ0svxw6y4y4lKR/ae0UdZIzMU6vg=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-EWhsKMVUnUt5+pEgODnmUULOsAMAAtdINxl2T0SaSxo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -23,7 +23,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=8"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=9"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -560,6 +560,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <input type="file" id="covInput" accept="image/*" style="display:none" data-chg="onCover">
 <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" style="display:none" data-chg="onLogo">
 <input type="file" id="galInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" data-chg="onOcrFile">
+<input type="file" id="rcInput" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" data-chg="onRcFile">
 <input type="file" id="planInput" accept="image/*" style="display:none" data-chg="onPlan">
 
 <div class="updbar" id="updBar" role="status" style="display:none"><span>Nová verzia Hotlapu</span><button class="btn primary" data-act="swUpdate">Obnoviť</button></div>
@@ -1293,6 +1294,7 @@ function stepTime(){
     <button class="${draft.mode==='photo'?'on':''}" data-act="modePhoto">${$t("Odfotiť výsledky")}</button>
     <button class="${draft.mode==='manual'?'on':''}" data-act="modeManual">${$t("Zapísať ručne")}</button>
   </div>`}
+  ${draft.pre?'':rcBlock()}
   ${draft.mode==='photo'&&!draft.pre ? photoBlock() : manualBlock()}`);
  if(draft.mode==='manual') setTimeout(()=>{const e=$('#dBest'); if(e) e.focus()},80);
 }
@@ -1418,6 +1420,114 @@ function ocrUse(i){
  draft.mode='manual'; stepTime();
 }
 function ocrAgain(){ delete draft.pre; delete draft.ocr; ocrMsg=''; draft.mode='photo'; stepTime() }
+/* ---------- jazda zo suboru RaceChrono (CSV v3) ----------
+   RaceChrono Pro vie jazdu vyexportovat ako CSV v3: preambula Kluc,Hodnota (Format,3 · Track name · Created...),
+   potom riadok hlaviciek (timestamp,fragment_id,lap_number,...), riadok jednotiek, riadok zdrojov a data.
+   Na hranici kola RaceChrono vlozi riadok presne v case prejazdu cielom, cas kola = rozdiel casov prvych riadkov dvoch kol.
+   Subor sa cita po castiach priamo v zariadeni a nikam neodchadza; pouziju sa len stlpce timestamp, fragment_id a lap_number.
+   Kolo pred prvym prejazdom cielom, posledne nedokoncene kolo a kolo cez prerusenie zaznamu sa nepocitaju.
+   Nic sa neulozi, kym jazdec udaje nepotvrdi. */
+let rcBusy=false, rcMsg='';
+const RC_ERR={
+ format:$t("Tento súbor sa nedá prečítať. V RaceChrono Pro vyexportuj jazdu ako CSV v3, celá jazda."),
+ kola:$t("V súbore nie je žiadne celé kolo. Skontroluj, či mala jazda v RaceChrono nastavenú trať s cieľom."),
+ read:$t("Súbor sa nepodarilo načítať. Skús to znova.")
+};
+/* delenie riadku preambuly s uvodzovkami ("53, Bannings Way, ...") */
+function rcCells(line,sep){
+ const out=[]; let cur='', q=false;
+ for(let i=0;i<line.length;i++){ const c=line[i];
+   if(q){ if(c==='"'){ if(line[i+1]==='"'){ cur+='"'; i++ } else q=false } else cur+=c }
+   else if(c==='"') q=true; else if(c===sep){ out.push(cur); cur='' } else cur+=c }
+ out.push(cur); return out;
+}
+function rcStart(){
+ const st={faza:'pre',sep:null,meta:{},n:0,col:null,skip:0,prvy:null,cur:null,laps:[],vyn:0};
+ const num=v=>{ v=String(v==null?'':v).trim(); if(!v) return NaN; return Number(st.sep===';'?v.replace(',','.'):v) };
+ const zly=k=>{ throw new Error(k) };
+ st.line=function(raw){
+   let l=String(raw); if(l.endsWith('\r')) l=l.slice(0,-1); if(!st.n&&l.charCodeAt(0)===0xFEFF) l=l.slice(1); st.n++;
+   if(st.faza==='pre'){
+     if(st.n>60) zly('format');                         // preambula ma par riadkov; dlhy text bez hlaviciek nie je RaceChrono
+     if(!l.trim()) return;
+     if(!st.sep){ const m=/^Format([,;])/.exec(l); if(m) st.sep=m[1] }
+     const sep=st.sep||(l.indexOf(';')>=0&&l.indexOf(',')<0?';':',');
+     const c=rcCells(l,sep), k=c[0].trim();
+     if(k==='timestamp'){
+       if(st.meta.Format!=='3') zly('format');
+       st.sep=sep;
+       const i=x=>c.findIndex(h=>h.trim()===x);
+       st.col={frag:i('fragment_id'),lap:i('lap_number')};
+       if(st.col.lap<0) zly('format');
+       st.col.max=Math.max(st.col.frag,st.col.lap)+1;
+       st.faza='hlav'; st.skip=2; return;
+     }
+     if(c.length>=2) st.meta[k]=c.slice(1).join(sep===','?', ':' ').trim();
+     return;
+   }
+   if(st.skip>0){ st.skip--; return }                  // riadok jednotiek a riadok zdrojov
+   if(!l) return;
+   const c=l.split(st.sep,st.col.max), ts=num(c[0]);
+   if(!isFinite(ts)) return;
+   if(st.prvy===null) st.prvy=ts;
+   const lap=st.col.lap<c.length?String(c[st.col.lap]).trim():'';
+   const frag=st.col.frag>=0&&st.col.frag<c.length?String(c[st.col.frag]).trim():'';
+   const cur=st.cur;
+   if(!cur){ st.cur={lap,od:ts,frag,cele:true}; return }
+   if(lap!==cur.lap){
+     if(cur.lap!==''){
+       const ms=Math.round((ts-cur.od)*1000);
+       if(lap!==''&&+lap===+cur.lap+1&&cur.cele&&frag===cur.frag&&ms>=8000&&ms<=600000) st.laps.push(ms); else st.vyn++;
+     }
+     st.cur={lap,od:ts,frag,cele:true}; return;
+   }
+   if(frag!==cur.frag) cur.cele=false;                 // zaznam sa v kole prerusil, cas kola by nesedel
+ };
+ st.end=function(){
+   if(st.faza!=='hlav') zly('format');
+   if(st.cur&&st.cur.lap!=='') st.vyn++;              // posledne kolo nema ciel
+   if(!st.laps.length) zly('kola');
+   return {laps:st.laps.slice(0,LAPS_MAX),track:String(st.meta['Track name']||'').slice(0,80),
+           date:ymd(new Date(st.prvy*1000)),skipped:st.vyn};
+ };
+ return st;
+}
+function rcParseText(t){ const p=rcStart(); String(t==null?'':t).split('\n').forEach(l=>p.line(l)); return p.end() }
+async function rcReadFile(f){
+ if(!(f&&typeof f.stream==='function'&&typeof TextDecoderStream==='function')) return rcParseText(await f.text());
+ const p=rcStart();
+ const rd=f.stream().pipeThrough(new TextDecoderStream()).getReader(); let zvysok='';
+ try{
+   for(;;){ const {done,value}=await rd.read(); if(done) break;
+     const kusy=(zvysok+value).split('\n'); zvysok=kusy.pop(); for(const l of kusy) p.line(l) }
+ }catch(e){ try{ const z=rd.cancel(); if(z&&z.catch) z.catch(()=>{}) }catch(x){} throw e }
+ if(zvysok) p.line(zvysok);
+ return p.end();
+}
+const rcShown=()=>!draft.pre&&$('#sheet').classList.contains('on')&&!!document.getElementById('rcBox');
+async function onRcFile(e){
+ const f=e.target.files&&e.target.files[0]; e.target.value='';
+ if(!f||rcBusy) return;
+ const moj=draft; rcBusy=true; rcMsg=''; if(rcShown()) stepTime();
+ let r=null, err='';
+ try{ r=await rcReadFile(f) }catch(x){ err=(x&&RC_ERR[x.message])?x.message:'read'; if(err==='read') console.warn('racechrono',x) }
+ rcBusy=false;
+ if(moj!==draft) return;                              // jazdec medzitym zacal inu jazdu
+ if(err){ rcMsg=RC_ERR[err]; if(rcShown()) stepTime(); return }
+ draft.pre={src:'rc',date:r.date,dateRead:true,kart:'',lapTimes:r.laps,best:Math.min(...r.laps),rcTrack:r.track,rcSkipped:r.skipped};
+ draft.mode='manual'; stepTime();
+}
+/* Tlacidlo je stitok pre #rcInput (ako pri fotke): tuknutie otvori vyber suboru priamo prehliadacom. */
+function rcPick(ev){
+ if(ev&&ev.type==='click'&&ev.target&&ev.target.closest&&ev.target.closest('label[for="rcInput"]')){ if(rcBusy) ev.preventDefault(); return }
+ if(rcBusy) return; const el=$('#rcInput'); if(el) el.click();
+}
+function rcAgain(){ delete draft.pre; rcMsg=''; draft.mode='manual'; stepTime() }
+function rcBlock(){
+ const stav=rcBusy?`<div class="banner" style="border-color:rgba(19,226,123,.3);background:rgba(19,226,123,.06)"><b style="color:var(--pb)">${$t("Čítam súbor…")}</b></div>`
+   :(rcMsg?`<div class="banner">${esc(rcMsg)}</div>`:'');
+ return `<div id="rcBox">${stav}<p class="hint" style="margin:0 0 14px"><label for="rcInput" class="linkbtn" style="display:inline;margin:0;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--ink)" role="button" tabindex="0" data-act="rcPick"${rcBusy?' aria-disabled="true"':''}>${$t("Načítať z RaceChrono (CSV)")}</label><br>${$t("Export z RaceChrono Pro: jazda → Export → CSV v3, celá jazda.")}</p></div>`;
+}
 /* veta o tom, ci precitane casy sedia s kontrolnymi udajmi na listine */
 function ocrCheck(pre){
  const L=pre.lapTimes;
@@ -1464,6 +1574,7 @@ function manualBlock(){
  const pre=draft.pre||null, pt=pre?trackById(draft.trackId):null, foto=!!(pre&&pre.src==='photo');
  const preBest=pre?(pre.lapTimes.length?Math.min(...pre.lapTimes):pre.best):null;
  return `${foto?`<div class="banner"><b>${$t("Prečítané z fotky.")}</b> ${esc(pt.name)} · ${pre.lapTimes.length?nKol(pre.lapTimes.length):$t("len najlepšie kolo")}. ${ocrCheck(pre)}${pre.dateRead?'':(" "+$t("Dátum sa z fotky neprečítal, nastav ho."))}</div>`
+   :pre&&pre.src==='rc'?`<div class="banner"><b>${$t("Načítané z RaceChrono.")}</b> ${$tf("{0} · {1} · {2}. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),nKol(pre.lapTimes.length))}${pre.rcTrack?' '+$tf("Trať v súbore: {0}.",esc(pre.rcTrack)):''} ${$t("Rozbehové a nedokončené kolá sa nepočítajú.")}</div>`
    :pre?`<div class="banner"><b>${$t("Jazda z výsledkovej listiny.")}</b> ${$tf("{0} · {1} · {2}. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),nKol(pre.lapTimes.length))}</div>`:''}
   <label>${$t("Najlepšie kolo")}</label>
   <input id="dBest" class="field mono" inputmode="decimal" placeholder="${$ta("napr. 42.812 alebo 1:02.45")}" value="${preBest?(preBest/1000).toFixed(3):''}">
@@ -1479,6 +1590,7 @@ function manualBlock(){
   <textarea id="dLapList" class="field mono" rows="${pre?4:2}" placeholder="${$ta("napr. 41.534 37.797 37.765")}">${pre?pre.lapTimes.map(n=>(n/1000).toFixed(3)).join(' '):''}</textarea>
   <button class="btn primary" data-act="saveRide" style="margin-top:4px">${$t("Uložiť jazdu")}</button>
   ${foto?`<button class="btn ghost" data-act="ocrAgain" style="margin-top:8px">${$t("Vybrať inú fotku")}</button>`:''}
+  ${pre&&pre.src==='rc'?`<button class="btn ghost" data-act="rcAgain" style="margin-top:8px">${$t("Vybrať iný súbor")}</button>`:''}
   <p class="hint">${$t("Čas zapíš ako 42.812, 42,812 alebo 1:02.45 — Hotlap si to prepočíta sám. Keď vypíšeš časy všetkých kôl (oddelené medzerou), najlepšie kolo a počet kôl sa vezmú z nich.")}</p>`;
 }
 
@@ -4618,7 +4730,8 @@ const ACT={
  supStop:()=>supStop(),
  pickLogo:(el,a)=>pickLogo(a),
  onLogo:(el,a,b,ev)=>onLogo(ev),
- onOcrFile:(el,a,b,ev)=>onOcrFile(ev), ocrPick:(el,a,b,ev)=>ocrPick(ev), ocrUse:(el,a)=>ocrUse(+a), ocrAgain:()=>ocrAgain(),
+ onOcrFile:(el,a,b,ev)=>onOcrFile(ev), ocrPick:(el,a,b,ev)=>ocrPick(ev),
+ onRcFile:(el,a,b,ev)=>onRcFile(ev), rcPick:(el,a,b,ev)=>rcPick(ev), rcAgain:()=>rcAgain(), ocrUse:(el,a)=>ocrUse(+a), ocrAgain:()=>ocrAgain(),
  clearLogo:(el,a)=>clearLogo(a),
  openRide:(el,a)=>openRide(a),
  openEra:(el,a,b)=>{ const i=String(b||'').lastIndexOf(':'); openEra(a,String(b||'').slice(0,i),String(b||'').slice(i+1)) },
