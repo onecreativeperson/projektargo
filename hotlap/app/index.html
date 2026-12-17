@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-sv48c6Wx+XDq5XPnLnbaXFssCY8v1oITpg3sCEowo3M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-82GqwXV0inYIZnqtT7L4oc74Ue9FYQqqcQCvwRj1ZjM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-BX9+6kroB75hTON8a0VelX7fMr/UfCvslPy2QBcClEc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -759,6 +759,7 @@ function supStop(){ supSave({}); sup.view=null; supRender(true) }
 
 /* layout: dir 'cw'/'ccw', len v m, ver = verzia konfiguracie, reports = hlasenia o prestavbe */
 const L=(id,name,dir,len)=>({id,name,dir:dir||null,len:len||null,ver:1,since:null,reports:[]});
+const T8_PTS=[[219,98],[196,100],[172,102],[155,102],[138,101],[123,99],[107,97],[97,99],[90,107],[88,119],[92,129],[101,136],[113,135],[136,125],[150,122],[168,122],[186,122],[208,124],[226,128],[231,133],[229,142],[220,145],[192,148],[164,150],[136,153],[107,155],[95,155],[88,153],[81,144],[73,128],[64,113],[51,103],[38,102],[25,111],[21,120],[20,128],[21,151],[26,158],[34,165],[51,174],[70,180],[86,183],[102,183],[124,178],[145,172],[167,167],[185,165],[203,164],[208,169],[207,175],[204,179],[175,186],[168,191],[166,197],[168,203],[177,207],[200,203],[214,195],[230,178],[240,163],[248,147],[256,132],[266,118],[284,101],[304,83],[324,66],[335,53],[340,43],[340,36],[337,33],[328,33],[319,46],[311,59],[299,69],[287,79],[260,89],[239,94]];
 const SEED_TRACKS=[
  {id:'t1',name:'Hop & Drive Motokáry',city:'Prešov',country:'SK',indoor:null,verified:true,claimed:false,shape:0,
   layouts:[L('l1','Hlavná dráha',null,null)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]},
@@ -776,11 +777,16 @@ const SEED_TRACKS=[
   layouts:[L('l1','Hlavná dráha',null,300)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]},
  {id:'t7',name:'Motokáry Tatry',city:'Svit',country:'SK',indoor:null,verified:true,claimed:false,shape:2,
   address:'SNP 722/1A, 059 21 Svit',
-  layouts:[L('l1','Hlavná dráha',null,230)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]}
+  layouts:[L('l1','Hlavná dráha',null,230)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]},
+ /* AMK Trebatice: vonkajsi okruh 920 m, lavotociva (proti smeru hod. ruciciek). Tvar obkresleny z planu drahy, prvy bod je start/ciel. */
+ {id:'t8',name:'Motokáry Trebatice',city:'Trebatice',country:'SK',indoor:false,verified:true,claimed:false,shape:3,
+  address:'Dráhová 192/5, 922 10 Trebatice',
+  shapePts:T8_PTS,shapePath:smoothPath(T8_PTS,true),
+  layouts:[L('l1','Hlavná dráha','ccw',920)],classes:[{id:'c1',name:'Dospelí'},{id:'c2',name:'Junior'}]}
 ];
 /* Cislo sady vstavanych trati. Ked pribudne nova, appka ju doplni aj jazdcom, ktori uz maju ulozene data. */
-const SEED_VER=5;
-const SEED_SINCE={t5:2,t6:4,t7:5};      // od ktorej sady trat existuje; starsie trate ma kazdy od zaciatku
+const SEED_VER=6;
+const SEED_SINCE={t5:2,t6:4,t7:5,t8:6};      // od ktorej sady trat existuje; starsie trate ma kazdy od zaciatku
 const BGS=['img/bg1.webp','img/bg2.webp','img/bg3.webp','img/bg4.webp'];
 const bgFor=t=>t.photo||BGS[(typeof t.bg==='number'?t.bg:0)%BGS.length];
 function pl(n,one,few,many){const a=Math.abs(n), sk=a===1?one:(a>=2&&a<=4?few:many); if(LANG==='sk') return sk;
@@ -1062,8 +1068,9 @@ function circuit(shapeIdx,cls,w,h){
 }
 function dirIcon(dir){
  if(!DIRS_SHORT[dir]) return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 2.6 3.1v1.2M12.2 17h.01"/></svg>`;
- const flip = dir==='ccw' ? ' transform="scale(-1,1) translate(-24,0)"' : '';
- return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"${flip}><path d="M12 4.5a7.5 7.5 0 1 1-6.4 3.6"/><path d="M5.2 3.4v4.9h4.9"/></svg>`;
+ /* zrkadlenie patri na skupinu vnutri ikony: na samotnom <svg> by ho prehliadac bral ako CSS posun a ikona by vosla do textu */
+ const flip = dir==='ccw' ? ' transform="translate(24,0) scale(-1,1)"' : '';
+ return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><g${flip}><path d="M12 4.5a7.5 7.5 0 1 1-6.4 3.6"/><path d="M5.2 3.4v4.9h4.9"/></g></svg>`;
 }
 
 /* ================= auth ================= */
@@ -1140,7 +1147,7 @@ function logout(){
 /* ---- vlastna fotka jazdca (len v tomto zariadeni) ---- */
 let coverTarget=null;
 /* Logo trate. Vstavane loga su subory appky; admin moze kazdej trati nahrat vlastne (ide do spolocnej databazy). */
-const SEED_LOGOS={t2:'img/logo-motokary-saris.png',t3:'img/logo-kart-one-arena.png',t5:'img/logo-monaco-grand-prix.png',t6:'img/logo-motokary-sliac.png',t7:'img/logo-motokary-tatry.png'};
+const SEED_LOGOS={t2:'img/logo-motokary-saris.png',t3:'img/logo-kart-one-arena.png',t5:'img/logo-monaco-grand-prix.png',t6:'img/logo-motokary-sliac.png',t7:'img/logo-motokary-tatry.png',t8:'img/logo-motokary-trebatice.png'};
 function logoFor(t){
  if(!t) return '';
  if(t.logo==='none') return '';
