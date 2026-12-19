@@ -34,7 +34,7 @@ Every project is an engine: a small automated machine for one boring problem. So
 - Cyprus Compliance Bridge: English-language paperwork for foreign owners of Cyprus companies. Market: Cyprus. Status: Archive.
 - LoanReady Market: Market analysis built on US Census data, ready for an SBA or bank loan application. Market: USA. Status: Archive.
 - RealAI.sk: A real estate listing rewriter: one brief in, three versions out (standard, emotional, premium) for Slovakia, Czechia and Cyprus. Market: Slovakia, Czechia, Cyprus. Status: Stripped for parts.
-- [sedne.](https://projektargo.com/sedne/): An app that shows you only the pieces that fit, put together as an outfit on your own photo, and sends you to the shop to buy them. Market: Slovakia and Czechia, then the EU. Status: Early access.
+- [sedne.](https://projektargo.com/sedne/): An app that shows you only the pieces that fit, put together as an outfit on your own photo, and sends you to the shop to buy them. Market: Slovakia and Czechia, then the EU. Status: Live.
 - [SoHO Ready](https://projektargo.com/soho-ready/): A free gap report that shows IVF clinics and tissue banks where they stand against the EU SoHO Regulation. Market: European Union. Status: Archive.
 - [PWD Ready](https://projektargo.com/platform-work/): A free gap snapshot that shows digital labour platforms what the EU Platform Work Directive will ask of them. Market: European Union. Status: Archive.
 - [EstateAML CY](https://projektargo.com/estate-aml-cy/): A free AML readiness snapshot for estate agents and property developers in Cyprus. Market: Cyprus. Status: Archive.
@@ -83,6 +83,7 @@ Every project is an engine: a small automated machine for one boring problem. So
 - [NRW Desk US](https://projektargo.com/nrw-desk-us/): Free NRW Snapshot for municipal water utilities: non-revenue water in gallons and dollars from their public audit, compared with Indiana's averages, within 2 business days. Market: US municipal water utilities, Indiana first. Status: Early access.
 - [TEOM Check FR](https://projektargo.com/teom-check-fr/): Free check for French local authorities: TEOM revenue against the net cost of the waste service, from their own budget documents, before the rate vote. Market: France – EPCI, waste syndicates and communes. Status: Early access.
 - [NMW Headroom Desk UK](https://projektargo.com/nmw-headroom-uk/): Free NMW Headroom Snapshot for UK employers: the effective hourly rate of the lowest-paid role after deductions and unpaid time, and the headroom today and from 1 April 2027. Market: UK employers with staff near the minimum wage. Status: Early access.
+- [Dýško Desk CZ](https://projektargo.com/dysko-desk-cz/): From 1 January 2027 employee tips in Czech restaurants are tax-free up to 7 % of monthly food-service income per company ID. Free Tip Limit Check: your limit, the split per employee and a payroll checklist. Market: Czech restaurants, pubs, cafés and payroll accountants. Status: Early access.
 
 Parked engines wait until one of the running ones proves demand. Stripped ones have become parts.
 Newer product pages: https://projektargo.com/sitemap-motory.xml

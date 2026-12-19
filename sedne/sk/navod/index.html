@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src https://tally.so; form-action 'none'; script-src 'self' https://*.posthog.com https://tally.so 'sha256-NdDn09VAtc3Lt52NL22VIrjvTmESs+OdDOcJ/6U1PtM=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-6nTfqXy7sYXNxsRrl3OHSfYQPokAv2MomO170dPtR+8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ako si vyskúšať sedne. · Krok po kroku</title>
+<meta name="description" content="Ako si vyskúšať appku sedne.: zápis na zoznam, inštalácia testovacej verzie, profil a prvý outfit na vlastnej fotke. Všetky obrazovky sú z testovacej verzie.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://projektargo.com/sedne/sk/navod/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/sedne/navod/">
+<link rel="alternate" hreflang="sk" href="https://projektargo.com/sedne/sk/navod/">
+<link rel="icon" href="/sedne/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sedne.">
+<meta property="og:title" content="Ako si vyskúšať sedne. · Krok po kroku">
+<meta property="og:description" content="Ako si vyskúšať appku sedne.: zápis na zoznam, inštalácia testovacej verzie, profil a prvý outfit na vlastnej fotke. Všetky obrazovky sú z testovacej verzie.">
+<meta property="og:url" content="https://projektargo.com/sedne/sk/navod/">
+<meta property="og:image" content="https://projektargo.com/sedne/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--raised:#141416;--ink:#F5F3EF;--mut:rgba(245,243,239,.74);--faint:rgba(245,243,239,.58);
+--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);
+--iris:linear-gradient(120deg,#B8A9FF,#8FE3E0 45%,#FFC6A8 80%,#B8A9FF);
+--serif:"Instrument Serif",ui-serif,Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;pointer-events:none;z-index:0;
+background:radial-gradient(34% 30% at 18% 18%,rgba(184,169,255,.14),transparent 100%),radial-gradient(30% 26% at 84% 10%,rgba(143,227,224,.09),transparent 100%);
+-webkit-mask-image:linear-gradient(#000 40%,transparent 85%);mask-image:linear-gradient(#000 40%,transparent 85%)}
+a{color:inherit}b{font-weight:600;color:var(--ink)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+h1{font:400 clamp(44px,7vw,84px)/1 var(--serif);letter-spacing:-.025em;margin:18px 0 18px}
+h2{font:400 clamp(32px,4.6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+h1 em,h2 em{font-style:italic;color:var(--mut)}
+h3{font:600 19px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s var(--ease),background .25s}
+.pill.solid{background:var(--ink);color:var(--bg)}.pill.solid:hover{transform:translateY(-1px)}
+.pill.ghost{background:var(--glass);border:1px solid var(--line);min-height:44px;padding:0 16px;font-size:13px}.pill.ghost:hover{background:var(--glass2)}
+.pill.xl{min-height:58px;padding:0 32px;font-size:17px}
+.pill:focus-visible,a:focus-visible{outline:2px solid #B8A9FF;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand svg{width:30px;height:30px;flex:none}
+.wm{font:400 24px/1 "Tenor Sans",var(--sans);letter-spacing:.04em}.wm i{font-style:normal;background:var(--iris);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:8px;align-items:center}
+.hero{padding:40px 0 44px;max-width:760px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:7px 13px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--iris)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:34em;margin:0 0 14px}
+.note{display:block;font-size:14px;color:var(--faint);max-width:40em}
+.get{padding:36px;border-radius:32px;background:var(--glass);border:1px solid var(--line);margin:0 0 72px}
+.get ol{list-style:none;counter-reset:g;margin:26px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.get li{counter-increment:g;position:relative;padding-top:54px}
+.get li::before{content:counter(g);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:400 22px/1 var(--serif);border:1px solid var(--line);background:var(--glass2)}
+.get p,.sec-h p,.step p{margin:0;color:var(--mut)}
+.get .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.sec{margin:0 0 76px;scroll-margin-top:24px}
+.sec-h{max-width:640px;margin:0 0 30px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.steps.four{grid-template-columns:repeat(4,1fr)}
+.steps.two{grid-template-columns:repeat(2,minmax(0,300px));justify-content:start}
+.step{display:flex;flex-direction:column;gap:18px}
+.scr{position:relative;width:100%;max-width:260px;aspect-ratio:540/1171;border-radius:30px;overflow:hidden;background:#0E0E12;border:1px solid rgba(255,255,255,.18);
+box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 40px 70px -34px rgba(0,0,0,.95)}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:30px;background:linear-gradient(105deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 22%,transparent 40%,transparent 70%,rgba(255,255,255,.05) 100%)}
+.scr img{display:block;width:100%;height:auto}
+.num{display:inline-block;font:400 15px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--faint);margin-bottom:8px;letter-spacing:.06em}
+.tips{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;padding:36px;border-radius:32px;background:var(--glass);border:1px solid var(--line);margin:0 0 76px}
+.tips ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.tips li{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);font-size:15px}
+.tips p{margin:12px 0 0;color:var(--mut)}
+.end{text-align:center;padding:24px 0 80px}
+.end p{color:var(--mut);max-width:32em;margin:0 auto 26px;font-size:18px}
+.end .act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+footer a{color:var(--mut)}footer .brand svg{width:22px;height:22px}
+@media (max-width:900px){.steps,.steps.four{grid-template-columns:repeat(2,1fr)}.get ol{grid-template-columns:1fr;gap:20px}.get li{padding:0 0 0 56px}.tips{grid-template-columns:1fr;gap:18px}}
+@media (max-width:560px){.nav .about{display:none}.hero{padding:22px 0 32px}.get,.tips{padding:26px 20px;border-radius:26px}
+.steps,.steps.four,.steps.two{grid-template-columns:1fr;gap:52px}.step{align-items:center;text-align:center;gap:16px}.step>div:last-child{order:-1}.scr{max-width:250px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://projektargo.com/sedne/sk/navod/#page", "url": "https://projektargo.com/sedne/sk/navod/", "name": "Ako si vyskúšať sedne. · Krok po kroku", "description": "Ako si vyskúšať appku sedne.: zápis na zoznam, inštalácia testovacej verzie, profil a prvý outfit na vlastnej fotke. Všetky obrazovky sú z testovacej verzie.", "inLanguage": "sk", "isPartOf": {"@id": "https://projektargo.com/sedne/sk/#page"}, "about": {"@id": "https://projektargo.com/sedne/#work"}}</script>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="https://projektargo.com/sedne/sk/"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8A9FF"/><stop offset=".5" stop-color="#8FE3E0"/><stop offset="1" stop-color="#FFC6A8"/></linearGradient></defs><path d="M10 44c0-14 8-20 14-22l4-1h8l4 1c6 2 14 8 14 22v4a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#F5F3EF"/><path d="M26 21c1 5 4 8 6 8s5-3 6-8" fill="none" stroke="#0B0B0C" stroke-width="3" stroke-linecap="round"/><path d="M27 21.5c1 4 3.5 6.5 5 6.5s4-2.5 5-6.5" fill="none" stroke="url(#gh)" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">sedne<i>.</i></span></a>
+<nav class="nav"><a class="pill ghost about" href="https://projektargo.com/sedne/sk/">O sedne.</a><a class="pill ghost" href="https://projektargo.com/sedne/navod/" hreflang="en" lang="en" aria-label="EN – Language: English">EN</a><a class="pill solid" href="https://tally.so/r/Qoo88l?src=guide-sk" target="_blank" rel="noopener" data-tally-open="Qoo88l" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-tally-hidden-src="guide-sk">Zapísať sa</a></nav>
+</header>
+<main>
+<section class="hero">
+<span class="badge"><i></i>Krok po kroku</span>
+<h1>Ako si vyskúšať <em>sedne.</em></h1>
+<p class="lead">Od zápisu na zoznam po prvý outfit na tvojej fotke. Všetky obrazovky nižšie sú z testovacej verzie appky.</p>
+<span class="note">Obrazovky ukazujú ukážkové kúsky z obchodov.</span>
+</section>
+<section class="get" id="ziskat"><span class="eyebrow">Skôr než začneš</span><h2>Ako získať appku</h2><ol><li><h3>Zapíš sa na zoznam</h3><p>Nechaj e-mail a napíš, aký telefón používaš. Trvá to pol minúty.</p></li><li><h3>Počkaj na odkaz</h3><p>Keď prídeš na rad, pošleme ti e-mailom odkaz na testovaciu verziu pre tvoj telefón.</p></li><li><h3>Nainštaluj a otvor</h3><p>Otvor odkaz v telefóne a nainštaluj testovaciu verziu. Android sa raz opýta, či inštaláciu povolíš; iPhone používa appku TestFlight od Apple.</p></li></ol>
+<div class="act"><a class="pill solid xl" href="https://tally.so/r/Qoo88l?src=guide-sk" target="_blank" rel="noopener" data-tally-open="Qoo88l" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-tally-hidden-src="guide-sk">Chcem byť medzi prvými</a><span class="note">Otvorí sa krátky formulár: e-mail a aký telefón používaš.</span></div></section>
+<section class="sec" id="k1"><div class="sec-h"><span class="eyebrow">Krok 1</span><h2>Prihlásenie</h2><p>Bez hesla. Stačí jednorazový kód z e-mailu.</p></div><ol class="steps"><li class="step"><div class="scr"><img src="/sedne/navod/img/01.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Úvodná obrazovka s tlačidlom Začať" loading="eager" decoding="async"></div><div><span class="num">01</span><h3>Začni</h3><p>Otvor sedne. a ťukni na <b>Začať</b>.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/02.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Pole na e-mail a tlačidlo Pokračovať" loading="eager" decoding="async"></div><div><span class="num">02</span><h3>Tvoj e-mail</h3><p>Napíš e-mail a ťukni na <b>Pokračovať</b>.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/03.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Pole na kód z e-mailu" loading="eager" decoding="async"></div><div><span class="num">03</span><h3>Kód z e-mailu</h3><p>Prepíš kód, ktorý ti prišiel, a ťukni na <b>Prihlásiť sa</b>.</p></div></li></ol></section><section class="sec" id="k2"><div class="sec-h"><span class="eyebrow">Krok 2</span><h2>Povedz stylistovi o sebe</h2><p>Päť krátkych obrazoviek. Všetko neskôr zmeníš v profile.</p></div><ol class="steps"><li class="step"><div class="scr"><img src="/sedne/navod/img/04.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Krok Vek s rokom a mesiacom narodenia" loading="lazy" decoding="async"></div><div><span class="num">04</span><h3>Vek</h3><p>Rok a mesiac narodenia. Appka je pre ľudí od 16 rokov.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/05.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Krok Tvoja postava s výškou, váhou a strihom" loading="lazy" decoding="async"></div><div><span class="num">05</span><h3>Tvoja postava</h3><p>Kolekcia, výška, váha a strih, ktorý ti sedí. Podľa toho stylista volí strihy a dĺžky.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/06.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Krok Veľkosti so zvolenými L a XL" loading="lazy" decoding="async"></div><div><span class="num">06</span><h3>Veľkosti</h3><p>Jedna alebo dve susedné veľkosti na vrch, k tomu nohavice a topánky. Dostaneš len kúsky, ktoré sú v tvojej veľkosti skladom.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/07.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Krok Štýl a rozpočet s farbami" loading="lazy" decoding="async"></div><div><span class="num">07</span><h3>Štýl a rozpočet</h3><p>Vyber štýly a farby, ktoré nosíš, a koľko chceš minúť za celý outfit.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/08.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Nahratá fotka celej postavy označená ako v poriadku" loading="lazy" decoding="async"></div><div><span class="num">08</span><h3>Tvoja fotka</h3><p>Zaškrtni súhlas a nahraj fotku celej postavy spredu. Appka ju za pár sekúnd skontroluje a povie, čo zlepšiť.</p></div></li></ol></section><section class="tips"><div><span class="eyebrow">Tvoja fotka</span><h2>Pre najlepší výsledok</h2><p>Fotky sú uložené súkromne a v profile ich kedykoľvek zmažeš.</p></div><ul><li>Celá postava od hlavy po päty</li><li>Čelom k fotoaparátu</li><li>Ruky voľne pri tele</li><li>Denné svetlo</li><li>Priliehavé oblečenie</li></ul></section><section class="sec" id="k3"><div class="sec-h"><span class="eyebrow">Krok 3</span><h2>Prvý outfit</h2><p>Stylista ho poskladá z aktuálnych zliav a ukáže ti ho na tebe.</p></div><ol class="steps four"><li class="step"><div class="scr"><img src="/sedne/navod/img/09.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Domovská obrazovka s tlačidlom Zložiť outfit" loading="lazy" decoding="async"></div><div><span class="num">09</span><h3>Zlož outfit</h3><p>Ťukni na <b>Zložiť outfit</b>.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/10.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Outfit so štyrmi kúskami a tlačidlom Ukáž to na mne" loading="lazy" decoding="async"></div><div><span class="num">10</span><h3>Pozri si kúsky</h3><p>Každý kúsok so značkou, veľkosťou a cenou. Čo sa ti nepáči, vymeň, a ťukni na <b>Ukáž to na mne</b>.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/11.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Priebeh obliekania outfitu na fotku" loading="lazy" decoding="async"></div><div><span class="num">11</span><h3>Obliekam ťa</h3><p>Appka oblieka tvoju fotku kúsok po kúsku. Chvíľu to trvá.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/12.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Outfit na vlastnej fotke s tlačidlom Kúpiť outfit" loading="lazy" decoding="async"></div><div><span class="num">12</span><h3>Outfit na tebe</h3><p><b>Kúpiť outfit</b> ťa pošle na stránku obchodu. Objednávaš priamo tam.</p></div></li></ol></section><section class="sec" id="k4"><div class="sec-h"><span class="eyebrow">Krok 4</span><h2>Čo ďalej</h2><p>Ešte dve miesta, ktoré sa oplatí poznať.</p></div><ol class="steps two"><li class="step"><div class="scr"><img src="/sedne/navod/img/13.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Kabínka s vlastnou fotkou a kúskami na vyskúšanie" loading="lazy" decoding="async"></div><div><span class="num">13</span><h3>Kabínka</h3><p>Ťukni na kúsok a oblečieme ho na teba. Ďalší kúsok sa oblieka na to, čo už máš na sebe.</p></div></li><li class="step"><div class="scr"><img src="/sedne/navod/img/14.jpg" width="540" height="1171" alt="Obrazovka z testovacej verzie: Ponuka so zľavnenými kúskami" loading="lazy" decoding="async"></div><div><span class="num">14</span><h3>Ponuka</h3><p>Zľavy v tvojej veľkosti, najväčšie prvé. Ktorýkoľvek kúsok si oblečieš na svojej fotke.</p></div></li></ol></section>
+<section class="end"><h2>Chceš to vyskúšať?</h2><p>Zapíš sa na zoznam a testovaciu verziu ti pošleme, keď prídeš na rad.</p><div class="act"><a class="pill solid xl" href="https://tally.so/r/Qoo88l?src=guide-sk" target="_blank" rel="noopener" data-tally-open="Qoo88l" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-tally-hidden-src="guide-sk">Chcem byť medzi prvými</a><a class="pill ghost" href="https://projektargo.com/sedne/sk/">Späť na sedne.</a></div></section>
+</main>
+<footer><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8A9FF"/><stop offset=".5" stop-color="#8FE3E0"/><stop offset="1" stop-color="#FFC6A8"/></linearGradient></defs><path d="M10 44c0-14 8-20 14-22l4-1h8l4 1c6 2 14 8 14 22v4a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#F5F3EF"/><path d="M26 21c1 5 4 8 6 8s5-3 6-8" fill="none" stroke="#0B0B0C" stroke-width="3" stroke-linecap="round"/><path d="M27 21.5c1 4 3.5 6.5 5 6.5s4-2.5 5-6.5" fill="none" stroke="url(#gf)" stroke-width="1.6" stroke-linecap="round"/></svg>sedne. je projekt Štefana Toporcera.</span><a href="https://projektargo.com/">projektargo.com</a></footer>
+</div>
+<script>
+(function(){var d=document;var s=d.createElement("script");s.src="https://tally.so/widgets/embed.js";s.async=true;d.body.appendChild(s);d.querySelectorAll("[data-tally-open]").forEach(function(a){a.addEventListener("click",function(ev){if(window.Tally&&Tally.openPopup){ev.preventDefault();Tally.openPopup(a.dataset.tallyOpen,{layout:"modal",width:+a.dataset.tallyWidth,overlay:true,hiddenFields:{src:a.dataset.tallyHiddenSrc}})}})});})();
+</script>
+</body>
+</html>
