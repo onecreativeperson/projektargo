@@ -277,6 +277,10 @@ animation:rise .8s var(--ease) both;animation-delay:var(--d)}
 .b2b .r{opacity:1;transform:none}
 @media (max-width:900px){.demo2{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento .card,.bento .card:nth-child(1),.bento .card:nth-child(2){grid-column:auto}.opener{padding:48px 0 20px}.ph{height:260px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none}.ly{opacity:1}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill.guide{background:transparent;color:var(--ink);border:1.5px solid var(--ink);min-height:48px;padding:0 22px}
+.pill.guide:hover{background:var(--glass2);transform:translateY(-1px)}
+.pill.guide svg{width:18px;height:18px;flex:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://projektargo.com/sedne/#page","url":"https://projektargo.com/sedne/","name":"sedne. · Get dressed before you buy","description":"A styling app that builds outfits in your size, shows them on your own photo and sends you to the shop only for the pieces that fit. In development for phone, web and desktop.","inLanguage":"en","about":{"@id":"https://projektargo.com/sedne/#work"}},{"@type":"CreativeWork","@id":"https://projektargo.com/sedne/#work","name":"sedne.","url":"https://projektargo.com/sedne/","description":"A styling app that builds outfits in your size, shows them on your own photo and sends you to the shop only for the pieces that fit. In development for phone, web and desktop.","inLanguage":"en","creator":{"@type":"Person","@id":"https://projektargo.com/#person","name":"Štefan Toporcer","url":"https://projektargo.com/"}}]}</script>
 <script>
@@ -288,7 +292,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <div class="wrap">
 <header>
 <a class="brand" href="https://projektargo.com/sedne/"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8A9FF"/><stop offset=".5" stop-color="#8FE3E0"/><stop offset="1" stop-color="#FFC6A8"/></linearGradient></defs><path d="M10 44c0-14 8-20 14-22l4-1h8l4 1c6 2 14 8 14 22v4a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#F5F3EF"/><path d="M26 21c1 5 4 8 6 8s5-3 6-8" fill="none" stroke="#0B0B0C" stroke-width="3" stroke-linecap="round"/><path d="M27 21.5c1 4 3.5 6.5 5 6.5s4-2.5 5-6.5" fill="none" stroke="url(#i)" stroke-width="1.6" stroke-linecap="round"/></svg><span class="wm">sedne<i>.</i></span></a>
-<nav class="nav"><a class="pill ghost tx" href="#why">For you</a><a class="pill ghost tx" href="#brands">For brands</a><a class="pill ghost" href="https://projektargo.com/sedne/sk/" hreflang="sk" lang="sk" aria-label="SK – Jazyk: Slovenčina">SK</a><a class="pill solid" href="#waitlist">Join the waitlist</a></nav>
+<nav class="nav"><a class="pill ghost tx" href="#why">For you</a><a class="pill ghost tx" href="#brands">For brands</a><a class="pill ghost" href="https://projektargo.com/sedne/navod/">Guide</a><a class="pill ghost" href="https://projektargo.com/sedne/sk/" hreflang="sk" lang="sk" aria-label="SK – Jazyk: Slovenčina">SK</a><a class="pill solid" href="#waitlist">Join the waitlist</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -296,8 +300,8 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <span class="badge"><i></i>In development</span>
 <h1>Stop scrolling. <em>Get dressed.</em></h1>
 <p class="lead">Only what fits you. On your own photo. Bought from the shop you know.</p>
-<a class="pill solid" href="#waitlist">I want early access</a>
-<span class="note">Just your email. One message when the app launches. · <a href="https://projektargo.com/sedne/navod/">How to try it, step by step</a></span>
+<div class="hero-cta"><a class="pill solid" href="#waitlist">I want early access</a><a class="pill guide" href="https://projektargo.com/sedne/navod/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 7.5h4M10 11.5h4M10 15.5h2"/></svg>How to try it, step by step</a></div>
+<span class="note">Just your email. One message when the app launches.</span>
 <p class="meaning">sedne is Slovak for “it fits you”.</p>
 <div class="plat"><b>Ready for</b><a href="https://projektargo.com/sedne/app/download/#iphone">iPhone</a><a href="https://projektargo.com/sedne/app/download/#android">Android</a><a href="https://projektargo.com/sedne/app/">Web</a></div>
 </div>
@@ -338,7 +342,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </section>
 <section class="wl r" id="waitlist">
 <div><span class="eyebrow">Waitlist</span><h2>Be first in line.</h2><p>Sedne isn&#x27;t in the stores yet. Leave your email and we&#x27;ll write once, when it&#x27;s ready. People on the list get it first.</p></div>
-<div class="open"><a class="pill solid xl" href="https://tally.so/r/q55jj8?src=landing-en" target="_blank" rel="noopener" data-tally-open="q55jj8" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-tally-hidden-src="landing-en">I want early access</a><span class="note">Opens a short form: your email and which phone you use.</span><a class="pill ghost" href="https://projektargo.com/sedne/navod/">How to try it, step by step</a></div>
+<div class="open"><a class="pill solid xl" href="https://tally.so/r/q55jj8?src=landing-en" target="_blank" rel="noopener" data-tally-open="q55jj8" data-tally-layout="modal" data-tally-width="520" data-tally-overlay="1" data-tally-hidden-src="landing-en">I want early access</a><span class="note">Opens a short form: your email and which phone you use.</span><a class="pill guide" href="https://projektargo.com/sedne/navod/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 7.5h4M10 11.5h4M10 15.5h2"/></svg>How to try it, step by step</a></div>
 </section>
 </main></div>
 <div class="marquee" aria-hidden="true"><div class="track"><span>T-shirt</span><span>Hoodie</span><span>Jacket</span><span>Trousers</span><span>Shoes</span><span>it fits</span><span>T-shirt</span><span>Hoodie</span><span>Jacket</span><span>Trousers</span><span>Shoes</span><span>it fits</span></div></div>
