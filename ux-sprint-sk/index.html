@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-4ghlzuKzWc8GtdMr5C8BVzDEmAE6mO0WfL6MLg6jcLM=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA=' 'sha256-6ZnMyt35bgMp67AHr0NfVdeR5lZeQ68wbSwHkf3DomI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Sprint · Od UX auditu po prototyp v kóde za 5 pracovných dní</title>
+<meta name="description" content="Seniorný UX/UI sprint pre softvérové tímy: audit jedného kľúčového toku, redizajn 3 obrazoviek a klikateľný prototyp v kóde do 5 pracovných dní. Pevná cena 2 400 €.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/ux-sprint-sk/">
+<link rel="alternate" hreflang="en" href="https://projektargo.com/ux-sprint/">
+<link rel="alternate" hreflang="sk" href="https://projektargo.com/ux-sprint-sk/">
+<link rel="alternate" hreflang="x-default" href="https://projektargo.com/ux-sprint/">
+<meta property="og:title" content="UX Sprint · Päť dní. Jeden tok. Prototyp v kóde.">
+<meta property="og:description" content="Seniorný UX/UI sprint pre softvérové tímy: audit jedného kľúčového toku, redizajn 3 obrazoviek a klikateľný prototyp v kóde do 5 pracovných dní. Pevná cena 2 400 €.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="UX Sprint · Päť dní. Jeden tok. Prototyp v kóde.">
+<meta property="og:url" content="https://projektargo.com/ux-sprint-sk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Big+Shoulders+Display:wght@800;900&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "UX Sprint", "url": "https://projektargo.com/ux-sprint-sk/", "serviceType": "Seniorný UX/UI sprint: UX audit jedného toku, redizajn 3 obrazoviek a klikateľný prototyp v kóde", "description": "Seniorný UX/UI sprint pre softvérové tímy: audit jedného kľúčového toku, redizajn 3 obrazoviek a klikateľný prototyp v kóde do 5 pracovných dní. Pevná cena 2 400 €.", "inLanguage": "sk", "areaServed": ["SK", "CZ", "EU"], "provider": {"@type": "Person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}, "offers": [{"@type": "Offer", "price": "2400", "priceCurrency": "EUR", "name": "UX Sprint"}, {"@type": "Offer", "price": "1900", "priceCurrency": "EUR", "name": "UX Sprint, prvé 3 sprinty"}]}</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+html,body{background:#0B1426;color:#E9E4D8;margin:0}
+:root{
+ --ink:#0B1426;--ink-2:#101C34;--line:rgba(233,228,216,.14);--line-2:rgba(233,228,216,.3);
+ --cream:#E9E4D8;--muted:#B9BCC4;--amber:#FFB000;--amber-2:#FFC63D;--go:#3DDC97;
+ --f-d:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+ --f-b:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+ --f-m:"Martian Mono",ui-monospace,Menlo,monospace;
+ --e-out:cubic-bezier(.16,1,.3,1);--e-pop:cubic-bezier(.34,1.56,.64,1);
+ --w:1240px;--nav:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px);-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--f-b);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--cream);text-underline-offset:3px}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0;font-weight:900}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.skip{min-height:44px;display:inline-flex;align-items:center;position:absolute;left:12px;top:-60px;z-index:60;background:var(--amber);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{top:10px}
+.eyebrow{width:fit-content;max-width:100%;font:500 12px/1.5 var(--f-m);text-transform:uppercase;letter-spacing:.14em;color:var(--amber);margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;background:var(--amber);color:var(--ink);font:700 17px/1.2 var(--f-b);letter-spacing:0;text-decoration:none;transition:background .2s,transform .2s var(--e-out)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+@media (hover:hover){.btn:hover{background:var(--amber-2);transform:translateY(-1px)}.links a:hover,.txt-link:hover{color:var(--amber)}}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(11,20,38,.96);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:20px;height:var(--nav)}
+.brand{display:flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;color:var(--cream);font:900 24px/1 var(--f-d);text-transform:uppercase;letter-spacing:.02em;direction:ltr;margin-right:auto;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.links{display:flex;gap:24px}
+.links a{color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.langs{display:flex;gap:0;font:500 12px var(--f-m);letter-spacing:.08em}
+.langs a,.langs span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;border-radius:6px;text-decoration:none}
+.langs span{color:var(--amber)}
+.l-short{display:none}
+@media (max-width:1020px){.links{display:none}}
+@media (max-width:420px){.nav-in{gap:8px}.l-long{display:none}.l-short{display:inline}.brand{font-size:21px}.brand svg{width:26px;height:26px}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(20px,4.5vh,64px) 0 clamp(52px,9vh,112px);
+ background-image:linear-gradient(rgba(233,228,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(233,228,216,.045) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+.big-t{position:absolute;right:-3vw;bottom:-7vw;font:900 clamp(220px,40vw,600px)/.8 var(--f-d);color:transparent;-webkit-text-stroke:1.5px rgba(255,176,0,.2);pointer-events:none;user-select:none;letter-spacing:-.02em;direction:ltr}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:clamp(28px,5vw,72px);align-items:end}
+h1{font:900 clamp(46px,5.6vw,82px)/.9 var(--f-d);text-transform:uppercase;letter-spacing:-.005em;margin:0 0 .3em;max-width:11em}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{font-size:clamp(17px,1.45vw,20px);color:var(--muted);max-width:34em;margin-bottom:24px}
+.price-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 32px;margin:0 0 8px}
+.price-row p{margin:0}
+.p-lbl{display:block;font:500 11px/1.4 var(--f-m);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.p-main{font:900 clamp(44px,4.8vw,66px)/.95 var(--f-d);font-variant-numeric:tabular-nums;color:var(--cream)}
+.p-intro{font:800 clamp(28px,2.7vw,36px)/1 var(--f-d);font-variant-numeric:tabular-nums;color:var(--amber)}
+.price-note{font-size:16px;color:var(--muted);max-width:34em;margin:16px 0 0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px}
+.txt-link{font-weight:700;color:var(--cream);min-height:44px;display:inline-flex;align-items:center}
+.console{position:relative;border:1px solid var(--line-2);border-radius:6px;background:linear-gradient(180deg,rgba(16,28,52,.94),rgba(11,20,38,.94));padding:16px 20px 8px;font:400 12.5px/1.5 var(--f-m)}
+.console::before,.console::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--amber)}
+.console::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.console::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.c-head{font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--amber);font-size:11px;margin:0 0 8px}
+.console dl{margin:0}
+.console .row{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.console dt{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding-top:1px}
+.console dd{margin:0;color:var(--cream)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:999px;background:var(--go);box-shadow:0 0 0 3px rgba(61,220,151,.22);margin-right:8px;vertical-align:1px}
+/* stage: T+0 -> T+5 */
+.stage{position:relative;height:470vh;height:470svh;border-top:1px solid var(--line)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,2vh,24px);padding:calc(var(--nav) + clamp(16px,3.2vh,32px)) 0 clamp(16px,3vh,32px)}
+.pin>.wrap{width:100%}
+.tl-head .eyebrow{margin-bottom:8px}
+.tl-head h2{font:900 clamp(32px,4.4vw,62px)/.95 var(--f-d);text-transform:uppercase}
+.tl-note{font-size:16px;color:var(--muted);margin:8px 0 0;max-width:40em}
+.tl-fig{min-height:0;height:100%}
+.fig{position:relative;height:100%}
+.tl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tl-port{display:none}
+.grid line{stroke:rgba(233,228,216,.07);stroke-width:1;stroke-dasharray:2 8}
+.ghost{fill:none;stroke:rgba(233,228,216,.26);stroke-width:2;stroke-dasharray:4 9}
+.leg{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 1}
+.js .leg{stroke-dashoffset:1}
+.node circle,.node rect{fill:var(--ink);stroke:rgba(233,228,216,.55);stroke-width:2.5;transition:fill .3s,stroke .3s}
+.node.on circle{fill:var(--amber);stroke:var(--amber)}
+.node.go.on rect{fill:var(--go);stroke:var(--go)}
+.node .t{font:500 21px var(--f-m);fill:var(--amber)}
+.node .n{font:700 19px var(--f-b);fill:var(--cream);text-transform:uppercase;letter-spacing:.06em}
+.node.go .n{fill:var(--go)}
+.tl-port .node .t{font-size:21px}
+.rider circle{fill:var(--cream)}
+.rider .halo{fill:var(--amber);opacity:.25}
+.tl-foot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:block;margin-bottom:16px}
+.js .steps li{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s var(--e-out),transform .35s var(--e-out),visibility 0s linear .35s}
+.js .steps li.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.st-t{display:inline-block;font:500 13px var(--f-m);color:var(--amber);letter-spacing:.06em;margin-right:12px}
+.st-n{font:800 clamp(26px,2.8vw,38px)/1 var(--f-d);text-transform:uppercase}
+.st-b{display:block;color:var(--muted);font-size:clamp(16px,1.2vw,17px);max-width:38em;margin-top:8px}
+.bars{display:flex;gap:8px;margin-top:16px}
+.bars i{display:block;width:32px;height:4px;border-radius:999px;background:var(--line-2)}
+.bars i.on{background:var(--amber)}
+.readouts{margin:0;border:1px solid var(--line-2);border-radius:6px;padding:8px 16px;font:400 12px/1.4 var(--f-m)}
+.ro{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.ro:first-child{border-top:0}
+.ro dt{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.ro dd{margin:0;color:var(--cream);font-variant-numeric:tabular-nums;text-align:right}
+.ro.price dd{color:var(--amber)}
+html:not(.js) .stage{height:auto}
+html:not(.js) .pin{position:static;height:auto;display:block;padding:72px 0}
+html:not(.js) .tl-fig{height:clamp(240px,46vw,560px);margin:24px auto}
+html:not(.js) .rider,html:not(.js) .bars,html:not(.js) .readouts{display:none}
+@media (max-width:699px){
+ .tl-land{display:none}.tl-port{display:block}
+ .tl-foot{grid-template-columns:minmax(0,1fr);gap:12px}
+ .readouts{order:-1;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:8px 12px}
+ .ro{display:block;padding:8px 0;border-top:0}
+ .ro dt{font-size:11px}.ro dd{text-align:left;font-size:12px}
+ .ro.price{display:none}
+ .tl-note{display:none}
+}
+/* sections */
+.sec{padding:clamp(64px,11vh,132px) 0;border-top:1px solid var(--line)}
+.sec h2{font:900 clamp(38px,5.2vw,76px)/.92 var(--f-d);text-transform:uppercase}
+.sec-head{margin-bottom:clamp(28px,5vh,56px)}
+.pl-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:start}
+.manifest{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.manifest li{display:grid;grid-template-columns:3.4em minmax(0,1fr);column-gap:8px;padding:24px 0;border-top:1px solid var(--line)}
+.manifest .no{font:500 13px/2.1 var(--f-m);color:var(--amber);grid-row:span 2}
+.manifest h3{font:800 clamp(24px,2.3vw,30px)/1.05 var(--f-d);text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.manifest p{color:var(--muted);margin:0;max-width:36em}
+.offboard{border:1px dashed var(--line-2);border-radius:6px;padding:24px 24px 8px;margin-top:8px}
+.offboard h3{font:500 12px var(--f-m);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:12px}
+.offboard ul{list-style:none;margin:0 0 16px;padding:0}
+.offboard li{padding:8px 0 8px 24px;position:relative;border-top:1px dashed var(--line)}
+.offboard li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:2px;background:var(--muted)}
+.offboard p{font-size:16px;color:var(--muted)}
+.pr-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end}
+.big{font:900 clamp(92px,13vw,190px)/.82 var(--f-d);font-variant-numeric:tabular-nums;margin:clamp(20px,4vh,40px) 0 16px;letter-spacing:-.01em}
+.big .p-lbl{margin-bottom:16px}
+.pr-intro{color:var(--muted);max-width:28em;margin-bottom:24px}
+.after{color:var(--muted);font-size:16px;margin:16px 0 0;max-width:28em}
+.pr-intro b{color:var(--amber)}
+.price-card{border:1px solid var(--line-2);border-radius:6px;padding:clamp(16px,2.5vw,32px);background:var(--ink-2)}
+.pay{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:16px}
+.pay caption{text-align:left;font:500 11px var(--f-m);text-transform:uppercase;letter-spacing:.14em;color:var(--amber);padding-bottom:8px}
+.pay th,.pay td{padding:12px 0;border-top:1px solid var(--line);text-align:right;font-weight:700}
+.pay thead th{font:500 11px var(--f-m);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-top:0;padding-top:0}
+.pay tbody th{text-align:left;font-weight:400;color:var(--muted);padding-right:12px}
+.pay td{padding-left:16px;white-space:nowrap}
+.terms{list-style:none;margin:0 0 16px;padding:0}
+.terms li{padding:8px 0 8px 24px;position:relative;border-top:1px dashed var(--line)}
+.terms li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:999px;background:var(--amber)}
+.terms li:first-child::before{background:var(--go)}
+.why{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.why b{color:var(--cream)}
+.esa{position:relative;overflow:hidden}
+.esa-grid,.crew-grid,.priv-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.esa .orbit{position:absolute;left:-8vw;bottom:-14vw;width:clamp(320px,46vw,680px);height:auto;pointer-events:none;opacity:.9}
+.esa-body p,.crew-body p{color:var(--muted);max-width:36em}
+.esa-body p:first-child,.crew-body p:first-child{color:var(--cream);font-size:clamp(18px,1.5vw,21px)}
+.esa-body .btn{margin-top:8px}
+.faq-list{border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:700;font-size:clamp(17px,1.4vw,20px);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--amber),var(--amber)) center/14px 2px no-repeat,linear-gradient(var(--amber),var(--amber)) center/2px 14px no-repeat;transition:transform .25s var(--e-out)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);max-width:44em;margin:0 0 24px}
+.priv{padding:clamp(48px,8vh,88px) 0}
+.priv h2{font-size:clamp(30px,3.4vw,44px)}
+.priv p{font-size:16px;color:var(--muted);max-width:46em}
+footer{border-top:1px solid var(--line);padding:40px 0 96px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.foot p{margin:0;font-size:16px}
+.foot p a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--e-out),transform .7s var(--e-out)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:899px){
+ .hero-grid,.pl-grid,.pr-grid,.esa-grid,.crew-grid,.priv-grid{grid-template-columns:minmax(0,1fr)}
+ .console{max-width:520px}
+ .big-t{bottom:auto;top:40%;right:-14vw}
+}
+@media (max-width:420px){
+ body{font-size:17px}
+ h1{font-size:clamp(40px,12.2vw,50px)}
+ .hero .eyebrow{font-size:11px;letter-spacing:.1em}
+ .hero .eyebrow::before{display:none}
+ .lead{font-size:16.5px;margin-bottom:16px}
+ .p-main{font-size:44px}
+ .console .row{grid-template-columns:7.2em minmax(0,1fr)}
+ .pay tbody th{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important}
+ .js .rv{opacity:1;transform:none}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="#top" aria-label="UX Sprint"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#E9E4D8" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="14.6" ry="5.6" fill="none" stroke="#FFB000" stroke-width="1.6" transform="rotate(-24 16 16)"/><circle cx="26.6" cy="11.2" r="2.4" fill="#FFB000"/><path d="M11.2 21.4 16 9.6l4.8 11.8M13 17.2h6" fill="none" stroke="#E9E4D8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>UX Sprint</span></a>
+<nav class="links" aria-label="Menu"><a href="#timeline">Letový plán</a><a href="#payload">Čo dostanete</a><a href="#early">Cena</a><a href="#esa">Návrhy pre ESA</a><a href="#faq">Otázky</a></nav>
+<div class="langs"><a href="https://projektargo.com/ux-sprint/" hreflang="en" lang="en" title="English version">EN</a><span lang="sk" aria-current="true">SK</span></div>
+<a class="btn sm" href="https://tally.so/r/4ajBXO?ref=uxs-nav"><span class="l-long">Objednať sprint</span><span class="l-short">Objednať</span></a>
+</div></header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+<div class="big-t" aria-hidden="true">T+5</div>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Misia K2 · seniorný UX/UI ako subdodávka</p>
+<h1 id="h1">Päť dní.<br>Jeden tok.<br>Prototyp v <em>kóde</em>.</h1>
+<p class="lead">Pre softvérové tímy a agentúry bez seniorného UX/UI dizajnéra: audit jedného kľúčového toku, redizajn 3 obrazoviek a klikateľný prototyp v kóde do 5 pracovných dní od dodania vstupov.</p>
+<div class="price-row">
+<p class="p-main"><span class="p-lbl">Pevná cena</span>2 400 €</p>
+<p class="p-intro"><span class="p-lbl">Prvé 3 sprinty</span>1 900 €</p>
+</div>
+<div class="acts"><a class="btn" href="https://tally.so/r/4ajBXO?ref=uxs-hero">Objednať UX Sprint</a><a class="txt-link" href="#timeline">Pozrieť letový plán</a></div>
+<p class="price-note">Konečná cena, nie som platiteľ DPH. Cena je pevná ešte pred začiatkom, takže nenarastie.</p>
+</div>
+<aside class="console" aria-labelledby="c-head">
+<p class="c-head" id="c-head">Sprint v skratke</p>
+<dl><div class="row"><dt>Stav</dt><dd><span class="dot" aria-hidden="true"></span>Prijímam objednávky</dd></div><div class="row"><dt>Kapacita</dt><dd>1 sprint naraz</dd></div><div class="row"><dt>Trvanie</dt><dd>5 pracovných dní</dd></div><div class="row"><dt>Go / No-go</dt><dd>po audite, T+2</dd></div><div class="row"><dt>Náklad</dt><dd>audit · 3 obrazovky · prototyp v kóde</dd></div><div class="row"><dt>Cena</dt><dd>2 400 € · zamknutá</dd></div></dl>
+</aside>
+</div>
+</section>
+<!-- Stage T+0 -> T+5: okno 0.06-0.90 progresu = 5 úsekov; úsek i kreslí uzol i -> i+1, krok = cieľový uzol -->
+<section class="stage" id="timeline" aria-labelledby="tl-h" data-dec="," data-audit-wait="beží" data-audit-on="hotový" data-proto-off="offline" data-proto-on="beží">
+<div class="pin">
+<div class="wrap tl-head">
+<p class="eyebrow">Letový plán</p>
+<h2 id="tl-h">Od T+0 po T+5, jeden pracovný deň na úsek</h2>
+<p class="tl-note">T počíta pracovné dni od chvíle, keď dodáte vstupy.</p>
+</div>
+<div class="wrap tl-fig"><div class="fig"><svg class="tl tl-land" viewBox="0 95 1200 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Letový plán sprintu: šesť míľnikov od T+0, dodanie vstupov, po T+5, odovzdanie. Bod go alebo no-go je v T+2."><g class="grid"><line x1="0" x2="1200" y1="140" y2="140"/><line x1="0" x2="1200" y1="220" y2="220"/><line x1="0" x2="1200" y1="300" y2="300"/><line x1="0" x2="1200" y1="380" y2="380"/><line x1="0" x2="1200" y1="460" y2="460"/></g><path class="ghost" d="M90 400 C125 394, 230 382, 300 365 M300 365 C370 348, 440 322, 510 300 M510 300 C580 278, 650 254, 720 235 M720 235 C790 216, 865 201, 930 185 M930 185 C995 169, 1080 148, 1110 140"/><g class="legs"><path class="leg" pathLength="1" d="M90 400 C125 394, 230 382, 300 365"/><path class="leg" pathLength="1" d="M300 365 C370 348, 440 322, 510 300"/><path class="leg" pathLength="1" d="M510 300 C580 278, 650 254, 720 235"/><path class="leg" pathLength="1" d="M720 235 C790 216, 865 201, 930 185"/><path class="leg" pathLength="1" d="M930 185 C995 169, 1080 148, 1110 140"/></g><g class="node" transform="translate(90 400)"><circle r="9"/><text class="t" y="46" text-anchor="middle">T+0</text><text class="n" y="74" text-anchor="middle">Vstupy</text></g><g class="node" transform="translate(300 365)"><circle r="9"/><text class="t" y="46" text-anchor="middle">T+1</text><text class="n" y="74" text-anchor="middle">Audit</text></g><g class="node go" transform="translate(510 300)"><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)"/><text class="t" y="46" text-anchor="middle">T+2</text><text class="n" y="74" text-anchor="middle">Go / No-go</text></g><g class="node" transform="translate(720 235)"><circle r="9"/><text class="t" y="46" text-anchor="middle">T+3</text><text class="n" y="74" text-anchor="middle">Redizajn</text></g><g class="node" transform="translate(930 185)"><circle r="9"/><text class="t" y="46" text-anchor="middle">T+4</text><text class="n" y="74" text-anchor="middle">Prototyp</text></g><g class="node" transform="translate(1110 140)"><circle r="9"/><text class="t" y="46" text-anchor="middle">T+5</text><text class="n" y="74" text-anchor="middle">Odovzdanie</text></g><g class="rider" transform="translate(90 400)"><circle class="halo" r="18"/><circle r="7"/></g></svg><svg class="tl tl-port" viewBox="8 22 384 236" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Letový plán sprintu: šesť míľnikov od T+0, dodanie vstupov, po T+5, odovzdanie. Bod go alebo no-go je v T+2."><g class="grid"><line x1="0" x2="400" y1="60" y2="60"/><line x1="0" x2="400" y1="130" y2="130"/><line x1="0" x2="400" y1="200" y2="200"/><line x1="0" x2="400" y1="270" y2="270"/></g><path class="ghost" d="M36 236 C47 232, 81 223, 104 212 M104 212 C127 201, 149 184, 172 170 M172 170 C195 156, 218 141, 240 128 M240 128 C262 115, 285 104, 306 92 M306 92 C327 80, 354 60, 364 54"/><g class="legs"><path class="leg" pathLength="1" d="M36 236 C47 232, 81 223, 104 212"/><path class="leg" pathLength="1" d="M104 212 C127 201, 149 184, 172 170"/><path class="leg" pathLength="1" d="M172 170 C195 156, 218 141, 240 128"/><path class="leg" pathLength="1" d="M240 128 C262 115, 285 104, 306 92"/><path class="leg" pathLength="1" d="M306 92 C327 80, 354 60, 364 54"/></g><g class="node" transform="translate(36 236)"><circle r="9"/><text class="t" y="-18" text-anchor="middle">T+0</text></g><g class="node" transform="translate(104 212)"><circle r="9"/><text class="t" y="-18" text-anchor="middle">T+1</text></g><g class="node go" transform="translate(172 170)"><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)"/><text class="t" y="-18" text-anchor="middle">T+2</text></g><g class="node" transform="translate(240 128)"><circle r="9"/><text class="t" y="-18" text-anchor="middle">T+3</text></g><g class="node" transform="translate(306 92)"><circle r="9"/><text class="t" y="-18" text-anchor="middle">T+4</text></g><g class="node" transform="translate(364 54)"><circle r="9"/><text class="t" y="-18" text-anchor="middle">T+5</text></g><g class="rider" transform="translate(36 236)"><circle class="halo" r="18"/><circle r="7"/></g></svg></div></div>
+<div class="wrap tl-foot">
+<div class="tl-steps"><ol class="steps" aria-live="polite"><li data-i="0"><span class="st-t">T+0</span><span class="st-n">Vstupy</span><span class="st-b">Úvodný hovor na 30 minút, prístup k produktu alebo snímky obrazovky a jeden tok, ktorý opravíme. Čas beží.</span></li><li data-i="1"><span class="st-t">T+1</span><span class="st-n">Audit</span><span class="st-b">Prejdem tok na mobile aj počítači, spustím sken prístupnosti a porovnám ho so vzormi z hotových aplikácií (Mobbin).</span></li><li data-i="2"><span class="st-t">T+2</span><span class="st-n">Go / No-go</span><span class="st-b">Dostanete audit: problémy zoradené podľa dopadu, každý s opravou. Pokračujete, alebo tu skončíte a nad zálohu neplatíte nič.</span></li><li data-i="3"><span class="st-t">T+3</span><span class="st-n">Redizajn</span><span class="st-b">Tri kľúčové obrazovky prerobené vo Figme podľa zistení z auditu.</span></li><li data-i="4"><span class="st-t">T+4</span><span class="st-n">Prototyp</span><span class="st-b">Klikateľný prototyp v kóde pre mobil aj počítač, v HTML a CSS alebo v Reacte.</span></li><li data-i="5"><span class="st-t">T+5</span><span class="st-n">Odovzdanie</span><span class="st-b">Jedno kolo úprav, písomná správa, súbory a odovzdávací hovor.</span></li></ol><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<dl class="readouts" aria-hidden="true">
+<div class="ro"><dt>Deň</dt><dd data-r="day">T+0.0</dd></div>
+<div class="ro"><dt>Audit</dt><dd data-r="audit">beží</dd></div>
+<div class="ro"><dt>Obrazovky</dt><dd data-r="screens">0/3</dd></div>
+<div class="ro"><dt>Prototyp</dt><dd data-r="proto">offline</dd></div>
+<div class="ro price"><dt>Cena</dt><dd>2 400 € · zamknutá</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<section class="sec" id="payload" aria-labelledby="pl-h">
+<div class="wrap">
+<div class="sec-head rv"><p class="eyebrow">Náklad</p><h2 id="pl-h">Čo pristane v T+5</h2></div>
+<div class="pl-grid">
+<ol class="manifest rv"><li><span class="no">01</span><h3>Správa z auditu</h3><p>Problémy jedného kľúčového toku zoradené podľa dopadu na vašich používateľov, každý s konkrétnou opravou.</p></li><li><span class="no">02</span><h3>Redizajn 3 kľúčových obrazoviek</h3><p>Vo Figme, pripravený pre vašich vývojárov.</p></li><li><span class="no">03</span><h3>Klikateľný prototyp v kóde</h3><p>HTML a CSS alebo React, pre mobil aj počítač. Prejde naším skenom prístupnosti bez kritických a závažných chýb.</p></li><li><span class="no">04</span><h3>Úpravy a odovzdanie</h3><p>Jedno kolo úprav, písomná správa a odovzdávací hovor.</p></li></ol>
+<aside class="offboard rv" aria-labelledby="off-h"><h3 id="off-h">Nie je na palube</h3><ul><li>Testovanie so skutočnými používateľmi</li><li>Zapracovanie do vášho produkčného kódu</li><li>Ďalšie obrazovky nad tri</li></ul><p>Každú z týchto prác nacením za 60 €/h, a len s vaším súhlasom.</p></aside>
+</div>
+</div>
+</section>
+<section class="sec" id="early" aria-labelledby="pr-h">
+<div class="wrap pr-grid">
+<div class="pr-left rv">
+<p class="eyebrow">Cena</p>
+<h2 id="pr-h">Jedna cena, známa pred T+0</h2>
+<p class="big"><span class="p-lbl">UX Sprint, pevná cena</span>2 400 €</p>
+<p class="pr-intro">Prvé 3 sprinty: <b>1 900 €</b>, výmenou za súhlas s anonymnou prípadovou štúdiou.</p>
+<a class="btn" href="https://tally.so/r/4ajBXO?ref=uxs-price">Objednať UX Sprint</a>
+<p class="after">Po odoslaní formulára vám e-mailom pošlem najbližší voľný termín začiatku.</p>
+</div>
+<div class="price-card rv">
+<table class="pay"><caption>Platby</caption><thead><tr><td></td><th scope="col">Štandard</th><th scope="col">Prvé 3</th></tr></thead><tbody><tr><th scope="row">40 % pri objednávke</th><td>960 €</td><td>760 €</td></tr><tr><th scope="row">60 % pri odovzdaní, T+5</th><td>1 440 €</td><td>1 140 €</td></tr></tbody></table>
+<ul class="terms"><li>Stop v T+2: audit si nechávate a nad zálohu neplatíte nič.</li><li>Práca nad rozsah: 60 €/h, len po vašom písomnom súhlase.</li><li>Konečné ceny, nie som platiteľ DPH.</li></ul>
+<p class="why"><b>Prečo táto cena:</b> rozsah je pevný (jeden tok, tri obrazovky, jeden prototyp), takže celú sumu poznáte ešte pred T+0. Zmeniť sa môže len práca navyše, ktorú sami schválite.</p>
+</div>
+</div>
+</section>
+<section class="sec esa" id="esa" aria-labelledby="esa-h">
+<svg class="orbit" viewBox="0 0 600 600" aria-hidden="true"><ellipse cx="300" cy="300" rx="290" ry="110" fill="none" stroke="rgba(233,228,216,.12)" stroke-width="1.5" transform="rotate(-18 300 300)"/><ellipse cx="300" cy="300" rx="200" ry="74" fill="none" stroke="rgba(255,176,0,.28)" stroke-width="1.5" stroke-dasharray="4 8" transform="rotate(-18 300 300)"/><circle cx="300" cy="300" r="44" fill="none" stroke="rgba(233,228,216,.2)" stroke-width="1.5"/><circle cx="487" cy="241" r="6" fill="#FFB000"/></svg>
+<div class="wrap esa-grid">
+<div class="rv"><p class="eyebrow">Pre návrhy projektov</p><h2 id="esa-h">Píšete návrh pre ESA?</h2></div>
+<div class="esa-body rv"><p>Slovenské tímy, ktoré chystajú návrh, napríklad do výzvy ESA Requesting Party Activity pre Slovensko, môžu UX zahrnúť do rozpočtu. Pošlem cenovú ponuku s hodinami a hodinovou sadzbou 60 €/h do vášho rozpisu ceny a krátke vyhlásenie o záujme.</p><p>Či pôjde UX do rozpočtu ako subdodávka alebo ako externá služba, určujú pravidlá výzvy a vaše rozhodnutie.</p><a class="btn" href="https://tally.so/r/4ajBXO?ref=uxs-esa">Vyžiadať ponuku s hodinami</a></div>
+</div>
+</section>
+<section class="sec" id="crew" aria-labelledby="crew-h">
+<div class="wrap crew-grid">
+<div class="rv"><p class="eyebrow">Posádka</p><h2 id="crew-h">Kto sedí za pultom</h2></div>
+<div class="crew-body rv"><p>Štefan Toporcer, produktový dizajnér od roku 2009: najprv grafika a motion, potom digitálne produkty pre fintech, potom zdravotníctvo.</p><p>AI používam na rešerš vzorov, texty v rozhraní a kód prototypu. Dizajnové rozhodnutia a finálny výstup sú moje. Vždy len jeden sprint naraz.</p><p>Audit beží na <a href="https://projektargo.com/ux-audit-sk/">Argo UX Audit</a>, mojom motore na sken prístupnosti a UX.</p></div>
+</div>
+</section>
+<section class="sec" id="faq" aria-labelledby="faq-h">
+<div class="wrap">
+<div class="sec-head rv"><h2 id="faq-h">Otázky</h2></div>
+<div class="faq-list rv"><details><summary>Čo od nás potrebujete pred T+0?</summary><p>Prístup k produktu alebo testovaciemu prostrediu (stačia aj snímky obrazovky), jeden tok, ktorý opravíme, a 30 minút s človekom, ktorý pozná jeho používateľov. Päť dní začne plynúť, keď to dostanem.</p></details><details><summary>Môžeme skončiť po audite?</summary><p>Áno. V T+2 dostanete audit. Ak redizajn nechcete, skončíme a nad 40 % zálohu neplatíte nič.</p></details><details><summary>V čom je prototyp postavený?</summary><p>V HTML a CSS alebo v Reacte, podľa vašej technológie. Beží v prehliadači na mobile aj počítači. Je to prototyp, nie produkčný kód.</p></details><details><summary>Testujete s používateľmi?</summary><p>V sprinte nie. Audit je odborné posúdenie a automatický sken prístupnosti.</p></details><details><summary>V akom jazyku pracujete?</summary><p>Po slovensky, česky a anglicky. Úvodný hovor aj odovzdanie môžu prebehnúť aj písomne.</p></details></div>
+</div>
+</section>
+<section class="sec priv" id="privacy" aria-labelledby="priv-h">
+<div class="wrap priv-grid">
+<h2 id="priv-h">Súkromie</h2>
+<div><p>UX Sprint ponúka Štefan Toporcer zo Slovenska. Kontakt: <a href="mailto:stefan@projektargo.com">stefan@projektargo.com</a></p><p>Objednávkový formulár beží na Tally. Pýta sa na pracovný e-mail, firmu a tok, ktorý treba opraviť, plus nepovinné podrobnosti. Odpovede použijem len na odpoveď k sprintu.</p><p><b>Meranie.</b> Návštevy a kliknutia počítam cez PostHog (servery v EÚ) bez cookies: do vášho zariadenia sa nič neukladá a IP adresy sú anonymizované. Vidím len, ako sa stránka používa, nie kto ste.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot">
+<a class="btn" href="https://tally.so/r/4ajBXO?ref=uxs-footer">Objednať UX Sprint</a>
+<p><a href="https://projektargo.com/">Navrhol a postavil Štefan Toporcer · Projekt Argo</a></p>
+</div></footer>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';if(q){document.querySelectorAll('a[hreflang],link[rel="alternate"][hreflang]').forEach(function(l){var v=new URL(l.href,location.href);if(v.origin===location.origin){v.searchParams.set('ref',q);l.href=v.toString();}});}document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script>(function(){
+var d=document,w=window,rm=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function range(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function eo(t){return 1-Math.pow(1-t,3)}
+var rv=[].slice.call(d.querySelectorAll('.rv'));
+if(rm||!('IntersectionObserver' in w)){rv.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.1});rv.forEach(function(e){io.observe(e)})}
+var st=d.getElementById('timeline');if(!st)return;
+var L=st.dataset,svgs=[].slice.call(st.querySelectorAll('svg.tl')),items=[].slice.call(st.querySelectorAll('.steps li')),bars=[].slice.call(st.querySelectorAll('.bars i')),R={};
+[].forEach.call(st.querySelectorAll('[data-r]'),function(e){R[e.getAttribute('data-r')]=e});
+var legs,lens,nodes,rider,last=-1,step=-1,ticking=false;
+function pick(){var v=svgs.filter(function(s){return s.getBoundingClientRect().width>0})[0]||svgs[0];legs=[].slice.call(v.querySelectorAll('.leg'));lens=legs.map(function(p){return p.getTotalLength()});nodes=[].slice.call(v.querySelectorAll('.node'));rider=v.querySelector('.rider');last=-1}
+function prog(){var r=st.getBoundingClientRect(),t=r.height-w.innerHeight;return t>0?clamp(-r.top/t,0,1):0}
+function render(p){
+ var u=range(p,.06,.9)*5,i;
+ for(i=0;i<legs.length;i++){legs[i].style.strokeDashoffset=String(1-eo(clamp(u-i,0,1)))}
+ var li=clamp(Math.floor(u),0,legs.length-1),pt=legs[li].getPointAtLength(lens[li]*eo(clamp(u-li,0,1)));
+ rider.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');
+ nodes.forEach(function(n,j){n.classList.toggle('on',u>=j-.001)});
+ R.day.textContent='T+'+u.toFixed(1).replace('.',L.dec);
+ R.audit.textContent=u>=2?L.auditOn:L.auditWait;
+ R.screens.textContent=Math.round(clamp(u-2,0,1)*3)+'/3';
+ R.proto.textContent=u>=4?L.protoOn:L.protoOff;
+ var s=clamp(Math.ceil(u-.02),0,5);
+ if(s!==step){step=s;items.forEach(function(e,j){e.classList.toggle('on',j===s)});bars.forEach(function(b,j){b.classList.toggle('on',j<=s)})}
+}
+function frame(){ticking=false;var p=prog();if(Math.abs(p-last)>.0003){last=p;render(p)}}
+function req(){if(!ticking){ticking=true;w.requestAnimationFrame(frame)}}
+pick();render(prog());
+w.addEventListener('scroll',req,{passive:true});
+w.addEventListener('resize',function(){pick();req()});
+})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
