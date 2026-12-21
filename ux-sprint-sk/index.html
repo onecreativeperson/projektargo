@@ -224,6 +224,56 @@ footer{border-top:1px solid var(--line);padding:40px 0 96px}
  *,*::before,*::after{transition:none!important}
  .js .rv{opacity:1;transform:none}
 }
+/* sx: realtime spacecraft and Earth */
+.sx-c{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none}
+.sx body>main,.sx body>section,.sx body>footer{position:relative;z-index:1}
+.sx .hero{background:none;border:0}
+.sx .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,3,9,.72),rgba(1,3,9,.45) 38%,transparent 62%);pointer-events:none}
+.sx .big-t{display:none}
+.sx .sec,.sx .stage,.sx footer,.sx-solid{background:#0B1426}
+.sx #payload{position:relative;background:none;padding:0;border:0}
+.sx #payload>.wrap:first-child{position:absolute;left:0;right:0;top:calc(var(--nav) + clamp(28px,7vh,80px));z-index:2}
+.sx #payload .sec-head{margin:0}
+.sx-solid{position:relative;padding:clamp(56px,10vh,120px) 0;border-top:1px solid var(--line)}
+.sx .hero-grid{align-items:stretch;row-gap:clamp(24px,5vh,56px)}
+.sx .hero-copy{align-self:center}
+.sx-slot{min-height:380px}
+.sx .console{background:rgba(7,13,27,.78);max-width:none}
+@media (min-width:900px){
+ .sx .hero-grid{grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr)}
+ .sx .console{grid-column:1/-1}
+ .sx .console dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+}
+.sx-stage{position:relative;height:620vh;height:620svh}
+.sx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sx-pin::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,3,9,.8),rgba(1,3,9,.5) 28%,transparent 48%)}
+.sx-cap{position:absolute;inset:0;margin:auto;max-width:var(--w);pointer-events:none}
+.sx-cap div{position:absolute;left:clamp(16px,4vw,40px);top:52%;width:min(28%,340px);opacity:0;transform:translateY(calc(-50% + 28px));transition:opacity .18s,transform 0s .18s}
+.sx-cap div.on{opacity:1;transform:translateY(-50%);transition:opacity .5s .2s var(--e-out),transform .7s .2s var(--e-out)}
+.sx-cap span{display:block;font:500 13px var(--f-m);color:var(--amber);margin-bottom:12px}
+.sx-cap b{display:block;text-wrap:balance;font:900 clamp(34px,4.2vw,60px)/.94 var(--f-d);text-transform:uppercase}
+.sx-cap i{display:block;font-style:normal;color:#D3D6DC;margin-top:12px}
+.sx-hud{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}
+.sx-hud.on{opacity:1}
+.sx-hud svg{position:absolute;inset:0;width:100%;height:100%}
+.sx-hud path{fill:none;stroke-width:1.25;opacity:.9}
+.sx-hud em{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(16px,4vh,36px);font:500 11px var(--f-m);font-style:normal;color:#E9E4D8;letter-spacing:.04em;background:rgba(5,10,22,.82);padding:6px 10px;border-radius:4px}
+.sx-tag{position:absolute;left:0;top:0;padding:8px 12px;background:rgba(5,10,22,.82);border-left:3px solid var(--c);border-radius:0 4px 4px 0;white-space:nowrap}
+.sx-tag b{display:block;font:500 14px/1.35 var(--f-m);color:#fff}
+.sx-tag i{display:block;font:400 12px/1.4 var(--f-m);color:#C3C8D2}
+@media (max-width:899px){
+ .sx .hero::before{background:linear-gradient(180deg,rgba(1,3,9,.7),rgba(1,3,9,.5) 60%,transparent 80%)}
+ .sx-slot{height:min(104vw,560px)}
+ .sx-pin::before{background:linear-gradient(0deg,rgba(1,3,9,.88),rgba(1,3,9,.55) 26%,transparent 44%)}
+ .sx-cap div{top:auto;bottom:clamp(20px,5vh,48px);width:auto;right:clamp(16px,4vw,40px);transform:translateY(20px)}
+ .sx-cap div.on{transform:none}
+ .sx-cap i{font-size:16px;margin-top:8px}.sx-cap span{margin-bottom:6px}
+ .sx-tag{padding:5px 8px}.sx-tag b{font-size:11px}.sx-tag i{font-size:10px}
+ .sx-hud em{bottom:auto;top:calc(var(--nav) + 12px)}
+ .sx #payload>.wrap:first-child{top:calc(var(--nav) + 34px)}
+}
+@media (max-height:480px){.sx-cap i{display:none}}
+@media (prefers-reduced-motion:reduce){.sx-hud,.sx-cap{display:none}.sx-stage{height:auto}.sx-pin{position:relative;height:100vh}}
 </style>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -370,6 +420,7 @@ pick();render(prog());
 w.addEventListener('scroll',req,{passive:true});
 w.addEventListener('resize',function(){pick();req()});
 })();</script>
+<script src="/ux-sprint/space.js" data-base="/ux-sprint/" defer></script>
 <script src="/argo-nav.js" defer></script>
 </body>
 </html>
