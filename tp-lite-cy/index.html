@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-SpreJWz71SMzCOQv4V5DCzVV7S9Q5rMyGb66RWXT0Ds=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-yLuYxmzInHJydCgXQYwiHvAlzrO1uqwY3YwikD6y6gU=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-SpreJWz71SMzCOQv4V5DCzVV7S9Q5rMyGb66RWXT0Ds=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-vNcak/pVnXbbyFgrsu9pLHD0sZwER1R1j4jam7bL6wk=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="generator" content="projektargo-motor">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -229,7 +229,7 @@ function cl(v){return Math.max(0,Math.min(1,v));}
 function frame(){var r=st.getBoundingClientRect(),vh=innerHeight,p=cl(-r.top/Math.max(1,r.height-vh));
 if(Math.abs(p-last)>0.0005&&r.bottom>0&&r.top<vh){last=p;var moved=0;
 rows.forEach(function(row,i){var o=+row.dataset.old,n=+row.dataset.new,a=.1+i*.17,t=cl((p-a)/.2);t=1-Math.pow(1-t,3);
-var mk=row.querySelector('.mk.new');mk.style.left=((o+(n-o)*t)/4*100)+'%';row.style.opacity=String(.45+.55*cl((p-a+.08)/.08));if(t>.98)moved++;});
+var mk=row.querySelector('.mk.new');mk.style.left=((o+(n-o)*t)/4*100)+'%';row.style.opacity='1';if(t>.98)moved++;});
 if(cnt)cnt.textContent=String(moved);}
 requestAnimationFrame(frame);}
 requestAnimationFrame(frame);})();</script>
