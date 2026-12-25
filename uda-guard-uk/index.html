@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-t++pchNiM3cQB46rK52kAGOLLnhIQXpEZInOI6DfCic=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-olordxgF/628xrtDTFSjDvKR495FJJ5pglumPn4bvaA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="projektargo-motor">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDA Clawback Guard UK · NHS dental year-end clawback snapshot</title>
+<meta name="description" content="For NHS dental practices in England: a free Year-End Clawback Snapshot of your projected UDA and unscheduled care delivery, £ exposure below 96 % and UDAs per day each dentist needs by 31 March. By e-mail in 2 working days.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://projektargo.com/uda-guard-uk/">
+<meta property="og:title" content="UDA Clawback Guard UK · NHS dental year-end clawback snapshot">
+<meta property="og:description" content="For NHS dental practices in England: a free Year-End Clawback Snapshot of your projected UDA and unscheduled care delivery, £ exposure below 96 % and UDAs per day each dentist needs by 31 March. By e-mail in 2 working days.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:image:alt" content="UDA Clawback Guard UK · NHS dental year-end clawback snapshot">
+<meta property="og:url" content="https://projektargo.com/uda-guard-uk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&amp;family=Titan+One&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "UDA Clawback Guard UK", "url": "https://projektargo.com/uda-guard-uk/", "serviceType": "NHS dental contract year-end delivery forecast (UDAs and unscheduled care)", "description": "For NHS dental practices in England: a free Year-End Clawback Snapshot of your projected UDA and unscheduled care delivery, £ exposure below 96 % and UDAs per day each dentist needs by 31 March. By e-mail in 2 working days.", "inLanguage": "en", "areaServed": ["GB-ENG"], "provider": {"@type": "Person", "name": "Štefan Toporcer", "url": "https://projektargo.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "description": "Get the free Year-End Clawback Snapshot"}}</script>
+<style>
+/* Concept: the surgery's charting card for the contract year – mint charting paper, two arches of rounded tooth cells (routine UDAs above, unscheduled care below) filling month by month toward a dashed 96 % gum line, with a coral clawback pocket where the projection falls short. */
+:root{--paper:#E9F3EE;--card:#FBFDFB;--ink:#0F2A26;--text:#22403B;--muted:#4A625D;--rule:#BFD6CC;--teal:#16685A;--teal-d:#0C4A40;--coral:#C2412D;--coral-l:#FBD9CF;--enamel:#FFFDF6;--max:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--text);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 32px;opacity:.35;z-index:-1}
+a{color:inherit}
+section{scroll-margin-top:84px}
+.w{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"Anonymous Pro",ui-monospace,monospace}
+h1,h2,h3{font-family:"Titan One","Nunito Sans",sans-serif;font-weight:400;color:var(--ink);line-height:1.04;letter-spacing:-.005em}
+h2{font-size:clamp(30px,4.2vw,50px)}
+.kick{font-family:"Anonymous Pro",monospace;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;padding:15px 24px;border-radius:999px;transition:background .2s}
+.btn:hover{background:#A63524}
+.btn:focus-visible,.tl:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.tl{font-weight:700;color:var(--teal-d);text-underline-offset:4px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(233,243,238,.94);border-bottom:1px solid var(--rule)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink);white-space:nowrap}
+.brand svg{flex:none}
+.links{display:flex;gap:22px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.nav .btn{padding:10px 18px;font-size:15px}
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,72px);margin:16px 0 22px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.lead{font-size:19px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:30px}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:28px 28px 8px 28px;padding:22px 22px 18px;box-shadow:0 18px 40px -24px rgba(15,42,38,.45);position:relative}
+.card .hd{display:flex;justify-content:space-between;gap:12px;font-family:"Anonymous Pro",monospace;font-size:13px;color:var(--muted);border-bottom:1px dashed var(--rule);padding-bottom:10px;margin-bottom:8px}
+.chart{width:100%;height:auto;display:block}
+.chart .cell{fill:var(--enamel);stroke:#9FC2B5;stroke-width:1.5}
+.chart .fill{fill:var(--teal)}
+.chart .fill.u{fill:#3E8F80}
+.chart .proj{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:4 4}
+.chart .gum{stroke:var(--coral);stroke-width:2;stroke-dasharray:7 5}
+.chart .gl{font:700 13px "Anonymous Pro",monospace;fill:var(--coral)}
+.chart .mo{font:700 12px "Anonymous Pro",monospace;fill:var(--muted);text-anchor:middle}
+.chart .arch{font:700 12px "Anonymous Pro",monospace;fill:var(--teal-d);letter-spacing:.12em}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.readout div{background:var(--paper);border-radius:14px;padding:10px 12px}
+.readout b{display:block;font-family:"Titan One",sans-serif;font-weight:400;font-size:24px;color:var(--ink);line-height:1.1}
+.readout b.c{color:var(--coral)}
+.readout span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+.ill{position:absolute;top:-14px;right:22px;background:var(--ink);color:#fff;font:700 11px "Anonymous Pro",monospace;letter-spacing:.1em;padding:5px 10px;border-radius:6px}
+/* why */
+.why{padding:80px 0;background:var(--card);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.why h2{max-width:16em}
+.year{list-style:none;position:relative;margin:44px 0 52px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.year::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--teal) 0 66%,var(--coral-l) 66% 100%)}
+.stop{position:relative;padding:40px 14px 0 0}
+.stop::before{content:"";position:absolute;top:8px;left:0;width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--teal)}
+.stop.now::before{border-color:var(--coral);background:var(--coral)}
+.stop .d{font-family:"Anonymous Pro",monospace;font-weight:700;font-size:14px;color:var(--ink)}
+.stop p{font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.fact{padding:22px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px}
+.fact .n{font-family:"Titan One",sans-serif;font-size:30px;color:var(--coral);line-height:1}
+.fact p{color:var(--ink)}
+.src{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.src a{color:var(--teal-d)}
+.big{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:22px;padding:26px 28px;margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.big b{font-family:"Titan One",sans-serif;font-weight:400;font-size:clamp(40px,6vw,68px);color:var(--coral-l);line-height:1}
+.big p{color:#E4EFEA}
+.big .src,.big .src a{color:#B9D3CA}
+/* how */
+.how{padding:84px 0}
+.how .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.book{border:2px solid var(--ink);border-radius:6px 26px 26px 6px;background:var(--enamel);overflow:hidden}
+.slot{display:grid;grid-template-columns:92px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.slot:last-child{border-bottom:0}
+.slot .t{background:var(--ink);color:#fff;font-family:"Anonymous Pro",monospace;font-weight:700;font-size:14px;padding:20px 14px;line-height:1.3}
+.slot .t b{display:block;font-family:"Titan One",sans-serif;font-weight:400;font-size:28px;color:var(--coral-l)}
+.slot .b{padding:20px 22px}
+.slot h3{font-size:22px;margin-bottom:6px}
+.slot:nth-child(2) .b{margin-left:24px;border-left:3px solid var(--coral-l)}
+.slot:nth-child(3) .b{margin-left:48px;border-left:3px solid var(--coral)}
+/* snapshot */
+.snap{padding:84px 0;background:linear-gradient(180deg,var(--paper),#DCEBE4)}
+.snap .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.doc{background:#fff;border-radius:4px;box-shadow:0 30px 60px -30px rgba(15,42,38,.5);padding:34px clamp(18px,4vw,48px);max-width:900px;margin:0 auto;position:relative;transform:rotate(-.4deg)}
+.doc::after{content:"ILLUSTRATIVE – FICTIONAL PRACTICE";position:absolute;top:18px;right:-8px;background:var(--coral);color:#fff;font:700 11px "Anonymous Pro",monospace;letter-spacing:.1em;padding:6px 12px;border-radius:4px 0 0 4px}
+.doc h3{font-size:26px;margin:8px 0 4px;padding-right:120px}
+.doc .meta{font-family:"Anonymous Pro",monospace;font-size:13.5px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid #E1ECE7;vertical-align:top}
+.tbl th{font-family:"Anonymous Pro",monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tbl td.r{font-family:"Anonymous Pro",monospace;font-weight:700;color:var(--ink);white-space:nowrap}
+.tbl .bad{color:var(--coral)}
+.tw{overflow-x:auto}
+.doc h4{font-size:15px;font-weight:800;color:var(--ink);margin:18px 0 6px}
+.doc ol{padding-left:22px;font-size:15px}
+.doc ol li{margin:4px 0}
+.doc .disc{margin-top:18px;font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:12px}
+/* early */
+.early{padding:84px 0}
+.early .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.ticket{background:var(--ink);color:#E4EFEA;border-radius:22px;padding:30px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket .p{font-family:"Titan One",sans-serif;font-size:clamp(38px,5vw,56px);color:#fff;line-height:1}
+.ticket .p small{font-family:"Nunito Sans",sans-serif;font-size:17px;font-weight:600;color:#B9D3CA}
+.ticket ul{list-style:none;margin:20px 0;border-top:1px dashed #3E5A55}
+.ticket li{padding:10px 0 10px 26px;border-bottom:1px dashed #3E5A55;position:relative}
+.ticket li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:4px;background:var(--coral)}
+.ticket .why-p{font-size:14.5px;color:#B9D3CA}
+.ticket .btn{margin-top:18px}
+/* faq */
+.faq{padding:20px 0 84px}
+.faq .w{max-width:900px}
+details{border-top:1px solid var(--rule);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Titan One",sans-serif;color:var(--coral);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px}
+/* privacy */
+.priv{padding:60px 0;background:var(--card);border-top:1px solid var(--rule)}
+.priv .w{max-width:900px}
+.priv h2{font-size:32px;margin-bottom:16px}
+.priv p{margin:10px 0;font-size:15.5px}
+footer{background:var(--ink);color:#C9DDD6;padding:40px 0;font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff}
+footer .btn{color:#fff}
+@media (max-width:980px){
+.links{display:none}
+.hero .w,.how .w,.early .w{grid-template-columns:minmax(0,1fr);gap:36px}
+.facts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+body{font-size:16px}
+.w{padding:0 16px}
+.nav .w{height:60px}
+.brand span{font-size:15px}
+.nav .btn{padding:9px 14px;font-size:14px}
+.hero{padding:36px 0 52px}
+.lead{font-size:17px}
+.card{padding:18px 12px 14px;border-radius:22px 22px 8px 22px}
+.readout{grid-template-columns:minmax(0,1fr)}
+.readout div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.readout span{text-align:right}
+.year{grid-template-columns:minmax(0,1fr);margin:30px 0 36px;padding-left:34px}
+.year::before{left:8px;right:auto;top:0;bottom:0;width:6px;height:auto;background:linear-gradient(180deg,var(--teal) 0 66%,var(--coral-l) 66% 100%)}
+.stop{padding:0 0 18px}
+.stop::before{left:-34px;top:2px}
+.fact{grid-template-columns:40px minmax(0,1fr)}
+.big{grid-template-columns:minmax(0,1fr);gap:10px;padding:22px}
+.slot{grid-template-columns:minmax(0,1fr)}
+.slot .t{padding:12px 16px;display:flex;gap:12px;align-items:center}
+.slot .t b{font-size:22px}
+.slot:nth-child(2) .b,.slot:nth-child(3) .b{margin-left:0}
+.doc{transform:none;padding-top:46px}
+.doc::after{top:12px;right:0;font-size:10px}
+.doc h3{padding-right:0}
+.tbl{font-size:14px}
+.tbl thead{display:none}
+.tbl tr{display:block;border-bottom:2px solid var(--rule);padding:6px 0}
+.tbl td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;border:0;padding:5px 0}
+.tbl td::before{content:attr(data-l);font:700 12px "Anonymous Pro",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl td:first-child{font-weight:800;color:var(--ink)}
+.tbl td.r{white-space:normal}
+.ticket{padding:24px 20px}
+}
+@media (max-width:360px){
+.brand span{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+.chart .fill{transform-box:fill-box;transform-origin:top;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.chart .fill.u{transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+</head>
+<body>
+<header class="nav">
+<div class="w">
+<a class="brand" href="#top" aria-label="UDA Clawback Guard UK, top of page"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 6c3-3 6-2 9-.5C18-1 22 3 24 6c2 4 0 8-1 12-1 5-2 9-4 9-3 0-2-8-4-8s-1 8-4 8c-2 0-3-4-4-9C6 14 3 10 6 6z" fill="#FFFDF6" stroke="#0F2A26" stroke-width="2"/><path d="M8 15h14" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/></svg><span>UDA Clawback Guard</span></a>
+<nav class="links" aria-label="Sections"><a href="#why">Why now</a><a href="#how">How it works</a><a href="#snapshot">Example</a><a href="#early">Early access</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="https://tally.so/r/RWLllv?ref=site-nav">Free snapshot</a>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="w">
+<div>
+<p class="kick">NHS dental contracts · England · year end 31 March 2027</p>
+<h1>Two lines to hit 96&nbsp;%. <em>Know your clawback</em> before it lands.</h1>
+<p class="lead">This is the first contract year in which unscheduled care is reconciled separately from routine UDAs. Send the figures you already have in Compass and get a free Year-End Clawback Snapshot: projected delivery on both lines, your £ exposure and the UDAs per day each dentist needs until 31 March.</p>
+<div class="ctas"><a class="btn" href="https://tally.so/r/RWLllv?ref=site-hero">Get the free snapshot</a><a class="tl" href="#snapshot">See an example</a></div>
+<p class="note">By e-mail within 2 working days. No patient data. Not legal or accounting advice.</p>
+</div>
+<figure class="card" aria-label="Illustrative chart of a fictional practice">
+<span class="ill">ILLUSTRATIVE</span>
+<div class="hd"><span>Contract year 2026/27</span><span>Apr → Mar</span></div>
+<svg class="chart" viewBox="0 0 580 400" role="img" aria-labelledby="chT chD">
+<title id="chT">Illustrative contract-year chart</title>
+<desc id="chD">Two rows of month cells, April to March. Top row: routine UDAs per month as a share of the monthly target. Bottom row: unscheduled care courses of treatment. A dashed line marks 96 percent. December to March are projections at the current pace: 91.0 percent routine and 85.8 percent unscheduled care.</desc>
+<text class="arch" x="20" y="16">ROUTINE UDAs</text>
+<rect class="cell" x="60" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:0ms" x="64" y="56" width="26" height="90" rx="9"/><text class="mo" x="77.0" y="42">A</text><rect class="cell" x="102" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:60ms" x="106" y="56" width="26" height="95" rx="9"/><text class="mo" x="119.0" y="42">M</text><rect class="cell" x="144" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:120ms" x="148" y="56" width="26" height="92" rx="9"/><text class="mo" x="161.0" y="42">J</text><rect class="cell" x="186" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:180ms" x="190" y="56" width="26" height="96" rx="9"/><text class="mo" x="203.0" y="42">J</text><rect class="cell" x="228" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:240ms" x="232" y="56" width="26" height="94" rx="9"/><text class="mo" x="245.0" y="42">A</text><rect class="cell" x="270" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:300ms" x="274" y="56" width="26" height="91" rx="9"/><text class="mo" x="287.0" y="42">S</text><rect class="cell" x="312" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:360ms" x="316" y="56" width="26" height="97" rx="9"/><text class="mo" x="329.0" y="42">O</text><rect class="cell" x="354" y="52" width="34" height="110" rx="12"/><rect class="fill" style="--d:420ms" x="358" y="56" width="26" height="96" rx="9"/><text class="mo" x="371.0" y="42">N</text><rect class="cell" x="396" y="52" width="34" height="110" rx="12"/><rect class="proj" x="400" y="56" width="26" height="93" rx="9"/><text class="mo" x="413.0" y="42">D</text><rect class="cell" x="438" y="52" width="34" height="110" rx="12"/><rect class="proj" x="442" y="56" width="26" height="93" rx="9"/><text class="mo" x="455.0" y="42">J</text><rect class="cell" x="480" y="52" width="34" height="110" rx="12"/><rect class="proj" x="484" y="56" width="26" height="93" rx="9"/><text class="mo" x="497.0" y="42">F</text><rect class="cell" x="522" y="52" width="34" height="110" rx="12"/><rect class="proj" x="526" y="56" width="26" height="93" rx="9"/><text class="mo" x="539.0" y="42">M</text>
+<line class="gum" x1="60" x2="562" y1="154" y2="154"/>
+<text class="gl" x="56" y="158" text-anchor="end">96 %</text>
+<rect class="cell" x="60" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:300ms" x="64" y="230" width="26" height="82" rx="9"/><text class="mo" x="77.0" y="336">A</text><rect class="cell" x="102" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:360ms" x="106" y="222" width="26" height="90" rx="9"/><text class="mo" x="119.0" y="336">M</text><rect class="cell" x="144" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:420ms" x="148" y="226" width="26" height="86" rx="9"/><text class="mo" x="161.0" y="336">J</text><rect class="cell" x="186" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:480ms" x="190" y="220" width="26" height="92" rx="9"/><text class="mo" x="203.0" y="336">J</text><rect class="cell" x="228" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:540ms" x="232" y="224" width="26" height="88" rx="9"/><text class="mo" x="245.0" y="336">A</text><rect class="cell" x="270" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:600ms" x="274" y="227" width="26" height="85" rx="9"/><text class="mo" x="287.0" y="336">S</text><rect class="cell" x="312" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:660ms" x="316" y="221" width="26" height="91" rx="9"/><text class="mo" x="329.0" y="336">O</text><rect class="cell" x="354" y="206" width="34" height="110" rx="12"/><rect class="fill u" style="--d:720ms" x="358" y="222" width="26" height="90" rx="9"/><text class="mo" x="371.0" y="336">N</text><rect class="cell" x="396" y="206" width="34" height="110" rx="12"/><rect class="proj u" x="400" y="224" width="26" height="88" rx="9"/><text class="mo" x="413.0" y="336">D</text><rect class="cell" x="438" y="206" width="34" height="110" rx="12"/><rect class="proj u" x="442" y="224" width="26" height="88" rx="9"/><text class="mo" x="455.0" y="336">J</text><rect class="cell" x="480" y="206" width="34" height="110" rx="12"/><rect class="proj u" x="484" y="224" width="26" height="88" rx="9"/><text class="mo" x="497.0" y="336">F</text><rect class="cell" x="522" y="206" width="34" height="110" rx="12"/><rect class="proj u" x="526" y="224" width="26" height="88" rx="9"/><text class="mo" x="539.0" y="336">M</text>
+<line class="gum" x1="60" x2="562" y1="214" y2="214"/>
+<text class="gl" x="56" y="218" text-anchor="end">96 %</text>
+<text class="arch" x="20" y="388">UNSCHEDULED CARE</text>
+</svg>
+<div class="readout">
+<div><b class="c">91.0&nbsp;%</b><span>routine UDAs, projected</span></div>
+<div><b class="c">85.8&nbsp;%</b><span>unscheduled care, projected</span></div>
+<div><b>£22,250</b><span>possible clawback if pace holds</span></div>
+</div>
+</figure>
+</div>
+</section>
+
+<section class="why" id="why">
+<div class="w">
+<p class="kick">Why now</p>
+<h2>The 2026/27 year has a second line to watch.</h2>
+<ol class="year" aria-label="Contract year 2026/27">
+<li class="stop"><span class="d">1 Apr 2026</span><p>Unscheduled care mandate starts.</p></li>
+<li class="stop"><span class="d">30 Oct 2026</span><p>Window opens for NHS England to reduce the required urgent treatments.</p></li>
+<li class="stop now"><span class="d">Now</span><p>The pace of the remaining months decides the result.</p></li>
+<li class="stop"><span class="d">31 Mar 2027</span><p>Year end: 96&nbsp;% needed on both lines.</p></li>
+<li class="stop"><span class="d">By September</span><p>Reconciliation completed.</p></li>
+</ol>
+<div class="facts">
+<div class="fact"><span class="n">01</span><p>Below 96&nbsp;% of contracted UDAs, a financial clawback is applied up to 100&nbsp;% of the activity target and the contract can get a breach notice. Between 96&nbsp;% and 100&nbsp;%, the missing activity is carried into the next year.<span class="src">Source: <a href="https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-01672/en-us">NHSBSA, year-end reconciliation FAQ</a></span></p></div>
+<div class="fact"><span class="n">02</span><p>From 1 April 2026, mandatory services contracts of 100 UDAs or more must deliver 8.2&nbsp;% of their contract value as unscheduled care.<span class="src">Source: <a href="https://www.england.nhs.uk/long-read/preparing-for-nhs-dental-quality-and-payment-contract-reforms/">NHS England, preparing for contract reforms</a></span></p></div>
+<div class="fact"><span class="n">03</span><p>Unscheduled care is separated from routine care at year end, and you need 96&nbsp;% of it to avoid clawback on that element. The £15 fixed payment per course of treatment is not clawed back.<span class="src">Source: <a href="https://www.bda.org/advice/your-dental-business/nhs-contracts-and-tendering/unscheduled-care-mandate-what-it-means-for-you">BDA, unscheduled care mandate</a></span></p></div>
+<div class="fact"><span class="n">04</span><p>The required number is the contract value divided by £10,000, times 11, rounded up. Between 30 October and 31 March NHS England may reduce it, in writing, by no more than 15&nbsp;%.<span class="src">Source: <a href="https://www.legislation.gov.uk/uksi/2026/265/made">SI 2026/265, regulations 13A and 17A</a></span></p></div>
+<div class="big"><b>£900m</b><p>clawed back from NHS dentists in England over two years – one pound in every seven they were paid, according to a BBC investigation.<span class="src">Source: <a href="https://dentistry.co.uk/2026/03/05/nhs-contract-clawback-at-900-million-in-past-two-years/">Dentistry.co.uk, 5 March 2026</a></span></p></div>
+</div>
+</div>
+</section>
+
+<section class="how" id="how">
+<div class="w">
+<div>
+<p class="kick">How it works</p>
+<h2>Three short appointments. No chair time.</h2>
+<p style="margin-top:18px">You keep your PMS and Compass. The snapshot only reads the numbers you send.</p>
+</div>
+<div class="book">
+<div class="slot"><div class="t"><b>1</b>2 min</div><div class="b"><h3>Fill in the form</h3><p>Contracted UDAs, UDA value, delivered so far and its date, unscheduled care numbers, and which dentists work until 31 March.</p></div></div>
+<div class="slot"><div class="t"><b>2</b>2 days</div><div class="b"><h3>We project both lines</h3><p>Your pace to date, the working days left and planned leave give a projected % for routine UDAs and for unscheduled care, and the £ gap to 96&nbsp;%.</p></div></div>
+<div class="slot"><div class="t"><b>3</b>Inbox</div><div class="b"><h3>You get the snapshot</h3><p>A one-page e-mail: projection, exposure, UDAs per dentist-day needed and five concrete steps for the rest of the year.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="snap" id="snapshot">
+<div class="w">
+<div class="top"><div><p class="kick">What you get</p><h2>Year-End Clawback Snapshot</h2></div><a class="tl" href="https://tally.so/r/RWLllv?ref=site-example">Get yours for free</a></div>
+<article class="doc">
+<p class="meta">Figures to 30 Nov 2026 · 82 working days left (England bank holidays excluded)</p>
+<h3>Example Dental Care Ltd</h3>
+<p class="meta">7,200 contracted UDAs · £31.00 per UDA · 3 dentists</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Line</th><th>Delivered</th><th>Projected 31 Mar</th><th>Gap to 96&nbsp;%</th><th>Exposure</th></tr></thead>
+<tbody>
+<tr><td data-l="Line">Routine UDAs</td><td data-l="Delivered" class="r">4,410</td><td data-l="Projected 31 Mar" class="r bad">6,550 · 91.0&nbsp;%</td><td data-l="Gap to 96 %" class="r">+2,502 UDAs</td><td data-l="Exposure" class="r bad">£20,150</td></tr>
+<tr><td data-l="Line">Unscheduled care (246 required)</td><td data-l="Delivered" class="r">142</td><td data-l="Projected 31 Mar" class="r bad">211 · 85.8&nbsp;%</td><td data-l="Gap to 96 %" class="r">+95 courses</td><td data-l="Exposure" class="r bad">£2,100</td></tr>
+</tbody></table></div>
+<h4>What 96&nbsp;% needs per dentist-day</h4>
+<p style="font-size:15px">21.8 UDAs per dentist-day from 1 December, against 14.5 so far – mainly because one dentist leaves at the end of January.</p>
+<h4>Five steps</h4>
+<ol>
+<li>Ask about a locum or extra sessions to cover February and March.</li>
+<li>Book unscheduled care slots every day to reach 24 courses a month.</li>
+<li>Check Compass monthly against this projection.</li>
+<li>Raise the shortfall early with your commissioner.</li>
+<li>Give the exposure figure to your accountant for the year-end accounts.</li>
+</ol>
+<p class="disc">Exposure here = shortfall to 100&nbsp;% × UDA value, and £60 per undelivered unscheduled course of treatment, used only when a line ends below 96&nbsp;%. Informative overview, not legal or accounting advice.</p>
+</article>
+</div>
+</section>
+
+<section class="early" id="early">
+<div class="w">
+<div>
+<p class="kick">Early access</p>
+<h2>Monthly tracking, when the snapshot is not enough.</h2>
+<p style="margin-top:18px">The paid version is not on sale yet. Tell us in the form if you want it and you will be first to hear when it opens. No payment now.</p>
+</div>
+<div class="ticket">
+<p class="p">from €79 <small>a month (about £69)</small></p>
+<p class="why-p">+ €290 one-off setup per contract</p>
+<ul>
+<li>Monthly re-projection of both lines from your Compass or PMS figures</li>
+<li>Alert when the pace drops below what 96&nbsp;% needs</li>
+<li>A summary for your mid-year review</li>
+<li>A year-end figure your accountant can use</li>
+</ul>
+<p class="why-p">Why this price: a single shortfall costs more. In a published example, 93&nbsp;% on 6,000 UDAs at £30 meant £12,600 clawed back (<a href="https://zmartly.co.uk/news-insights/uda-clawback-accounting">zmartly</a>).</p>
+<a class="btn" href="https://tally.so/r/RWLllv?ref=site-early">Get the free snapshot</a>
+</div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="w">
+<p class="kick">FAQ</p>
+<h2 style="margin-bottom:20px">Questions</h2>
+<details><summary>Do you need any patient data?</summary><p>No. Only contract totals and delivery counts that you already see in Compass or your practice software, plus how many days each dentist works.</p></details>
+<details><summary>Is this legal or accounting advice?</summary><p>No. The snapshot is an informative projection from the figures you send. Your contract, your commissioner and your accountant have the final word.</p></details>
+<details><summary>Does it work for Wales, Scotland or Northern Ireland?</summary><p>No. It is built for NHS dental contracts in England only.</p></details>
+<details><summary>What if NHS England reduced our unscheduled care number?</summary><p>Enter the number you now have in writing. The snapshot uses whatever required number you give.</p></details>
+<details><summary>Who is behind this?</summary><p>Štefan Toporcer, an independent product designer. See the section below.</p></details>
+</div>
+</section>
+
+<section class="priv" id="privacy">
+<div class="w">
+<h2>Privacy</h2>
+<p>UDA Clawback Guard UK is operated by Štefan Toporcer, an individual based in Slovakia (not a registered company). Contact: <a href="mailto:stefan@projektargo.com">stefan@projektargo.com</a></p>
+<p>The form collects your work e-mail, practice name, website, name, country, role, contract and delivery figures, dentists' working days (initials only), practice software and whether you want the paid version. It is used only to prepare and send your snapshot and to tell you about the paid version if you asked for it.</p>
+<p>Tools: Tally (form), Gmail (e-mail) and Anthropic Claude (preparing the snapshot). Data is kept for 12 months. You can ask for access to your data or for its deletion by e-mail at any time.</p>
+<p><b>Analytics.</b> This site counts visits and clicks with PostHog (EU servers) in cookieless mode: nothing is stored on your device and IP addresses are anonymised. It is used only to see how the page is used, not to identify you.</p>
+<p>The snapshot is an informative overview, not legal, accounting or professional advice.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="w">
+<p>UDA Clawback Guard UK · part of <a href="https://projektargo.com/">Projekt Argo</a> by Štefan Toporcer</p>
+<a class="btn" href="https://tally.so/r/RWLllv?ref=site-footer">Get the free snapshot</a>
+</div>
+</footer>
+<script>/* motor-ref v1: ref z adresy -> Tally, udalost cta_click */(function(){try{var q=new URLSearchParams(location.search).get('ref');q=q?q.replace(/[^a-z0-9_-]/gi,'').slice(0,40):'';if(q){document.querySelectorAll('a[hreflang],link[rel="alternate"][hreflang]').forEach(function(l){var v=new URL(l.href,location.href);if(v.origin===location.origin){v.searchParams.set('ref',q);l.href=v.toString();}});}document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function(a){var u=new URL(a.href),c=u.searchParams.get('ref')||'';if(q){u.searchParams.set('ref',q+'_'+c);a.href=u.toString();}a.addEventListener('click',function(){try{if(window.posthog&&posthog.capture){posthog.capture('cta_click',{form:u.pathname.split('/').pop(),ref:q||'none',cta:c},{transport:'sendBeacon'});}}catch(e){}});});}catch(e){}})();</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
