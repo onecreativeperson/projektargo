@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-0Goff7K58f5GX2kZ0svxw6y4y4lKR/ae0UdZIzMU6vg=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-EWhsKMVUnUt5+pEgODnmUULOsAMAAtdINxl2T0SaSxo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-0Goff7K58f5GX2kZ0svxw6y4y4lKR/ae0UdZIzMU6vg=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-GARnB4zr5mqLhpQy+vR8yVw1BuXhjywHVD9yzvdoJJU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -2066,7 +2066,7 @@ async function cloudJoinTeam(code){
  if(Object.keys(mem).length>=8) return 'plny';
  const body={fields:{members:{mapValue:{fields:{}}}}};
  body.fields.members.mapValue.fields[t.uid]=fsVal({name:dbMeno(S.user.name),joinedAt:new Date().toISOString()});
- await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+t.uid),
+ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+fpq(t.uid)),
    {method:'PATCH',body:JSON.stringify(body)});
  const after=await fsReq('teams/'+id);
  return teamFromCloud(id,fsDoc(after)||team);
@@ -2075,7 +2075,7 @@ async function cloudJoinTeam(code){
 async function cloudLeaveTeam(){
  const id=S.teamId; if(!id) return;
  const t=await fbAuth();
- await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+t.uid),
+ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+fpq(t.uid)),
    {method:'PATCH',body:JSON.stringify({fields:{}})});
 }
 
@@ -2086,7 +2086,7 @@ async function cloudSetMyName(name){
  const mem=((fsDoc(d)||{}).members||{})[t.uid]; if(!mem) return;
  const body={fields:{members:{mapValue:{fields:{}}}}};
  body.fields.members.mapValue.fields[t.uid]=fsVal({name:dbMeno(name),joinedAt:String(mem.joinedAt||new Date().toISOString()).slice(0,30)});
- await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+t.uid)
+ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+fpq(t.uid))
    +(d.updateTime?'&currentDocument.updateTime='+encodeURIComponent(d.updateTime):''),
    {method:'PATCH',body:JSON.stringify(body)});
 }
@@ -2931,7 +2931,7 @@ function adminTeam(id){
 async function adminKick(id,uid){
  const t=admData.teams.find(x=>x._id===id); if(!t||!isAdmin()) return;
  if(!confirm(`${$tf("Odstrániť jazdca „{0}“ z tímu „{1}“?",((t.members||{})[uid]||{}).name||'—',t.name||'')}`)) return;
- try{ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+uid),{method:'PATCH',body:JSON.stringify({fields:{}})}) }
+ try{ await fsReq('teams/'+id+'?updateMask.fieldPaths='+encodeURIComponent('members.'+fpq(uid)),{method:'PATCH',body:JSON.stringify({fields:{}})}) }
  catch(e){ admErr(e); return }
  delete t.members[uid];
  if(S.teamId===id&&uid===myUid()) mirrorTeam(null);
@@ -4761,7 +4761,7 @@ const ACT={
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261211-6508e7d7';
+const APP_VER='20261225-timuid01';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
