@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-0Goff7K58f5GX2kZ0svxw6y4y4lKR/ae0UdZIzMU6vg=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-GARnB4zr5mqLhpQy+vR8yVw1BuXhjywHVD9yzvdoJJU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-VHEs+FuUgCbjay6a0nUtg534/PgNZxylXZPM/a8yM/Y=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-FXa5J3kEQd8rG+5PdaohPWCKoDh5CrgcQKIPCCdE4AE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -23,7 +23,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=9"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=10"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -237,6 +237,7 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 .seg button{padding:10px 4px;line-height:1.2}
 /* duely */
 #duelHome:not(:empty){margin-top:12px}
+#duelCall:not(:empty){margin-bottom:12px}#duelCall .duel-call{margin-bottom:0;background:rgba(255,45,45,.1)}
 .rival{border-color:rgba(255,45,45,.35);background:linear-gradient(160deg,rgba(255,45,45,.08),transparent);margin-bottom:12px}
 .rival-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800;margin-bottom:4px}
 .rival-t{font-weight:700;font-size:15px;margin-bottom:2px;overflow-wrap:anywhere}
@@ -423,6 +424,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   <section class="screen on" id="s-home">
     <div class="wrap">
 
+      <div id="duelCall"></div>
       <div class="card" id="nameClash" style="display:none;margin-bottom:12px"></div>
       <div class="hero" id="heroCard"></div>
 
@@ -4285,13 +4287,16 @@ function duel1Card(d,mode){
    <div class="s">${st}</div>${fan}${moji?`<div class="s">${`${$tf("Fandia ti: {0}",moji)}`}</div>`:''}
    ${btn?`<div class="duel-btns">${btn}</div>`:''}</div>`;
 }
-const duelIntro=login=>`<div class="card"><div style="font-weight:700;font-size:15px;margin-bottom:4px">${$t("Duel 1 na 1")}</div>
+const duelIntro=()=>`<div class="card"><div style="font-weight:700;font-size:15px;margin-bottom:4px">${$t("Duel 1 na 1")}</div>
  <p class="hint" style="margin:0 0 10px">${$t("Vyzvi jazdca z rebríčka trate. Do 7 dní od prijatia vyhrá lepší čas z fotky výpisu.")}</p>
- ${login?`<button class="btn primary" data-act="duelLogin">${$t("Prihlásiť sa cez Google alebo Facebook")}</button>`:`<button class="btn ghost" data-act="goBoardTab">${$t("Otvoriť rebríček")}</button>`}</div>`;
+ <button class="btn primary" data-act="duelLogin">${$t("Prihlásiť sa cez Google alebo Facebook")}</button></div>`;
+const duelNewCard=()=>`<div class="card" style="margin-bottom:12px"><div style="font-weight:700;font-size:15px;margin-bottom:4px">${$t("Nová výzva")}</div>
+ <p class="hint" style="margin:0 0 10px">${$t("Vyber trať a koho vyzveš: svoj tím alebo jazdcov z rebríčka. Na trati ešte nikto nemusí mať čas.")}</p>
+ <button class="btn primary" data-act="duelFree">${$t("Vytvoriť výzvu")}</button></div>`;
 function renderDuel(){
  if(!$('#paneDuel')) return;
  if(!cloudOn()){ htm('#paneDuel').innerHTML=`<div class="empty">${$t("Duely potrebujú spojenie s databázou Hotlapu.")}</div>`; return }
- if(!isLinked()){ htm('#paneDuel').innerHTML=duelIntro(true); return }
+ if(!isLinked()){ htm('#paneDuel').innerHTML=duelIntro(); return }
  if(boardTab!=='duel') return;
  duelLoad(false,true).then(z=>{ if(z) render() });
  const uid=myUid(), L=duelData.list;
@@ -4303,22 +4308,22 @@ function renderDuel(){
  const end=L.concat(G).filter(d=>!pre.includes(d)&&!run.includes(d)&&!wait.includes(d)).sort(byC).slice(0,10);
  const pub=(duelData.pub||[]).concat(duelData.gpub||[]).sort(byC).slice(0,10);
  const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(d=>d._g?grpCard(d):duel1Card(d)).join('')}`:'';
- htm('#paneDuel').innerHTML=rivalCard()
-   +sec($t("Výzvy pre teba"),pre)+sec($t("Prebiehajú"),run)+sec($t("Čakajú na súpera"),wait)
-   +(L.length||G.length?'':duelIntro(false))
+ htm('#paneDuel').innerHTML=sec($t("Výzvy pre teba"),pre)+duelNewCard()+rivalCard()
+   +sec($t("Prebiehajú"),run)+sec($t("Čakajú na súpera"),wait)
    +sec($t("Duely ostatných"),pub)+sec($t("Skončené"),end)
    +(duelData.err?`<div class="monthrow">${$t("nepodarilo sa obnoviť, zobrazené sú posledné načítané duely")}</div>`:'')
-   +`<p class="hint">${$t("Vyzvať môžeš jazdca z rebríčka trate. Ráta sa najlepší čas z fotky výpisu na tej istej dráhe a v tej istej triede. Víťaz dostane +100 XP, porazený +20 XP. Ak niekto nemá čas z výpisu, duel sa zruší.")}</p>
+   +`<p class="hint">${$t("Vyzvať môžeš jazdca z rebríčka trate alebo z tímu. Ráta sa najlepší čas z fotky výpisu na tej istej dráhe a v tej istej triede. Víťaz dostane +100 XP, porazený +20 XP. Ak niekto nemá čas z výpisu, duel sa zruší.")}</p>
      <p class="hint">${$t("Skupinový duel: pozveš 2 až 9 jazdcov z rebríčka trate alebo z tímu a každý jazdí proti každému. 1. miesto +100 XP, 2. +50, 3. +30, ostatní s časom +20.")}</p>`;
 }
 function renderDuelHome(){
  if(!$('#duelHome')) return;
- if(!syncOn()){ htm('#duelHome').innerHTML=''; return }
+ if(!syncOn()){ htm('#duelHome').innerHTML=''; htm('#duelCall').innerHTML=''; return }
  const home=$('#s-home'); if(home&&home.classList&&home.classList.contains('on')) duelLoad(false,false).then(z=>{ if(z) render() });
  const uid=myUid(), pre=(duelData.list||[]).filter(d=>d.b===uid&&duelState(d).k==='open').concat((duelData.glist||[]).filter(c=>grpWait(c,uid)&&['open','live'].includes(grpState(c).k)));
- htm('#duelHome').innerHTML=(pre.length?`<div class="card duel-call rowlink" data-act="goDuels" role="button" tabindex="0">
+ htm('#duelCall').innerHTML=(pre.length?`<div class="card duel-call rowlink" data-act="goDuels" role="button" tabindex="0">
      <b>${pre.length>1?`${$tf("Máš nové výzvy na duel: {0}",pre.length)}`:pre[0]._g?`${$tf("{0} ťa pozýva na skupinový duel",esc((pre[0].n||{})[pre[0].owner]||'—'))}`:`${$tf("{0} ťa vyzýva na duel",esc(pre[0].aName))}`}</b>
-     <div class="s">${esc(pre[0].trackName)}</div><div class="s">${$t("Ťukni a výzvu prijmi alebo odmietni.")}</div></div>`:'')+rivalCard();
+     <div class="s">${esc(pre[0].trackName)}</div><div class="s">${$t("Ťukni a výzvu prijmi alebo odmietni.")}</div></div>`:'');
+ htm('#duelHome').innerHTML=rivalCard();
 }
 function openDuelSheet(p){
  if(!p) return;
@@ -4327,6 +4332,7 @@ function openDuelSheet(p){
    <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zavrieť")}</button>`); return }
  const t=trackById(p.track), lay=t&&t.layouts.find(l=>l.id===p.layout), cl=t&&t.classes.find(c=>c.id===p.cls);
  duelDraft=p;
+ if(p.free){ openFreeSheet(p); return }
  const seg=`<div class="seg" style="margin-bottom:12px"><button class="${p.mode==='g'?'':'on'}" data-act="duelMode" data-a="1">${$t('1 na 1')}</button><button class="${p.mode==='g'?'on':''}" data-act="duelMode" data-a="g">${$t('Skupina')}</button></div>`;
  if(p.mode==='g'){ openGroupSheet(p,t,lay,cl,seg); return }
  openSheet(`<h3>${$t("Vyzvať na duel")}</h3>${seg}<p class="sub">${esc(p.name)}</p>
@@ -4339,6 +4345,69 @@ function openDuelSheet(p){
   <p class="hint">${$t("Ráta sa najlepší čas z fotky výpisu. Ručne zapísané časy sa nerátajú. Ak niekto z vás do konca nemá čas z výpisu, duel sa zruší.")}</p>
   <button class="btn primary" data-act="duelSend" id="duelSendBtn">${$t("Poslať výzvu")}</button>
   <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zrušiť")}</button>`);
+}
+/* nova vyzva z Duelov: trat, draha a trieda sa vyberaju tu, jazdci su z timu (hned oznaceni) a z rebricka drahy, ak uz nejaky ma.
+   Jeden vybrany = duel 1 na 1, dvaja a viac = skupinovy duel. Len overene trate: tie maju vsetci jazdci rovnake. */
+function duelFree(){
+ const T=S.tracks.filter(isOfficial); if(!T.length) return;
+ const ok=id=>T.some(t=>t.id===id), last=S.sessions.find(x=>ok(x.trackId));
+ const p={free:true,mode:'g',re:'',sel:null,track:ok(boardTrack)&&boardMode==='track'?boardTrack:last?last.trackId:T[0].id};
+ freeTrack(p);
+ openDuelSheet(p);
+ if(S.teamId) cloudRefreshTeam().then(()=>freeAgain(p)).catch(()=>{});
+}
+function freeTrack(p){
+ const t=trackById(p.track); if(!t) return;
+ const lay=t.layouts.find(l=>l.id===p.layout)||t.layouts[0], cl=t.classes.find(c=>c.id===p.cls)||t.classes[0];
+ p.layout=lay.id; p.ver=lay.ver||1; p.cls=cl.id;
+}
+/* dorovnanie po nacitani timu alebo rebricka: len ked je harok tejto vyzvy stale otvoreny */
+function freeAgain(p){ if(duelDraft===p&&!duelBusy&&$('#duelFreeBox')&&$('#sheet').classList.contains('on')) openFreeSheet(p) }
+function freeCands(p){
+ const t=myTeam(), T=new Set(t&&t.cloud?t.members.map(m=>m.uid):[]);
+ return grpCands(p).map(c=>Object.assign({tim:T.has(c.uid)},c)).sort((a,b)=>(b.tim?1:0)-(a.tim?1:0));
+}
+function openFreeSheet(p){
+ const t=trackById(p.track); if(!t) return;
+ const key=cfgKey(p.track,p.layout,p.ver,p.cls), ck='all|'+key, bc=boardCache[ck], C=freeCands(p);
+ if(!bc||(!bc.busy&&Date.now()-bc.at>=60000)){
+   boardCache[ck]={busy:true,at:Date.now(),list:bc&&bc.list,err:false};
+   bestsBoard(key,'all').then(L=>{ boardCache[ck]={list:L,at:Date.now(),err:false} },()=>{ boardCache[ck]={list:bc&&bc.list,at:Date.now(),err:true} }).then(()=>freeAgain(p));
+ }
+ if(!p.touched) p.sel=C.filter(c=>c.tim).map(c=>c.uid).slice(0,GRP_MAX);
+ else p.sel=p.sel.filter(u=>C.some(c=>c.uid===u));
+ const sel=p.sel, opt=(L,v)=>L.map(x=>`<option value="${esc(x.id)}" ${x.id===v?'selected':''}>${esc(x.name)}</option>`).join('');
+ const list=C.length?C.map(c=>{ const on=sel.includes(c.uid);
+     return `<button class="grp-c${on?' on':''}" data-act="grpPick" data-a="${esc(c.uid)}" aria-pressed="${on?'true':'false'}"><span class="grp-x" aria-hidden="true">${on?'✓':''}</span><span class="grp-n">${esc(c.name)}${c.tim?` <span class="tag">${$t("Tím")}</span>`:''}</span>${c.ms?`<span class="time mono">${fmt(c.ms)}</span>`:''}</button>` }).join('')
+   :`<div class="empty">${$t("Zatiaľ nemáš koho vyzvať. Založ tím alebo doň pozvi kamarátov kódom. Potom ich vyzveš na ktorejkoľvek trati.")}</div><button class="btn ghost" data-act="goTeamTab">${$t("Otvoriť tím")}</button>`;
+ const el=document.activeElement, fid=el&&$('#panel').contains(el)?el.id:'', fa=!fid&&el&&el.dataset&&el.dataset.act==='grpPick'?el.dataset.a:'', box=$('#panel .grp-cs'), y=box?box.scrollTop:0, py=$('#duelFreeBox')?$('#panel').scrollTop:0;
+ openSheet(`<div id="duelFreeBox"><h3 style="margin-bottom:12px">${$t("Nová výzva")}</h3>
+  <label for="nvTrack">${$t("Trať")}</label>
+  <select class="field" id="nvTrack" data-chg="chgFreeTrack">${opt(S.tracks.filter(isOfficial),p.track)}</select>
+  ${t.layouts.length>1?`<label for="nvLay">${$t("Konfigurácia dráhy")}</label><select class="field" id="nvLay" data-chg="chgFreeLay">${opt(t.layouts,p.layout)}</select>`:''}
+  ${t.classes.length>1?`<label for="nvCls">${$t("Trieda motokáry")}</label><select class="field" id="nvCls" data-chg="chgFreeCls">${opt(t.classes,p.cls)}</select>`:''}
+  <h2 style="margin:4px 0 8px">${$t("Koho vyzveš")}</h2>${C.length?`<p class="sub" style="margin:0 0 8px">${$tf("Vybraní: {0} z {1}",sel.length,GRP_MAX)}</p>`:''}
+  <div class="grp-cs">${list}</div>
+  <p class="hint">${$t("Jeden súper je duel 1 na 1, dvaja a viac je skupinový duel. Trvá 7 dní od prvého prijatia.")}</p>
+  <p class="hint" style="margin-bottom:14px">${$t("Výzvu prijmite skôr, než si zapíšete jazdu. Rátajú sa len časy z fotky výpisu.")}</p>
+  ${C.length?`<button class="btn primary" data-act="duelSend" id="duelSendBtn">${$t("Poslať výzvu")}</button>`:''}
+  <button class="btn ghost" data-act="closeSheet" style="margin-top:8px">${$t("Zrušiť")}</button></div>`);
+ const nb=$('#panel .grp-cs'); if(nb) nb.scrollTop=y; $('#panel').scrollTop=py;
+ const f=fid?document.getElementById(fid):fa?[...document.querySelectorAll('#panel [data-act="grpPick"]')].find(b=>b.dataset.a===fa):null;
+ if(f) f.focus({preventScroll:true});
+}
+function chgFree(k,v){ const p=duelDraft; if(!p||!p.free||duelBusy) return; p[k]=v; if(k==='track'){ p.layout=''; p.cls='' } freeTrack(p); openFreeSheet(p) }
+function chgFreeTrack(el){ chgFree('track',el.value) }
+function chgFreeLay(el){ chgFree('layout',el.value) }
+function chgFreeCls(el){ chgFree('cls',el.value) }
+function duelGo(){
+ const p=duelDraft; if(!p) return;
+ if(!p.free) return p.mode==='g'?grpSend():duelSend();
+ const sel=p.sel||[];
+ if(!sel.length){ alert($t("Vyber aspoň jedného jazdca.")); return }
+ if(sel.length>1) return grpSend();
+ const c=grpCands(p).find(x=>x.uid===sel[0]); if(!c) return;
+ p.uid=c.uid; p.name=c.name; return duelSend();
 }
 function openGroupSheet(p,t,lay,cl,seg){
  const key=cfgKey(p.track,p.layout,p.ver,p.cls), ck='all|'+key, C=grpCands(p), sel=p.sel||[];
@@ -4607,7 +4676,7 @@ function grpRematch(id){
 }
 function grpPick(uid){
  const p=duelDraft; if(!p||p.mode!=='g') return;
- p.sel=p.sel||[];
+ p.sel=p.sel||[]; p.touched=true;
  const i=p.sel.indexOf(uid);
  if(i>=0) p.sel.splice(i,1); else if(p.sel.length<GRP_MAX) p.sel.push(uid);
  openDuelSheet(p);
@@ -4658,7 +4727,7 @@ const ACT={
  instApp:()=>instApp(), instLater:()=>instLater(), swUpdate:()=>swUpdate(),
  beatBoard:(el,a)=>beatBoard(a), beatDuel:(el,a)=>beatDuel(a), beatOk:()=>beatOk(), beatMore:()=>{ beatAll=!beatAll; render() },
  notifPush:()=>notifToggle('push'), notifMail:()=>notifToggle('mail'), notifOfferGo:()=>notifOfferGo(), notifOfferNo:()=>notifOfferNo(),
- duelSend:()=>(duelDraft&&duelDraft.mode==='g'?grpSend():duelSend()),
+ duelSend:()=>duelGo(), duelFree:()=>duelFree(), goTeamTab:()=>{ closeSheet(); setTab('team',$('#segTeam')) },
  duelMode:(el,a)=>duelMode(a),
  grpPick:(el,a)=>grpPick(a),
  grpAccept:(el,a)=>grpSet(a,'in'),
@@ -4755,13 +4824,13 @@ const ACT={
  openNewDuel:()=>openNewDuel(),
  saveDuel:()=>saveDuel(),
  duelRules:(el,a)=>duelRules(a),
- chgTrack, chgLayout, chgClass, chgBoardTrack, chgBoardLayout, chgBoardClass, chgMineTrack,
+ chgTrack, chgLayout, chgClass, chgFreeTrack, chgFreeLay, chgFreeCls, chgBoardTrack, chgBoardLayout, chgBoardClass, chgMineTrack,
  modePhoto, modeManual, closeAndHome, closeAndRender, toggleTraceClosed, reloadPage
 };
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261225-timuid01';
+const APP_VER='20261226-novavyzva01';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
