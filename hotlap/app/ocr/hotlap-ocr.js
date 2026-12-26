@@ -180,7 +180,121 @@ export function timeMs(s) {
   return ms !== null && ms >= 8000 && ms <= 600000 ? ms : null;
 }
 
+/* Výsledky z Apex Timing (e-mail z trate, napr. Motokáry Šariš). Na jednej stránke sú vedľa seba a pod sebou:
+   súhrn jazdy (Motokára, Jazdec, Kolá, Sektor 1-3, Najlepšie kolo), kolá všetkých jazdcov po 10 v riadku,
+   kolá príjemcu e-mailu (Kolo, S1-S3, Čas) a rebríčky trate. Sektory, rebríčky a staršie jazdy sa nesmú brať ako kolá.
+   Vráti null, keď to nie je tento výpis; vtedy sa číta bežným postupom. Radšej nič než cudzí alebo sektorový čas. */
+const plain = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '');
+const A_SEC = /^s[1-4]$|sekt|sect/, A_BEST = /najlep|nejlep|best|meilleur|miglior|mejor|najszyb/;
+const A_DRV = /jazdec|jezdec|driver|pilot|fahrer|kierowc|zawodnik/, A_KART = /motok|kart/, A_LAPS = /^(kola|laps|tours|runden|giri|vueltas|okrazenia)$/;
+const A_TIME = /^(cas|time|temps|zeit|tiempo|tempo|czas)$/, A_GAP = /^(medzera|odstup|gap|ecart|abstand)$/, A_AVG = /^avg\.?$/;
+const A_SIGN = /your(lap|last)|astsession|ofthewee|^medzera$/;   // nadpisy, ktoré má len tento e-mail
+
+export function parseApex(items, W) {
+  const it = items.map(o => ({ ...o, p: plain(o.text), cx: (o.x0 + o.x1) / 2, cy: (o.y0 + o.y1) / 2, h: o.y1 - o.y0, ms: timeMs(o.text) }))
+    .sort((a, b) => a.cy - b.cy);
+  const rows = [];
+  for (const o of it) {
+    const r = rows[rows.length - 1];
+    if (r && Math.abs(r.cy - o.cy) <= Math.min(o.h, r.h) * 0.5) { r.c.push(o); r.cy = (r.cy * (r.c.length - 1) + o.cy) / r.c.length; } else rows.push({ cy: o.cy, h: o.h, c: [o] });
+  }
+  rows.forEach(r => r.c.sort((a, b) => a.x0 - b.x0));
+  const find = (r, re) => r.c.find(o => o.ms === null && re.test(o.p));
+  // začiatok slova v bunke: dva popisy sa niekedy prečítajú ako jeden text („Motokara Jazdec“)
+  const wordX = (o, re) => { const m = o.p.match(re); return o.x0 + (o.x1 - o.x0) * (m ? m.index / o.p.length : 0); };
+  const isNum = o => /^\d{1,3}$/.test(o.text.trim());
+
+  // hlavička tabuľky kôl po 10 v riadku: Jazdec, 1, 2, 3 ... v rovnakých rozostupoch
+  const gridOf = r => {
+    const d = find(r, A_DRV); if (!d) return null;
+    const n = r.c.filter(o => isNum(o) && o.x0 > d.x0 && +o.text >= 1 && +o.text <= 10).map(o => ({ i: +o.text, x: o.cx }));
+    if (n.length < 4) return null;
+    const a = n[0], z = n[n.length - 1], step = (z.x - a.x) / (z.i - a.i);
+    if (!(step > 0) || a.i > 2 || n.some(k => Math.abs(a.x + (k.i - a.i) * step - k.x) > step * 0.3)) return null;
+    return { x1: a.x - (a.i - 1) * step, step, n: z.i, nameX: wordX(d, A_DRV) };
+  };
+  let sum = null, grid = null, mine = null, known = false;
+  rows.forEach((r, i) => {
+    const sec = r.c.filter(o => o.ms === null && A_SEC.test(o.p)), time = find(r, A_TIME), best = find(r, A_BEST), gapL = find(r, A_GAP);
+    if (sec.length || (gapL && (best || find(r, A_AVG))) || r.c.some(o => A_SIGN.test(o.p))) known = true;
+    if (sec.length && time && !mine) mine = { i, x: time.cx, w: time.h * 2.2 };
+    else if ((sec.length || gapL) && best && !time && !sum) sum = { i, r, best };
+    const g = gridOf(r); if (g && !grid) grid = { i, ...g };
+  });
+  if (!known && !grid) return null;
+
+  // súhrn jazdy: jeden riadok = jeden jazdec
+  const drivers = [];
+  if (sum) {
+    const { r, best } = sum, d = find(r, A_DRV), k = find(r, A_KART), l = find(r, A_LAPS);
+    const nameX = d ? wordX(d, A_DRV) : 0, right = Math.min(...r.c.filter(o => o !== d && o.x0 > nameX).map(o => o.x0));
+    const near = Math.min(...r.c.filter(o => o !== best).map(o => Math.abs(o.cx - best.cx))) * 0.5;
+    let prev = r.cy, step = 0;
+    for (let i = sum.i + 1; i < rows.length; i++) {
+      const q = rows[i], gap = q.cy - prev, t = q.c.find(o => o.ms !== null && Math.abs(o.cx - best.cx) <= near);
+      if (!t || gap > (step ? step * 1.6 : best.h * 4)) break;
+      if (step === 0 && drivers.length === 1) step = gap;
+      prev = q.cy;
+      const name = d ? q.c.filter(o => o.x0 >= nameX - o.h * 0.6 && o.x1 <= right + o.h * 0.3 && o.ms === null && !(l && Math.abs(o.cx - l.cx) <= l.h && isNum(o))).map(o => o.text.trim()).join(' ') : '';
+      const kart = k && d ? q.c.find(o => isNum(o) && o.x0 >= wordX(k, A_KART) - o.h * 0.3 && o.x1 <= nameX + o.h * 0.3) : null;
+      const cnt = l ? q.c.find(o => isNum(o) && Math.abs(o.cx - l.cx) <= l.h * 1.5) : null;
+      drivers.push({ name, kart: kart ? kart.text.trim() : '', bestMs: t.ms, laps: [], cnt: cnt ? +cnt.text : 0 });
+    }
+  }
+  // kolá všetkých jazdcov
+  if (grid) {
+    const G = [], col = o => { const j = Math.round((o.cx - grid.x1) / grid.step); return j >= 0 && j < 10 && Math.abs(grid.x1 + j * grid.step - o.cx) <= grid.step * 0.35 ? j : -1; };
+    let prev = rows[grid.i].cy, step = 0, seen = 0;
+    for (let i = grid.i + 1; i < rows.length; i++) {
+      const q = rows[i], gap = q.cy - prev, cells = [];
+      q.c.forEach(o => { const j = col(o); if (j >= 0 && o.ms !== null) cells[j] = o.ms; });
+      if (!cells.length || gap > (step ? step * 1.7 : rows[grid.i].h * 4)) break;
+      if (++seen === 2) step = gap;
+      prev = q.cy;
+      const left = q.c.filter(o => o.x1 < grid.x1 - grid.step * 0.3 && o.ms === null);
+      const name = left.filter(o => o.x0 >= grid.nameX - o.h * 0.6).map(o => o.text.trim()).join(' '), kart = left.find(o => isNum(o) && o.x1 <= grid.nameX + o.h * 0.3);
+      if (name || kart) G.push({ name, kart: kart ? kart.text.trim() : '', laps: [], ok: true, end: false });
+      const g = G[G.length - 1]; if (!g) break;
+      // riadok musí byť súvislý od prvého stĺpca a pokračovať smie len po plnom riadku, inak sa zoznamu kôl neverí
+      let full = 0; while (cells[full] !== undefined) full++;
+      if (g.end || full !== cells.length) g.ok = false;
+      if (full < 10) g.end = true;
+      g.laps.push(...cells.slice(0, full));
+    }
+    if (!sum) G.forEach(g => { if (g.ok && g.laps.length) drivers.push({ name: g.name, kart: g.kart, bestMs: null, laps: g.laps, cnt: 0 }); });
+    else drivers.forEach(d => {
+      const c = G.filter(g => (d.kart && g.kart ? g.kart === d.kart : true) && (d.name && g.name ? plain(g.name) === plain(d.name) : true) && ((d.kart && g.kart) || (d.name && g.name)));
+      // kolá sa použijú, len keď sedia so súhrnom: rovnaké najlepšie kolo a počet kôl
+      if (c.length === 1 && c[0].ok && Math.min(...c[0].laps) === d.bestMs && (!d.cnt || d.cnt === c[0].laps.length)) d.laps = c[0].laps;
+    });
+  }
+  // len tabuľka príjemcu e-mailu: stĺpec Čas po najbližšiu ďalšiu tabuľku
+  const unsure = [];
+  if (!drivers.length && mine) {
+    const laps = []; let prev = rows[mine.i].cy, step = 0, n = 0;
+    for (let i = mine.i + 1; i < rows.length; i++) {
+      const q = rows[i], t = q.c.find(o => o.ms !== null && Math.abs(o.cx - mine.x) <= mine.w), head = q.c.some(o => o.ms === null && (A_BEST.test(o.p) || A_DRV.test(o.p)));
+      if (head) break;
+      if (!t) continue;
+      const gap = q.cy - prev; if (gap > (step ? step * 3.4 : rows[mine.i].h * 5)) break;
+      if (laps.length === 1) step = gap;
+      if (step) for (let k = Math.round(gap / step) - 1; k > 0; k--) unsure.push(++n);
+      laps.push(t.ms); n++; prev = q.cy;
+    }
+    if (laps.length) drivers.push({ name: '', kart: '', bestMs: null, laps, cnt: 0 });
+  }
+  // dátum len z nadpisu jazdy (je pri ňom hodina); dátumy starších jázd a dátum odrezaný okrajom sa neberú
+  let date = null;
+  for (const o of it) {
+    const m = o.text.match(/(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(20\d{2})\D{0,6}\d{1,2}[:.]\d{2}/); if (!m) continue;
+    const d = +m[1], mo = +m[2]; if (m.index === 0 && o.x0 <= W * 0.04) continue;
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) { date = `${m[3]}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`; break; }
+  }
+  return { date, drivers: drivers.slice(0, 12).map(d => ({ name: d.name, kart: d.kart, bestMs: d.bestMs, avgMs: null, laps: d.laps, unsure: d.laps.length ? unsure : [] })) };
+}
+
 export function parseSheet(items, W, H) {
+  const apex = parseApex(items, W); if (apex) return apex;
   const it = items.map(o => ({ ...o, cx: (o.x0 + o.x1) / 2, cy: (o.y0 + o.y1) / 2, h: o.y1 - o.y0 }));
   const rowH = median(it.map(o => o.h)) || 20;
   const times = it.filter(o => timeMs(o.text) !== null).map(o => ({ ...o, ms: timeMs(o.text) }));
