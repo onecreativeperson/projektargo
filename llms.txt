@@ -90,6 +90,7 @@ Every project is an engine: a small automated machine for one boring problem. So
 - [Defence Entry Desk SK](https://projektargo.com/defence-entry-sk/): Free map for Slovak manufacturers moving into defence supply: which NBÚ, MH SR, AQAP and NCAGE steps their plan needs, in what order and with which official fees. Market: Slovakia – manufacturers moving into defence supply. Status: Early access.
 - [Annex VII Desk](https://projektargo.com/annex7-desk/): Free DIWASS Ready Check for scrap, paper, plastic and glass traders: partners to register before Annex VII goes digital on 1 September 2027. Market: Slovakia and Czechia, cross-border green-list waste shipments. Status: Early access.
 - [UDA Clawback Guard UK](https://projektargo.com/uda-guard-uk/): Free Year-End Clawback Snapshot for NHS dental practices in England: projected delivery on routine UDAs and unscheduled care, £ exposure below 96 % and UDAs per day needed by 31 March. Market: NHS dental practices in England (GDS/PDS contracts). Status: Early access.
+- [Argo PQ Skener](https://projektargo.com/pq-skener/): Free check of up to 10 company domains: which sites already have post-quantum protection, what is missing and what to fix first. Market: Slovakia – IT suppliers and companies with their own websites and portals. Status: Early access.
 
 Parked engines wait until one of the running ones proves demand. Stripped ones have become parts.
 Newer product pages: https://projektargo.com/sitemap-motory.xml
