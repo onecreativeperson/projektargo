@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-VHEs+FuUgCbjay6a0nUtg534/PgNZxylXZPM/a8yM/Y=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-FXa5J3kEQd8rG+5PdaohPWCKoDh5CrgcQKIPCCdE4AE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-17CZsAnG0lIHA0f6m1aXPl64K88FXLdL50ytvqk2x4o=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-RcBP/NmraFdGJvRLIbgHQKLzvtgag2+HR2V4V3AyBE8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -23,7 +23,7 @@ else if(/^#jazda=/.test(h)){try{sessionStorage.setItem('hotlap.imp',h.slice(7,60
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <script>/* Jazyk appky: ?lang=, potom ulozena volba, potom jazyk telefonu; cestina dostane slovencinu, ostatne anglictinu. Preklad sa nacita hned, aby ho mal skript appky pri starte. */
-(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=10"><\/script>')})();</script>
+(function(){var S=['sk','en','de','es','fr','it','pl','ru','el','hi','zh','ar'],L='sk';try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>=0){localStorage.setItem('hotlap.lang',q);L=q}else{var s=localStorage.getItem('hotlap.lang');if(s&&S.indexOf(s)>=0)L=s;else{var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='cs'){L='sk';break}if(S.indexOf(c)>=0){L=c;break}}}}}catch(e){}window.HL_LANG=L;if(L!=='sk')document.write('<script src="i18n/'+L+'.js?v=11"><\/script>')})();</script>
 <style>
 :root{
   --bg:#09090B; --bg2:#0E0E12;
@@ -238,6 +238,19 @@ textarea.field{resize:vertical;min-height:54px;line-height:1.5}
 /* duely */
 #duelHome:not(:empty){margin-top:12px}
 #duelCall:not(:empty){margin-bottom:12px}#duelCall .duel-call{margin-bottom:0;background:rgba(255,45,45,.1)}
+#duelNow .card{margin-bottom:12px}
+.dl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.dl-t{font-size:12px;font-weight:700;color:var(--ink2)}.dl-t.soon{color:var(--amber)}
+.dlive{cursor:pointer;border-color:var(--line2)}.dl-m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:6px}
+.dl-p{font-family:'JetBrains Mono',monospace;font-weight:800;line-height:1;white-space:nowrap;direction:ltr}.dl-p b{font-size:44px;letter-spacing:-.03em}.dl-p i{font-style:normal;font-size:17px;color:var(--ink3);margin-inline-start:2px}.dl-p.dl-1 b{color:var(--pb)}
+.dl-l{font-size:12px;color:var(--ink3);margin-top:6px}.dl-x{min-width:0}.dl-x b{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.dl-x span{display:block;font-size:12px;color:var(--ink3);margin-top:4px;overflow-wrap:anywhere}
+.dl-b{height:4px;border-radius:2px;background:var(--line);margin-top:14px;overflow:hidden}.dl-b i{display:block;height:100%;background:var(--redfill);border-radius:2px}
+.dres{border-color:var(--line2)}.dres.win{border-color:rgba(19,226,123,.5);background:radial-gradient(420px 220px at 50% 0,rgba(19,226,123,.16),transparent 72%),var(--card)}
+.dr-t{font-size:26px;line-height:1.15;font-weight:700;margin-top:2px;overflow-wrap:anywhere}.dres.win .dr-t{color:var(--pb)}.dr-s{font-size:12px;color:var(--ink3);margin-top:4px;overflow-wrap:anywhere}
+.pod{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end;margin:18px 0 0}.pod-c{min-width:0;text-align:center}.pod-c:nth-child(1){order:2}.pod-c:nth-child(2){order:1}.pod-c:nth-child(3){order:3}
+.pod-n{font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.pod-m{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--ink2);margin:3px 0 7px}
+.pod-b{display:grid;place-items:center;height:44px;border-radius:10px 10px 0 0;background:var(--card2);border:1px solid var(--line2);border-bottom:0;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800;color:var(--ink2);transform-origin:bottom;animation:podUp .5s var(--ease) both}
+.pod-b.p1{height:84px;background:var(--pb);border-color:var(--pb);color:#04140C;font-size:30px;animation-delay:.12s}.pod-b.p2{height:60px}.pod-c.p1 .pod-m{color:var(--pb)}@keyframes podUp{from{transform:scaleY(.2);opacity:0}}
+.dr-m{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;border-top:1px solid var(--line2);padding:12px 0 2px;font-size:14px;color:var(--ink2)}.dr-m b{color:var(--ink);font-family:'JetBrains Mono',monospace}.dr-x{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:800;color:var(--pb);direction:ltr}
 .rival{border-color:rgba(255,45,45,.35);background:linear-gradient(160deg,rgba(255,45,45,.08),transparent);margin-bottom:12px}
 .rival-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800;margin-bottom:4px}
 .rival-t{font-weight:700;font-size:15px;margin-bottom:2px;overflow-wrap:anywhere}
@@ -425,6 +438,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <div class="wrap">
 
       <div id="duelCall"></div>
+      <div id="duelNow"></div>
       <div class="card" id="nameClash" style="display:none;margin-bottom:12px"></div>
       <div class="hero" id="heroCard"></div>
 
@@ -4308,8 +4322,8 @@ function renderDuel(){
  const end=L.concat(G).filter(d=>!pre.includes(d)&&!run.includes(d)&&!wait.includes(d)).sort(byC).slice(0,10);
  const pub=(duelData.pub||[]).concat(duelData.gpub||[]).sort(byC).slice(0,10);
  const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(d=>d._g?grpCard(d):duel1Card(d)).join('')}`:'';
- htm('#paneDuel').innerHTML=sec($t("Výzvy pre teba"),pre)+duelNewCard()+rivalCard()
-   +sec($t("Prebiehajú"),run)+sec($t("Čakajú na súpera"),wait)
+ htm('#paneDuel').innerHTML=sec($t("Výzvy pre teba"),pre)+sec($t("Prebiehajú"),run)+duelNewCard()+rivalCard()
+   +sec($t("Čakajú na súpera"),wait)
    +sec($t("Duely ostatných"),pub)+sec($t("Skončené"),end)
    +(duelData.err?`<div class="monthrow">${$t("nepodarilo sa obnoviť, zobrazené sú posledné načítané duely")}</div>`:'')
    +`<p class="hint">${$t("Vyzvať môžeš jazdca z rebríčka trate alebo z tímu. Ráta sa najlepší čas z fotky výpisu na tej istej dráhe a v tej istej triede. Víťaz dostane +100 XP, porazený +20 XP. Ak niekto nemá čas z výpisu, duel sa zruší.")}</p>
@@ -4317,13 +4331,68 @@ function renderDuel(){
 }
 function renderDuelHome(){
  if(!$('#duelHome')) return;
- if(!syncOn()){ htm('#duelHome').innerHTML=''; htm('#duelCall').innerHTML=''; return }
+ if(!syncOn()){ htm('#duelHome').innerHTML=''; htm('#duelCall').innerHTML=''; htm('#duelNow').innerHTML=''; return }
  const home=$('#s-home'); if(home&&home.classList&&home.classList.contains('on')) duelLoad(false,false).then(z=>{ if(z) render() });
  const uid=myUid(), pre=(duelData.list||[]).filter(d=>d.b===uid&&duelState(d).k==='open').concat((duelData.glist||[]).filter(c=>grpWait(c,uid)&&['open','live'].includes(grpState(c).k)));
  htm('#duelCall').innerHTML=(pre.length?`<div class="card duel-call rowlink" data-act="goDuels" role="button" tabindex="0">
      <b>${pre.length>1?`${$tf("Máš nové výzvy na duel: {0}",pre.length)}`:pre[0]._g?`${$tf("{0} ťa pozýva na skupinový duel",esc((pre[0].n||{})[pre[0].owner]||'—'))}`:`${$tf("{0} ťa vyzýva na duel",esc(pre[0].aName))}`}</b>
      <div class="s">${esc(pre[0].trackName)}</div><div class="s">${$t("Ťukni a výzvu prijmi alebo odmietni.")}</div></div>`:'');
+ htm('#duelNow').innerHTML=duelNow();
  htm('#duelHome').innerHTML=rivalCard();
+}
+/* Domov: beziace duely a vysledok. Vysledok ostava, kym ho jazdec nezavrie, najviac 14 dni; zavretie plati pre ucet na tomto zariadeni. */
+const DUEL_SEEN='hotlap.duelSeen', DUEL_SHOW=14*DUEL_DAY;
+function duelSeen(){ const o=jget(DUEL_SEEN); return Array.isArray(o)?o:[] }
+function duelHide(id){ const k=myUid()+'~'+id; jset(DUEL_SEEN,duelSeen().filter(x=>x!==k).concat(k).slice(-60)); render() }
+/* spolocny pohlad na duel 1 na 1 aj skupinovy: poradie, ja, stav, body */
+function duelView(d){
+ const uid=myUid(), c=d._g?d:{acc:{[d.a]:'in',[d.b]:'in'},n:{[d.a]:d.aName,[d.b]:d.bName},ms:{[d.a]:d.aMs,[d.b]:d.bMs}};
+ const R=grpRank(c), s=d._g?grpState(d):duelState(d);
+ return {d:d,s:s,R:R,T:R.filter(r=>r.ms>0),me:R.find(r=>r.uid===uid)||{ms:0,place:0},xp:d._g?grpXp(d,uid):duelXp(d,uid)};
+}
+/* zostavajuci cas slovami jazyka appky: 7 dni, 1 den 4 h, 5 h 12 min */
+function leftTxt(ms){
+ const u=(n,k,w)=>{ try{ return new Intl.NumberFormat(LOC,{style:'unit',unit:k,unitDisplay:w,numberingSystem:'latn'}).format(n) }catch(e){ return n+' '+({day:'d',hour:'h',minute:'min'})[k] } };
+ ms=Math.max(60000,ms);
+ if(ms>=2*DUEL_DAY) return u(Math.round(ms/DUEL_DAY),'day','long');
+ const h=Math.floor(ms/3600000), m=Math.floor(ms%3600000/60000);
+ if(h>=24) return u(1,'day','long')+(h>24?' '+u(h-24,'hour','short'):'');
+ return h?u(h,'hour','short')+(m?' '+u(m,'minute','short'):''):u(m,'minute','short');
+}
+const duelWhere=d=>[d.trackName,d.layoutName,d.className].filter(Boolean).map(esc).join(' · ');
+function duelLiveCard(v){
+ const d=v.d, me=v.me, now=Date.now(), live=v.s.k==='live', left=d.end-now, g=x=>(x/1000).toFixed(3);
+ let tx;
+ if(!live) tx=v.s.flag?$t("Výsledok posudzuje správca Hotlapu"):$tf("Konečný výsledok: {0}",duelEnd(d.end+DUEL_DAY));
+ else if(!me.ms) tx=$t("Ešte nemáš čas. Po jazde odfoť výsledky.");
+ else if(v.T.length<2) tx=$t("Zatiaľ máš čas len ty.");
+ else if(me.place>1) tx=$tf("Na 1. miesto ti chýba {0} s.",g(me.ms-v.T[0].ms));
+ else tx=v.T[1].ms===me.ms?$t("Delíš sa o 1. miesto."):$tf("Vedieš o {0} s.",g(v.T[1].ms-me.ms));
+ return `<div class="card dlive rowlink" data-act="goDuels" role="button" tabindex="0">
+   <div class="dl-h"><div class="duel-k" style="margin:0">${live?$t("Duel beží"):$t("Predbežný výsledok")}</div>${live?`<div class="dl-t${left<DUEL_DAY?' soon':''}">${$tf("Zostáva: {0}",leftTxt(left))}</div>`:''}</div>
+   <div class="dl-m"><div><div class="dl-p${me.place===1?' dl-1':''}"><b>${me.place||'–'}</b><i>/${v.R.length}</i></div><div class="dl-l">${$t("tvoje miesto")}</div></div>
+     <div class="dl-x"><b>${tx}</b><span>${duelWhere(d)}</span></div></div>
+   ${live?`<div class="dl-b" aria-hidden="true"><i style="width:${Math.min(100,Math.max(2,Math.round((now-d.start)/DUEL_LEN*100)))}%"></i></div>`:''}</div>`;
+}
+function duelResultCard(v){
+ const d=v.d, me=v.me, none=v.s.res==='none', tie=!d._g&&v.s.res==='tie', win=!none&&!tie&&me.place===1, id=esc(d._id);
+ const T=v.T.slice(0,3), W=v.T.filter(r=>r.place===1).map(r=>esc(r.name)).join(', ');
+ const btn=`<button class="btn ${none?'primary':'ghost'}" data-act="duelHide" data-a="${id}">${$t("Hotovo")}</button>`;
+ if(none) return `<div class="card dres"><div class="duel-k">${$t("Výsledok duelu")}</div><b>${d._g?$t("Duel sa zrušil: menej ako dvaja jazdci mali čas z fotky výpisu"):$t("Duel sa zrušil: niekto nemal čas z fotky výpisu")}</b>
+   <div class="dr-s">${duelWhere(d)}</div><div class="duel-btns">${btn}</div></div>`;
+ return `<div class="card dres${win?' win':''}"><div class="duel-k">${$t("Výsledok duelu")}</div>
+   <div class="dr-t">${tie?$t("Remíza"):win?$t("Víťazstvo"):$tf("Víťaz: {0}",W)}</div><div class="dr-s">${duelWhere(d)}</div>
+   <div class="pod">${T.map(r=>`<div class="pod-c p${r.place}"><div class="pod-n">${esc(r.name)}${r===me?` <span class="tag new">${$t("ty")}</span>`:''}</div><div class="pod-m">${fmt(r.ms)}</div><div class="pod-b p${r.place}">${r.place}</div></div>`).join('')}</div>
+   <div class="dr-m"><span>${$t("tvoje miesto")} <b>${me.place||'–'}/${v.R.length}</b></span>${v.xp?`<span class="dr-x">+${v.xp} XP</span>`:''}</div>
+   <div class="duel-btns"><button class="btn primary" data-act="${d._g?'grpRematch':'duelRematch'}" data-a="${id}">${$t("Odveta")}</button>${btn}</div></div>`;
+}
+function duelNow(){
+ const uid=myUid(), now=Date.now(), seen=duelSeen();
+ const V=(duelData.list||[]).filter(d=>duelSide(d,uid)).concat((duelData.glist||[]).filter(c=>grpIn(c,uid))).map(duelView).filter(v=>['live','done'].includes(v.s.k)&&now-v.d.end<DUEL_SHOW);
+ const fin=v=>v.s.k==='done'&&!v.s.flag&&(v.s.fin||v.s.res==='none');
+ const res=V.filter(v=>fin(v)&&!seen.includes(uid+'~'+v.d._id)).sort((a,b)=>b.d.end-a.d.end), run=V.filter(v=>!fin(v)).sort((a,b)=>a.d.end-b.d.end);
+ return (res.length?duelResultCard(res[0]):'')+run.slice(0,2).map(duelLiveCard).join('')
+   +(run.length>2?`<button class="linkbtn" data-act="goDuels">${$tf("Ďalšie duely: {0}",run.length-2)}</button>`:'');
 }
 function openDuelSheet(p){
  if(!p) return;
@@ -4742,7 +4811,7 @@ const ACT={
  duelCheerA:(el,a)=>duelCheer(a,'a'),
  duelCheerB:(el,a)=>duelCheer(a,'b'),
  duelRematch:(el,a)=>duelRematch(a),
- goDuels:()=>goDuels(),
+ goDuels:()=>goDuels(), duelHide:(el,a)=>duelHide(a),
  goBoardTab:()=>setTab('board',$('#segBoard')),
  duelLogin:()=>{ closeSheet(); go('profile',document.querySelector('.nav button[data-s=profile]')) },
  adminDuels:()=>{ adminDuels() },
@@ -4830,7 +4899,7 @@ const ACT={
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261226-novavyzva01';
+const APP_VER='20261226-dueldomov01';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
@@ -4910,6 +4979,7 @@ function pwaBoot(){
  document.addEventListener('visibilitychange',()=>{
    if(document.visibilityState!=='visible') return;
    beatCheck(false).catch(()=>{});
+   try{ if(S.user){ renderDuelHome(); renderDuel() } }catch(e){}
    if(PWA.reg&&Date.now()-PWA.chk>30*60000){ PWA.chk=Date.now(); PWA.reg.update().catch(()=>{}) }
  });
  window.addEventListener('hashchange',()=>{ const h=location.hash||''; if(/^#rebricek=/.test(h)) boardHash(h) });
