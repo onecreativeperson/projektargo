@@ -68,6 +68,7 @@
   .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .8rem 1.35rem; border-radius: 999px; background: var(--redfill); color: #fff; font-weight: 600; text-decoration: none; letter-spacing: .01em; transition: transform 200ms var(--ease), background 200ms var(--ease); }
   .btn:hover { background: var(--red); transform: translateY(-1px); }
   .btn--line { background: transparent; box-shadow: inset 0 0 0 1px var(--line2); }
+  .btn .dl-i { width: 18px; height: 18px; flex: none; }
   .btn--line:hover { background: rgba(255,255,255,.05); }
   .preview-note { font-family: var(--mono); font-size: .75rem; color: var(--ink3); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -150,6 +151,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   .copy h1 .r { color: var(--red); }
   .copy .sub { margin-top: 1rem; max-width: 44ch; color: #C9CDD2; font-size: clamp(.975rem, 1.25vw, 1.1rem); }
   .copy .cta { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .65rem; }
+  @media (max-width: 767px) and (orientation: portrait) { .copy .cta { gap: .5rem; } .copy .cta .btn[href^="https"] { padding: .55rem .72rem; font-size: .86rem; gap: .35rem; } .copy .cta a[href^="#"] { padding: 0 .1rem; min-height: 32px; margin-inline-end: .5rem; background: none; box-shadow: none; color: #C9CDD2; font-size: .85rem; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; } .copy .cta::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -.5rem; } .copy .cta a[href^="#"] { order: 2; } }
   .copy .preview-note { margin-top: .8rem; max-width: 52ch; }
   .hint { position: absolute; inset-inline-end: clamp(1.25rem, 5vw, 5rem); bottom: clamp(1.5rem, 6vh, 4rem); pointer-events: none; }
   @media (max-width: 767px) {
@@ -172,7 +174,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <p class="label label--red">चालकों के लिए और ट्रैक के लिए</p>
         <h1>आपके टाइम। <span class="r">हर ट्रैक।</span> एक प्रोफ़ाइल।</h1>
         <p class="sub">Hotlap कार्टिंग ट्रैक से आपके लैप टाइम एक ही जगह इकट्ठा करता है। आप देख पाते हैं कि आप सुधर रहे हैं या नहीं, कहाँ आपका रिकॉर्ड है और दोस्तों के मुकाबले आप कहाँ हैं — भले ही आप अलग-अलग ट्रैक पर चलाते हों।</p>
-        <div class="cta"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=hi">ऐप आज़माएँ</a><a class="btn btn--line" href="#how">मैं चालक हूँ</a><a class="btn btn--line" href="#tracks">मैं ट्रैक चलाता हूँ</a></div>
+        <div class="cta"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=hi">ऐप आज़माएँ</a><a class="btn btn--line" href="https://projektargo.com/hotlap/app/?lang=hi&amp;install=1"><svg class="dl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 19.5h14"/></svg>फ़ोन पर डाउनलोड करें</a><a class="btn btn--line" href="#how">मैं चालक हूँ</a><a class="btn btn--line" href="#tracks">मैं ट्रैक चलाता हूँ</a></div>
         <p class="preview-note">रजिस्ट्रेशन की ज़रूरत नहीं। साइन इन किए बिना आपके टाइम इसी ब्राउज़र में रहते हैं। Google या Facebook से साइन इन करने पर वे हर डिवाइस पर मिलते हैं और आप ट्रैक की रैंकिंग में दिखते हैं।</p>
       </div>
     <p class="hint label" aria-hidden="true">लैप चलाने के लिए स्क्रॉल करें ↓</p>
@@ -331,7 +333,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <li class="card" data-reveal style="--i:2"><span class="big">03</span><h3>आप खुद भरते हैं</h3><p>सबसे तेज़ लैप, तारीख़ और कार्ट नंबर। दस सेकंड, और यह हर जगह काम करता है।</p></li>
   </ol>
   <p class="note" data-reveal><b>Hotlap जो नहीं करता:</b> यह समय नहीं मापता। वह काम ट्रैक की टाइमिंग प्रणाली करती है। Hotlap नतीजा लेता है और समय के साथ उसे अर्थ देता है।</p>
-  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=hi">ऐप आज़माएँ</a><a class="btn btn--line" href="https://projektargo.com/hotlap/hi/guide/">हर स्क्रीन की गाइड</a><p class="demo-note">रजिस्ट्रेशन की ज़रूरत नहीं। साइन इन किए बिना आपके टाइम इसी ब्राउज़र में रहते हैं। Google या Facebook से साइन इन करने पर वे हर डिवाइस पर मिलते हैं और आप ट्रैक की रैंकिंग में दिखते हैं।</p></div>
+  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=hi">ऐप आज़माएँ</a><a class="btn btn--line" href="https://projektargo.com/hotlap/app/?lang=hi&amp;install=1"><svg class="dl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 19.5h14"/></svg>फ़ोन पर डाउनलोड करें</a><a class="btn btn--line" href="https://projektargo.com/hotlap/hi/guide/">हर स्क्रीन की गाइड</a><p class="demo-note">रजिस्ट्रेशन की ज़रूरत नहीं। साइन इन किए बिना आपके टाइम इसी ब्राउज़र में रहते हैं। Google या Facebook से साइन इन करने पर वे हर डिवाइस पर मिलते हैं और आप ट्रैक की रैंकिंग में दिखते हैं।</p></div>
 </section>
 
 <!-- ===== XP ===== -->
@@ -549,7 +551,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <li data-reveal style="--i:2"><b>पॉइंट के हिसाब से कुल रैंकिंग में अभी नमूना चालक हैं।</b> ट्रैक की रैंकिंग असली, साइन इन किए चालकों से बनती है।</li>
     <li data-reveal style="--i:3"><b>टीम बनाम टीम मुकाबले में अभी नमूना प्रतिद्वंद्वी है।</b> असली टीमों के साथ मुकाबले तैयार हो रहे हैं।</li>
     <li data-reveal style="--i:4"><b>सर्किट का आकार अपने आप नहीं बनता।</b> हम ट्रैक के अपने नक़्शे से लेआउट हाथ से बनाते हैं।</li>
-    <li data-reveal><b>ऐप App Store या Google Play पर नहीं है।</b> यह फ़ोन और कंप्यूटर के ब्राउज़र में चलता है।</li>
+    <li data-reveal><b>ऐप App Store या Google Play पर नहीं है।</b> यह फ़ोन और कंप्यूटर के ब्राउज़र में चलता है। इसे सीधे ब्राउज़र से फ़ोन पर डाउनलोड कर सकते हैं।</li>
   </ul>
 </section>
 
@@ -572,7 +574,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <section class="close" aria-label="शुरू करें">
   <p class="label label--red" data-reveal>आपका अगला लैप</p>
   <div class="wm-wrap" data-reveal style="--i:1"><span class="wordmark wordmark--lock" data-fit><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#E51A1A"/><path d="M110 146Q110 116 140 116L176 116Q206 116 206 146L206 192Q206 222 236 222L276 222Q306 222 306 192L306 146Q306 116 336 116L372 116Q402 116 402 146L402 366Q402 396 372 396L336 396Q306 396 306 366L306 320Q306 290 276 290L236 290Q206 290 206 320L206 366Q206 396 176 396L140 396Q110 396 110 366Z" fill="none" stroke="#F5F6F7" stroke-width="44" stroke-linejoin="round"/><rect x="88" y="234" width="22" height="22" fill="#09090B"/><rect x="110" y="256" width="22" height="22" fill="#09090B"/></svg><span>HOTLAP</span></span></div>
-  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=hi">ऐप आज़माएँ</a><a class="btn btn--line" href="#tracks">मैं ट्रैक चलाता हूँ</a><p class="demo-note">रजिस्ट्रेशन की ज़रूरत नहीं। साइन इन किए बिना आपके टाइम इसी ब्राउज़र में रहते हैं। Google या Facebook से साइन इन करने पर वे हर डिवाइस पर मिलते हैं और आप ट्रैक की रैंकिंग में दिखते हैं।</p></div>
+  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=hi">ऐप आज़माएँ</a><a class="btn btn--line" href="https://projektargo.com/hotlap/app/?lang=hi&amp;install=1"><svg class="dl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 19.5h14"/></svg>फ़ोन पर डाउनलोड करें</a><a class="btn btn--line" href="#tracks">मैं ट्रैक चलाता हूँ</a><p class="demo-note">रजिस्ट्रेशन की ज़रूरत नहीं। साइन इन किए बिना आपके टाइम इसी ब्राउज़र में रहते हैं। Google या Facebook से साइन इन करने पर वे हर डिवाइस पर मिलते हैं और आप ट्रैक की रैंकिंग में दिखते हैं।</p></div>
 </section>
 </main>
 

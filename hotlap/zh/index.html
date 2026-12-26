@@ -68,6 +68,7 @@
   .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .8rem 1.35rem; border-radius: 999px; background: var(--redfill); color: #fff; font-weight: 600; text-decoration: none; letter-spacing: .01em; transition: transform 200ms var(--ease), background 200ms var(--ease); }
   .btn:hover { background: var(--red); transform: translateY(-1px); }
   .btn--line { background: transparent; box-shadow: inset 0 0 0 1px var(--line2); }
+  .btn .dl-i { width: 18px; height: 18px; flex: none; }
   .btn--line:hover { background: rgba(255,255,255,.05); }
   .preview-note { font-family: var(--mono); font-size: .75rem; color: var(--ink3); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -150,6 +151,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
   .copy h1 .r { color: var(--red); }
   .copy .sub { margin-top: 1rem; max-width: 44ch; color: #C9CDD2; font-size: clamp(.975rem, 1.25vw, 1.1rem); }
   .copy .cta { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .65rem; }
+  @media (max-width: 767px) and (orientation: portrait) { .copy .cta { gap: .5rem; } .copy .cta .btn[href^="https"] { padding: .55rem .72rem; font-size: .86rem; gap: .35rem; } .copy .cta a[href^="#"] { padding: 0 .1rem; min-height: 32px; margin-inline-end: .5rem; background: none; box-shadow: none; color: #C9CDD2; font-size: .85rem; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; } .copy .cta::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -.5rem; } .copy .cta a[href^="#"] { order: 2; } }
   .copy .preview-note { margin-top: .8rem; max-width: 52ch; }
   .hint { position: absolute; inset-inline-end: clamp(1.25rem, 5vw, 5rem); bottom: clamp(1.5rem, 6vh, 4rem); pointer-events: none; }
   @media (max-width: 767px) {
@@ -172,7 +174,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
         <p class="label label--red">给车手，也给赛道</p>
         <h1>你的圈速。 <span class="r">每条赛道。</span> 一个档案。</h1>
         <p class="sub">Hotlap 把你在各家卡丁车场的圈速汇总到一个地方。你能看出自己有没有进步、在哪里保持着纪录、和朋友相比处在什么位置——哪怕你们跑的是不同的赛道。</p>
-        <div class="cta"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="#how">我是车手</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a></div>
+        <div class="cta"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="https://projektargo.com/hotlap/app/?lang=zh&amp;install=1"><svg class="dl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 19.5h14"/></svg>下载到手机</a><a class="btn btn--line" href="#how">我是车手</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a></div>
         <p class="preview-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p>
       </div>
     <p class="hint label" aria-hidden="true">向下滚动，跑完这一圈 ↓</p>
@@ -331,7 +333,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <li class="card" data-reveal style="--i:2"><span class="big">03</span><h3>你自己填</h3><p>最快圈、日期和卡丁车编号。十秒钟，而且到哪儿都能用。</p></li>
   </ol>
   <p class="note" data-reveal><b>Hotlap 不做的事：</b> 它不计时。计时是赛道计时系统的事。Hotlap 拿走结果，让它在时间维度上有意义。</p>
-  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="https://projektargo.com/hotlap/zh/guide/">逐屏使用指南</a><p class="demo-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p></div>
+  <div class="cta-row" data-reveal><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="https://projektargo.com/hotlap/app/?lang=zh&amp;install=1"><svg class="dl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 19.5h14"/></svg>下载到手机</a><a class="btn btn--line" href="https://projektargo.com/hotlap/zh/guide/">逐屏使用指南</a><p class="demo-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p></div>
 </section>
 
 <!-- ===== XP ===== -->
@@ -549,7 +551,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
     <li data-reveal style="--i:2"><b>按积分的总排名目前还是示例车手。</b> 赛道排行榜来自真实的已登录车手。</li>
     <li data-reveal style="--i:3"><b>团队对决目前还是示例对手。</b> 与真实团队的对决正在开发中。</li>
     <li data-reveal style="--i:4"><b>赛道形状不会自动画出来。</b> 我们按赛道自己的平面图手工描线。</li>
-    <li data-reveal><b>应用还没有上架 App Store 和 Google Play。</b> 它在手机和电脑的浏览器里运行。</li>
+    <li data-reveal><b>应用还没有上架 App Store 和 Google Play。</b> 它在手机和电脑的浏览器里运行。你可以直接从浏览器下载到手机。</li>
   </ul>
 </section>
 
@@ -572,7 +574,7 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 <section class="close" aria-label="开始">
   <p class="label label--red" data-reveal>你的下一圈</p>
   <div class="wm-wrap" data-reveal style="--i:1"><span class="wordmark wordmark--lock" data-fit><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#E51A1A"/><path d="M110 146Q110 116 140 116L176 116Q206 116 206 146L206 192Q206 222 236 222L276 222Q306 222 306 192L306 146Q306 116 336 116L372 116Q402 116 402 146L402 366Q402 396 372 396L336 396Q306 396 306 366L306 320Q306 290 276 290L236 290Q206 290 206 320L206 366Q206 396 176 396L140 396Q110 396 110 366Z" fill="none" stroke="#F5F6F7" stroke-width="44" stroke-linejoin="round"/><rect x="88" y="234" width="22" height="22" fill="#09090B"/><rect x="110" y="256" width="22" height="22" fill="#09090B"/></svg><span>HOTLAP</span></span></div>
-  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a><p class="demo-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p></div>
+  <div class="cta-row" data-reveal style="--i:2"><a class="btn" href="https://projektargo.com/hotlap/app/?lang=zh">试用应用</a><a class="btn btn--line" href="https://projektargo.com/hotlap/app/?lang=zh&amp;install=1"><svg class="dl-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M5 19.5h14"/></svg>下载到手机</a><a class="btn btn--line" href="#tracks">我经营一家赛道</a><p class="demo-note">无需注册。不登录时，你的成绩只保存在这个浏览器里。用 Google 或 Facebook 登录后，所有设备上都能看到，你也会出现在赛道排行榜上。</p></div>
 </section>
 </main>
 
