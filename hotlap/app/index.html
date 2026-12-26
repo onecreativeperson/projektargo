@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-17CZsAnG0lIHA0f6m1aXPl64K88FXLdL50ytvqk2x4o=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-RcBP/NmraFdGJvRLIbgHQKLzvtgag2+HR2V4V3AyBE8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-17CZsAnG0lIHA0f6m1aXPl64K88FXLdL50ytvqk2x4o=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-QNp7ynmPblzKnUzHhL3Vwp93fT/lBmJMwHr+rIurpSE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -1361,16 +1361,17 @@ function ocrPixels(file){
 async function ocrFetch(base,name,size,onBytes){
  let cache=null; try{ if(typeof caches!=='undefined') cache=await caches.open(OCR_CACHE) }catch(e){ cache=null }
  const url=base+name;
+ const ac=window.AbortController?new AbortController():null; let tm=0; const stall=()=>{ if(ac){ clearTimeout(tm); tm=setTimeout(()=>ac.abort(),30000) } };
  let r=null; try{ r=cache?await cache.match(url):null }catch(e){ r=null }
  if(!r){
-   r=await fetch(url);
+   stall(); r=await fetch(url,ac?{signal:ac.signal}:undefined);
    if(!r.ok) throw new Error('subor '+name);
    if(cache){ try{ cache.put(url,r.clone()).catch(()=>{}) }catch(e){} }
  }
  if(/\.txt$/.test(name)){ const t=await r.text(); onBytes(size); return t }
  if(!r.body||!r.body.getReader){ const b=await r.arrayBuffer(); onBytes(size); return b }
  const rd=r.body.getReader(), parts=[]; let n=0;
- for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); n+=value.length; onBytes(Math.min(n,size)) }
+ try{ for(;;){ const {done,value}=await rd.read(); if(done) break; stall(); parts.push(value); n+=value.length; onBytes(Math.min(n,size)) } }finally{ clearTimeout(tm) }
  const out=new Uint8Array(n); let o=0; for(const p of parts){ out.set(p,o); o+=p.length }
  return out.buffer;
 }
@@ -1504,7 +1505,7 @@ function rcStart(){
    if(st.cur&&st.cur.lap!=='') st.vyn++;              // posledne kolo nema ciel
    if(!st.laps.length) zly('kola');
    return {laps:st.laps.slice(0,LAPS_MAX),track:String(st.meta['Track name']||'').slice(0,80),
-           date:ymd(new Date(st.prvy*1000)),skipped:st.vyn};
+           date:st.prvy>=946684800?ymd(new Date(st.prvy*1000)):'',skipped:st.vyn};
  };
  return st;
 }
@@ -1590,7 +1591,7 @@ function manualBlock(){
  const pre=draft.pre||null, pt=pre?trackById(draft.trackId):null, foto=!!(pre&&pre.src==='photo');
  const preBest=pre?(pre.lapTimes.length?Math.min(...pre.lapTimes):pre.best):null;
  return `${foto?`<div class="banner"><b>${$t("Prečítané z fotky.")}</b> ${esc(pt.name)} · ${pre.lapTimes.length?nKol(pre.lapTimes.length):$t("len najlepšie kolo")}. ${ocrCheck(pre)}${pre.dateRead?'':(" "+$t("Dátum sa z fotky neprečítal, nastav ho."))}</div>`
-   :pre&&pre.src==='rc'?`<div class="banner"><b>${$t("Načítané z RaceChrono.")}</b> ${$tf("{0} · {1} · {2}. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),nKol(pre.lapTimes.length))}${pre.rcTrack?' '+$tf("Trať v súbore: {0}.",esc(pre.rcTrack)):''} ${$t("Rozbehové a nedokončené kolá sa nepočítajú.")}</div>`
+   :pre&&pre.src==='rc'?`<div class="banner"><b>${$t("Načítané z RaceChrono.")}</b> ${$tf("{0} · {1} · {2}. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date||'–'),nKol(pre.lapTimes.length))}${pre.rcTrack?' '+$tf("Trať v súbore: {0}.",esc(pre.rcTrack)):''} ${$t("Rozbehové a nedokončené kolá sa nepočítajú.")}</div>`
    :pre?`<div class="banner"><b>${$t("Jazda z výsledkovej listiny.")}</b> ${$tf("{0} · {1} · {2}. Skontroluj údaje a ulož ju.",esc(pt.name),esc(pre.date),nKol(pre.lapTimes.length))}</div>`:''}
   <label>${$t("Najlepšie kolo")}</label>
   <input id="dBest" class="field mono" inputmode="decimal" placeholder="${$ta("napr. 42.812 alebo 1:02.45")}" value="${preBest?(preBest/1000).toFixed(3):''}">
@@ -1654,7 +1655,7 @@ async function saveRide(){
  const laps=lapTimes.length||Math.max(0,Math.min(999,parseInt($('#dLaps').value)||0))||null;
  const kart=($('#dKart').value||'').trim().slice(0,3)||null;
  const kartType=cleanName(($('#dKartType')||{}).value||'',30)||null;
- const date=$('#dDate').value||today();
+ const date=$('#dDate').value||(draft.pre&&draft.pre.src==='rc'&&!draft.pre.date?'':today()); if(!date){ const d=$('#dDate'); d.style.borderColor='var(--red)'; d.focus(); return; }
  const pre=draft.pre;
  const fromPhoto=!!(pre&&pre.src==='photo'&&(Array.isArray(pre.lapTimes)&&pre.lapTimes.length?lapTimes.join()===pre.lapTimes.join():ms===pre.best)&&(!pre.dateRead||date===pre.date));
  if(lapTimes.length&&S.sessions.some(s=>s.trackId===draft.trackId&&s.date===date&&s.bestMs===ms&&Array.isArray(s.lapTimes)&&s.lapTimes.join()===lapTimes.join())){
@@ -1954,8 +1955,12 @@ function askNick(text,def,keep){
  if(n!==keep&&n.length>NICK_MAX){ alert(nickTooLong()); return null }
  return n;
 }
+/* pismena azbuky a grectiny, ktore vyzeraju ako latinka: zamenia sa len v mene, kde su pomiesane s latinkou (podvrh cudzej prezyvky) */
+const NK_HOMO={а:'a',в:'b',е:'e',ё:'e',к:'k',м:'m',н:'h',о:'o',р:'p',с:'c',т:'t',у:'y',х:'x',і:'i',ј:'j',ѕ:'s',ԁ:'d',ԛ:'q',ԝ:'w',α:'a',β:'b',ε:'e',η:'n',ι:'i',κ:'k',μ:'m',ν:'v',ο:'o',ρ:'p',τ:'t',υ:'u',χ:'x',γ:'y',ζ:'z'};
 function nameKey(n){
- const k=String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ let s=String(n||'').normalize('NFKC').replace(/[\u00AD\u200B-\u200F\u2060\uFEFF]/g,'');
+ if(/\p{Script=Latin}/u.test(s)&&/[\p{Script=Cyrillic}\p{Script=Greek}]/u.test(s)) s=[...s.toLowerCase()].map(c=>NK_HOMO[c]||c).join('');
+ const k=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
    .replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/ /g,'-').slice(0,60);
  if(k) return k;
  // prezyvka len zo znakov (napr. ★★★): kluc z ich kodov, aby bola jedinecna aj ona
@@ -4899,7 +4904,7 @@ const ACT={
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261226-dueldomov01';
+const APP_VER='20261226-opravy01';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
