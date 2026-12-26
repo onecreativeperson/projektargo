@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-Hpc3eN9zyeXRJN3zbt6fCv33zAbBHWTTC5RpdNFdeMQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-9w4SwcYvwuIA4qCDxGnLgR78/rxztQRSpNGHj3LPu+c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'wasm-unsafe-eval' 'sha256-xW3Vr1IDEk2uqTWjjwXi+IZzRvxOhUbofkxnojLbyjQ=' 'sha256-Hpc3eN9zyeXRJN3zbt6fCv33zAbBHWTTC5RpdNFdeMQ=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-n2o7ZugepeBkSfSNfkHM03UbiBxBcDkwTSJtWklA5PE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -1383,7 +1383,7 @@ let ocrLoader=async onProgress=>{
  const base=new URL(OCR_BASE,location.href).href;
  const total=OCR_FILES.reduce((a,f)=>a+f[1],0), got={};
  const tik=(name,n)=>{ got[name]=n; let sum=0; for(const k in got) sum+=got[k]; onProgress(sum/total) };
- const [ort,mod]=await Promise.all([import(base+'ort.js'),import(base+'hotlap-ocr.js')]);
+ const [ort,mod]=await Promise.all([import(base+'ort.js'),import(base+'hotlap-ocr.js?v='+APP_VER)]);
  const files={}; await Promise.all(OCR_FILES.map(async([n,sz])=>{ files[n]=await ocrFetch(base,n,sz,b=>tik(n,b)) }));
  ort.env.wasm.wasmBinary=files['ort-wasm-simd-threaded.wasm']; ort.env.wasm.numThreads=1;
  const rd=await mod.createReader(ort,async n=>files[n]);
@@ -4908,7 +4908,7 @@ const ACT={
 
 
 /* ================= appka na plochu, nova verzia, offline (F1) ================= */
-const APP_VER='20261226-apexmail01';
+const APP_VER='20261226-autoverzia01';
 const PWA={ev:null,reg:null,wait:null,go:false,done:false,chk:0,off:false,probe:0};
 const INST_KEY='hotlap.inst';
 function jget(k){ try{ return JSON.parse(localStorage.getItem(k)||'null') }catch(e){ return null } }
@@ -4970,13 +4970,27 @@ function netProbe(){
  PWA.probe=setInterval(()=>{ fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(r=>{ if(!r||!r.ok) return;
    clearInterval(PWA.probe); PWA.probe=0; PWA.off=false; netBar(); try{ scheduleSync() }catch(e){} }).catch(()=>{}) },15000);
 }
-function swUpdate(){ PWA.go=true; updBar(false); if(PWA.wait) PWA.wait.postMessage({t:'skip'}); else location.reload() }
-/* novy service worker caka: ak je to verzia, ktora uz bezi (stranka sa nacitala zo siete), prepne sa potichu */
+function swUpdate(){ PWA.go=true; updBar(false); if(PWA.wait&&PWA.wait.state==='installed') PWA.wait.postMessage({t:'skip'}); else location.reload() }
+/* jazdec prave nic nevyplna ani neuklada: novu verziu mozno nacitat bez toho, aby o nieco prisiel */
+function updIdle(){
+ try{
+   if(ocrBusy||rcBusy||rideSaving||duelBusy||$('#sheet').classList.contains('on')) return false;
+   const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+   return !!S.user;
+ }catch(e){ return false }
+}
+/* vysla nova verzia: raz sa nacita sama, inak (alebo ked jazdec nieco vyplna) ponukne listu Obnovit */
+function newVer(v){
+ if(!v||v===APP_VER) return;
+ let raz=''; try{ raz=sessionStorage.getItem('hotlap.upd')||'' }catch(e){ raz=v }
+ if(raz!==v&&updIdle()){ try{ sessionStorage.setItem('hotlap.upd',v) }catch(e){ updBar(true); return } location.reload(); return }
+ updBar(true);
+}
 function swWaiting(w){
  if(!w||typeof navigator==='undefined'||!navigator.serviceWorker.controller) return;
  PWA.wait=w;
  let done=false;
- const show=v=>{ if(done) return; done=true; if(v&&v===APP_VER) w.postMessage({t:'skip'}); else updBar(true) };
+ const show=v=>{ if(done) return; done=true; if(!v) updBar(true); else newVer(v) };
  try{ const ch=new MessageChannel(); ch.port1.onmessage=e=>show(e.data); w.postMessage({t:'ver'},[ch.port2]) }catch(e){ show('') }
  setTimeout(()=>show(''),3000);
 }
@@ -4984,7 +4998,7 @@ function swInit(){
  if(typeof navigator==='undefined'||!('serviceWorker' in navigator)||typeof window==='undefined'||typeof window.addEventListener!=='function') return;
  const sw=navigator.serviceWorker;
  sw.addEventListener('controllerchange',()=>{ if(PWA.go){ PWA.go=false; location.reload() } });
- sw.addEventListener('message',e=>{ const d=(e&&e.data)||{}; if(d.t==='open'&&d.k) openBoardFor(d.k); if(d.t==='offline'){ PWA.off=true; netBar(); netProbe() } });
+ sw.addEventListener('message',e=>{ const d=(e&&e.data)||{}; if(d.t==='kto'){ if(e.ports&&e.ports[0]) e.ports[0].postMessage(APP_VER); newVer(d.v); return } if(d.t==='open'&&d.k) openBoardFor(d.k); if(d.t==='offline'){ PWA.off=true; netBar(); netProbe() } });
  const reg=()=>sw.register('sw.js',{scope:'./'}).then(r=>{
    PWA.reg=r; PWA.chk=Date.now();
    if(r.waiting) swWaiting(r.waiting);
@@ -5009,7 +5023,7 @@ function pwaBoot(){
    if(document.visibilityState!=='visible') return;
    beatCheck(false).catch(()=>{});
    try{ if(S.user){ renderDuelHome(); renderDuel() } }catch(e){}
-   if(PWA.reg&&Date.now()-PWA.chk>30*60000){ PWA.chk=Date.now(); PWA.reg.update().catch(()=>{}) }
+   if(PWA.reg&&Date.now()-PWA.chk>5*60000){ PWA.chk=Date.now(); PWA.reg.update().catch(()=>{}) }
  });
  window.addEventListener('hashchange',()=>{ const h=location.hash||''; if(/^#rebricek=/.test(h)) boardHash(h) });
  netBar();

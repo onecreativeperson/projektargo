@@ -1,24 +1,49 @@
 /* Hotlap service worker: appka na plochu, offline otvorenie, nova verzia a upozornenia (push).
    Cez kes ide len stranka appky a jej subory z vlastnej domeny. Ine domeny (Firestore, prihlasenie, pisma,
    meranie, server upozorneni) a vsetko okrem GET prehliadac posiela rovno, bez service workera. */
-const VER = 'hotlap-20261226-apexmail01';
+const VER = 'hotlap-20261226-autoverzia01';
 const SCOPE = new URL('./', self.location).pathname;            // /hotlap/app/
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge-96.png'];
 const NAV_WAIT = 4000;
+const OCR_KEEP = 'hotlap-ocr-1';                                 // citacka fotiek (30 MB) prezije vydanie novej verzie; nazov musi sediet s OCR_CACHE v appke
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))));
+  e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('hotlap-') && k !== VER).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('hotlap-') && k !== VER && k !== OCR_KEEP).map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+    .then(() => { oldPages().catch(() => {}); }));               // bez cakania: nacitanie stranky caka na koniec aktivacie
 });
+
+/* Stranky, ktore bezia so starsou verziou. Novsie appky odpovedia a obnovia sa samy, ked jazdec nic nevyplna.
+   Verzie spred 26. 12. 2026 odpovedat nevedia, preto ich obnovi service worker. */
+async function oldPages() {
+  const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  await Promise.all(all.filter(c => new URL(c.url).pathname.startsWith(SCOPE)).map(async c => {
+    const knows = await new Promise(ok => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = () => ok(true);
+      setTimeout(() => ok(false), 5000);
+      c.postMessage({ t: 'kto', v: VER.slice(7) }, [ch.port2]);
+    });
+    if (!knows) await reopen(c);
+  }));
+}
+/* adresa bez parametrov a kotvy, aby sa stary navrat z prihlasenia nespracoval druhykrat */
+async function reopen(c) {
+  try { await c.navigate(new URL('./', self.location).href); } catch (err) { /* prehliadac to nevie, ostane lista Obnovit */ }
+}
 
 self.addEventListener('message', e => {
   const d = e.data || {};
-  if (d.t === 'skip') { self.skipWaiting(); return; }
+  if (d.t === 'skip') {                                           // tlacidlo Obnovit v starsej verzii caka na prepnutie, ktore uz prebehlo
+    self.skipWaiting();
+    if (self.registration.active && !self.registration.waiting && e.source && e.source.navigate) e.waitUntil(reopen(e.source));
+    return;
+  }
   if (d.t === 'ver' && e.ports && e.ports[0]) { e.ports[0].postMessage(VER.slice(7)); return; }
   if (d.t === 'warm' && Array.isArray(d.urls)) e.waitUntil(warm(d.urls.slice(0, 40)));
 });
@@ -45,14 +70,17 @@ self.addEventListener('fetch', e => {
     if (p === '' || p === 'index.html') e.respondWith(page(e));
     return;
   }
-  if (/^ocr\//.test(p)) { e.respondWith(firstUse(r)); return; }
+  if (/^ocr\/.+\.js$/.test(p)) { e.respondWith(firstUse(r)); return; }   // modely si uklada sama appka (OCR_KEEP)
   if (/^(i18n|img|icons)\//.test(p) || p === 'manifest.webmanifest') e.respondWith(fresh(e, r));
 });
+
+/* zo servera vzdy overene: GitHub Pages dovoli prehliadacu drzat stary subor este 10 minut po vydani */
+const again = r => { let q = r; try { q = new Request(r, { cache: 'no-cache' }); } catch (err) { q = r; } return fetch(q); };
 
 /* stranka: najprv siet (najviac 4 s), potom posledna ulozena verzia */
 async function page(e) {
   const r = e.request, c = await caches.open(VER);
-  const net = fetch(r).then(res => {
+  const net = again(r).then(res => {
     if (res && res.ok && res.type === 'basic') c.put(SCOPE, res.clone());
     return res;
   });
@@ -81,12 +109,12 @@ async function fresh(e, r) {
   return net;
 }
 
-/* citanie z fotky (modely ~30 MB): ulozit az pri prvom pouziti */
+/* skripty citania z fotky: ulozit az pri prvom pouziti */
 async function firstUse(r) {
   const c = await caches.open(VER);
   const old = await c.match(r);
   if (old) return old;
-  const res = await fetch(r);
+  const res = await again(r);
   if (res && res.ok && res.status === 200) c.put(r, res.clone());
   return res;
 }
