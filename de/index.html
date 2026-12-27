@@ -2,7 +2,7 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-zyXslutzxyOuI+gxh0i8TtZKZTIrSK64ZI2AnrAbmOk=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-PGn/UKh+KYMI8XAru5e7WSgHCxfa8yJWQbMrYVkBlys='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-zyXslutzxyOuI+gxh0i8TtZKZTIrSK64ZI2AnrAbmOk=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-+lpI1ZlkwYb3lz7X6Bimb9AvWODC/fw+OxAnnvrBq3s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Štefan Toporcer · Produktdesigner und langweilige Motoren</title>
@@ -330,6 +330,8 @@ button{font:inherit;color:inherit}
 .room-f button:disabled{opacity:.38;cursor:default}
 .room-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
 .room-bar .room-f{flex:1 1 100%;min-width:0}
+.room-fw{position:relative;flex:1 1 100%;min-width:0}
+.room-fa{display:none}
 /* search over the filters: hidden without scripts, like the filters themselves */
 .room-q{display:none;flex:1 1 420px;flex-wrap:wrap;align-items:center;gap:8px 16px;min-width:0}
 .js .room-q{display:flex}
@@ -380,7 +382,23 @@ button{font:inherit;color:inherit}
 .room-more{justify-self:start;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:600 14px/1.2 var(--sans);cursor:pointer}
 @media (max-width: 1080px){.room-l{grid-template-columns:repeat(2, minmax(0, 1fr))}}
 @media (max-width: 640px){
-  .room-f{flex-wrap:nowrap;overflow-x:auto;margin:0 -4px;padding:2px 4px;scrollbar-width:none}
+  /* phones: the Engine room runs edge to edge, the sector chips scroll to the card edges and fade out there, under the arrows */
+  #motory .screen{margin-inline:calc(-1 * var(--pad));padding-inline:12px}
+  .room-bar{--rp:clamp(18px, 2.4vw, 28px);--l0:0px;--l1:var(--rp);--r0:0px;--r1:var(--rp)}
+  .room-fw.more-l{--l0:40px;--l1:54px}
+  .room-fw.more-r{--r0:40px;--r1:54px}
+  .room-bar .room-f{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin:0 calc(-1 * var(--rp));padding:2px var(--rp);scroll-padding-inline:54px;scrollbar-width:none;
+    --fade:linear-gradient(90deg, transparent var(--l0), #000 var(--l1), #000 calc(100% - var(--r1)), transparent calc(100% - var(--r0)));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+  .room-fw .room-fa{display:inline-flex;position:absolute;top:50%;margin-top:-19px;opacity:0;visibility:hidden;scale:.8;transition:transform .35s var(--spring),scale .35s var(--spring),opacity .2s,visibility .2s}
+  .room-fw .room-fa::after{content:"";position:absolute;inset:-5px}
+  .room-fw .room-fa .chev{color:var(--ink)}
+  .room-fa.l{left:calc(6px - var(--rp))}
+  .room-fa.l .chev{transform:scaleX(-1)}
+  .room-fa.r{right:calc(6px - var(--rp))}
+  .room-fw.more-l .room-fa.l,.room-fw.more-r .room-fa.r{opacity:1;visibility:visible;scale:1}
+  .room-qb input:placeholder-shown{padding-inline-end:14px}
+  .room-qb input::placeholder{font-size:14px}
+  .room-n b{-webkit-line-clamp:3}
   .room-f::-webkit-scrollbar{display:none}
   .room-l{grid-template-columns:minmax(0, 1fr);gap:0;padding:0 14px;border-radius:var(--r-m);background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line)}
   .room-c{min-height:62px;align-items:center;gap:12px;padding:9px 0;border-radius:0;background:none;box-shadow:none}
@@ -390,7 +408,7 @@ button{font:inherit;color:inherit}
   .room-c .chev{display:block}
   .room-t{gap:3px}
   .room-t .d{display:none}
-  .room-t .m{font-weight:500;font-size:13px}
+  .room-t .m{font-weight:500;font-size:13px;-webkit-line-clamp:2}
 }
 
 /* ---------- why ---------- */
@@ -718,6 +736,14 @@ dialog.sheet.on::backdrop{opacity:1}
   .log-cols{grid-template-columns:1fr}
   .log-aside{display:none}
 }
+/* large phones on their side and small tablets: the drawing on top, both columns below it */
+@media (min-width: 641px) and (max-width: 860px){
+  .mind{grid-template-columns:repeat(2, minmax(0, 1fr));align-items:stretch}
+  .brain{grid-column:1 / -1;order:-1;width:100%;max-width:480px;margin:0 auto}
+  .hemi{min-width:0;overflow-wrap:anywhere}
+  .tri{min-width:0}
+  .tri h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+}
 @media (max-width: 640px){
   body{font-size:16px}
   .sec h2{font-size:clamp(30px, 10.5vw, 46px)}
@@ -759,6 +785,7 @@ dialog.sheet.on::backdrop{opacity:1}
   .dock::after{display:none}
   .rh-row,.rh-row .appicon,.rh-ic,.room-c,.room-c .appicon,.rh-ic::after{transform:none!important;transition:none!important}
   .rh-row .chev{translate:none!important}
+  .room-fw .room-fa{transition:none!important}
 }
 .clock{font-size:clamp(48px, 6.4vw, 100px)}@media (max-width: 640px){.clock{font-size:clamp(40px, 12vw, 60px)}}
 </style>
@@ -3620,6 +3647,39 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     });
     return h;
   }
+  /* phones: glass arrows at both ends of the sector row, each one only while there is more to see on its side.
+     They are a shortcut for swiping: keyboards and screen readers reach every chip directly, so they skip the arrows. */
+  const glide = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  function chipArrows(row){
+    if (row.parentElement.classList.contains('room-fw')) return;
+    const w = document.createElement('div'), edge = 54;
+    const pos = () => {   /* what is hidden on the left and on the right, in px */
+      const max = row.scrollWidth - row.clientWidth, x = getComputedStyle(row).direction === 'rtl' ? max + row.scrollLeft : row.scrollLeft;
+      return {l: x, r: max - x};
+    };
+    w.className = 'room-fw'; row.replaceWith(w); w.append(row);
+    ['l', 'r'].forEach(k => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cap icon room-fa ' + k; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.innerHTML = CHEV;
+      b.addEventListener('click', () => {   /* the first chip that is cut off on that side becomes fully visible */
+        const a = row.getBoundingClientRect(), l = a.left + edge, r = a.right - edge, c = [...row.children].map(x => x.getBoundingClientRect()).sort((x, y) => x.left - y.left);
+        const t = k === 'r' ? c.find(x => x.right > r + 1) : c.reverse().find(x => x.left < l - 1);
+        let d = !t ? 0 : k === 'r' ? t.left - l : t.right - r;
+        const way = k === 'r' ? 1 : -1, rest = pos()[k];
+        d = d * way < 24 ? .8 * (r - l) : d * way;
+        if (d > rest - 5) d = rest;   /* no crumbs left at the end */
+        row.scrollBy({left: d * way, behavior: glide()});
+      });
+      w.append(b);
+    });
+    const see = () => {
+      const p = pos();
+      w.classList.toggle('more-l', p.l > 4); w.classList.toggle('more-r', p.r > 4);
+    };
+    row.addEventListener('scroll', see, {passive: true});
+    const ro = new ResizeObserver(see);
+    [row, ...row.children].forEach(x => ro.observe(x));
+  }
   function apply(){
     const E = engines();
     if (state.r !== 'all' && !REG.includes(state.r)) state.r = 'all';
@@ -3641,6 +3701,16 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
       b.setAttribute('aria-pressed', String(s === state.s)); b.disabled = !n && s !== state.s;
       if (c) c.textContent = n;
     });
+    /* phones: a newly chosen sector glides to the middle of the row, so it is never cut off */
+    const chip = room.querySelector('.room-f [aria-pressed="true"]'), row = chip && chip.parentElement;
+    if (row) chipArrows(row);
+    if (row && row.clientWidth && chip !== state.chip) {
+      state.chip = chip;
+      if (row.scrollWidth > row.clientWidth) {
+        const a = row.getBoundingClientRect(), c = chip.getBoundingClientRect();
+        row.scrollBy({left: (c.left + c.right - a.left - a.right) / 2, behavior: glide()});
+      }
+    }
     const sel = room.querySelector('[data-rsel]');
     if (sel) {
       [...sel.options].forEach(o => {
