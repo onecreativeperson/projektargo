@@ -246,7 +246,10 @@ button{font:inherit;color:inherit}
 .w.click:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 1px 0 var(--glass-hi) inset, 0 28px 50px -26px var(--shadow)}
 .w.click:active{transform:scale(.985)}
 .w-ps{grid-column:1 / span 2;grid-row:1 / span 2}
-.w-hl{grid-column:3 / span 2;grid-row:1}
+.w-gc{grid-column:3 / span 2;grid-row:1}
+.w-gc .w-top b{white-space:normal}
+.w-gc .num{white-space:nowrap}
+.w-gc .w-tag{-webkit-line-clamp:3}
 .w-sd{grid-column:3 / span 2;grid-row:2}
 .w-rc{grid-column:5 / span 2;grid-row:1}
 .w-log{grid-column:5 / span 2;grid-row:2}
@@ -724,7 +727,7 @@ dialog.sheet.on::backdrop{opacity:1}
   body:has(.tabbar:not(.off)) .toast{bottom:calc(88px + env(safe-area-inset-bottom, 0px))}
   .grid{grid-template-columns:repeat(4, minmax(0, 1fr))}
   .w-ps{grid-column:1 / span 2;grid-row:auto / span 2}
-  .w-hl,.w-sd{grid-column:3 / span 2;grid-row:auto}
+  .w-gc,.w-sd{grid-column:3 / span 2;grid-row:auto}
   .w-rc{grid-column:1 / span 2;grid-row:auto}
   .w-log{grid-column:3 / span 2;grid-row:auto}
   .bento .t1{grid-column:span 6}
@@ -755,7 +758,7 @@ dialog.sheet.on::backdrop{opacity:1}
   .hero-cta .cap{flex:1 1 auto;justify-content:center}
   .clock span{display:inline}
   .grid{grid-template-columns:repeat(2, minmax(0, 1fr));grid-auto-rows:auto}
-  .w-ps,.w-hl,.w-sd,.w-rc,.w-log{grid-column:1 / -1}
+  .w-ps,.w-gc,.w-sd,.w-rc,.w-log{grid-column:1 / -1}
   .bento .t2,.bento .t3,.bento .t4,.bento .t5{grid-column:span 6}
   .t6{flex-direction:column;align-items:flex-start;gap:12px}
   .triad{grid-template-columns:1fr}
@@ -1070,32 +1073,33 @@ posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https
 </svg><b>Permit Signal</b><span class="pill st-run"><i aria-hidden="true"></i>En marcha</span></div>
         <p class="big" data-count data-live="events">59.721</p><p class="big-l">eventos en la base de datos</p><p class="live"><span class="dot" aria-hidden="true"></span><b>En directo</b><span data-live="checked">revisado cada día</span></p><figure class="spark"><svg id="spark" viewBox="0 0 240 46" preserveAspectRatio="none" role="img" aria-label="Eventos nuevos por semana"><rect class="" x="0.0" y="38" width="43.2" height="8" rx="3"><title>139</title></rect><rect class="" x="49.2" y="4" width="43.2" height="42" rx="3"><title>700</title></rect><rect class="" x="98.4" y="42" width="43.2" height="4" rx="3"><title>59</title></rect><rect class="" x="147.6" y="39" width="43.2" height="7" rx="3"><title>123</title></rect><rect class="last" x="196.8" y="26" width="43.2" height="20" rx="3"><title>329</title></rect></svg><figcaption><span>Eventos nuevos por semana</span></figcaption></figure><div class="sub"><div><span class="num" data-count data-live="facilities">12.826</span><span class="num-l">instalaciones en seguimiento</span></div><div><span class="num" data-count>0</span><span class="num-l">tokens de IA por cliente</span></div></div>
       </article>
-      <article class="w w-hl click" data-open="hotlap" tabindex="0" role="button" aria-label="Hotlap: abrir detalle">
+      <article class="w w-gc click" data-open="gesy-claim-guard" tabindex="0" role="button" aria-label="GESY Claim Guard: abrir detalle">
         <div class="w-top"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
 <defs>
-<linearGradient id="w-hl-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#FF9C9C"/><stop offset="1" stop-color="#C81414"/></linearGradient>
-<radialGradient id="w-hl-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="w-hl-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="w-hl-inl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9C9C"/><stop offset="1" stop-color="#C81414"/></linearGradient>
-<linearGradient id="w-hl-inl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36B"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
-<clipPath id="w-hl-clip"><path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z"/></clipPath>
-<filter id="w-hl-b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
-<filter id="w-hl-b2" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="40"/></filter>
-<filter id="w-hl-gs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+<linearGradient id="w-gc-disc" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#FFC59A"/><stop offset="1" stop-color="#B4540F"/></linearGradient>
+<radialGradient id="w-gc-hi" cx=".38" cy=".18" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="w-gc-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="w-gc-inl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC59A"/><stop offset="1" stop-color="#B4540F"/></linearGradient>
+<linearGradient id="w-gc-inl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36B"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+<clipPath id="w-gc-clip"><path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z"/></clipPath>
+<filter id="w-gc-b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
+<filter id="w-gc-b2" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="w-gc-gs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
 </defs>
-<g clip-path="url(#w-hl-clip)">
+<g clip-path="url(#w-gc-clip)">
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" style="fill:var(--ico-tile, rgba(28,28,34,.72))"/>
-<path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="url(#w-hl-sheen)"/>
-<ellipse cx="512" cy="790" rx="250" ry="66" fill="#FF9C9C" opacity=".75" filter="url(#w-hl-b2)"/>
-<circle cx="512" cy="470" r="236" fill="#FF9C9C" opacity=".55" filter="url(#w-hl-b1)"/>
-<circle cx="512" cy="470" r="206" fill="url(#w-hl-disc)"/>
-<circle cx="512" cy="470" r="206" fill="url(#w-hl-hi)"/>
+<path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="url(#w-gc-sheen)"/>
+<ellipse cx="512" cy="790" rx="250" ry="66" fill="#FFC59A" opacity=".75" filter="url(#w-gc-b2)"/>
+<circle cx="512" cy="470" r="236" fill="#FFC59A" opacity=".55" filter="url(#w-gc-b1)"/>
+<circle cx="512" cy="470" r="206" fill="url(#w-gc-disc)"/>
+<circle cx="512" cy="470" r="206" fill="url(#w-gc-hi)"/>
 <circle cx="512" cy="470" r="203" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5"/>
-<g filter="url(#w-hl-gs)"><g transform="translate(512 470) scale(.46) translate(-512 -528)"><path d="M285.7 357.5Q285.7 311 332.2 311L388 311Q434.5 311 434.5 357.5L434.5 428.8Q434.5 475.3 481 475.3L543 475.3Q589.5 475.3 589.5 428.8L589.5 357.5Q589.5 311 636 311L691.8 311Q738.3 311 738.3 357.5L738.3 698.5Q738.3 745 691.8 745L636 745Q589.5 745 589.5 698.5L589.5 627.2Q589.5 580.7 543 580.7L481 580.7Q434.5 580.7 434.5 627.2L434.5 698.5Q434.5 745 388 745L332.2 745Q285.7 745 285.7 698.5Z" fill="none" stroke="#fff" stroke-width="68.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="251.6" y="493.9" width="34.1" height="34.1" fill="url(#w-hl-inl)"/><rect x="285.7" y="528" width="34.1" height="34.1" fill="url(#w-hl-inl)"/></g></g>
+<g filter="url(#w-gc-gs)"><g ><g transform="translate(404 372) scale(9)" fill="none" stroke="#fff" stroke-width="2.42" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M14 3.5V7.5h4"/><path d="M9 14l2 2 4-4"/></g></g></g>
 <path d="M232 0 H792 A232 232 0 0 1 1024 232 V792 A232 232 0 0 1 792 1024 H232 A232 232 0 0 1 0 792 V232 A232 232 0 0 1 232 0 Z" fill="none" style="stroke:var(--ico-rim, rgba(255,255,255,.16))" stroke-width="7"/>
 </g>
-</svg><b>Hotlap</b><span class="pill st-run"><i aria-hidden="true"></i>En marcha</span></div>
-        <div class="trio"><div><span class="num" data-count>4</span><span class="num-l">pistas en la app al empezar</span></div><div><span class="num" data-count>0</span><span class="num-l">€ para un piloto</span></div><div><span class="num" data-count>36</span><span class="num-l">€ al año por pista</span></div></div>
+</svg><b>Claim Guard</b><span class="pill st-warm"><i aria-hidden="true"></i>Acceso anticipado</span></div>
+        <p class="w-tag">Muestra a los médicos de Chipre los riesgos de sus reclamaciones antes de que los encuentre la aseguradora.</p>
+        <div class="duo"><div><span class="num" data-count>850.000</span><span class="num-l">reclamaciones revisadas por el seguro de salud de Chipre</span></div><div><span class="num" data-count>19</span><span class="num-l">millones de € en reclamaciones problemáticas, detectados y recuperados</span></div></div>
       </article>
       <article class="w w-sd click" data-open="sedne" tabindex="0" role="button" aria-label="sedne.: abrir detalle">
         <div class="w-top"><svg class="appicon" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
