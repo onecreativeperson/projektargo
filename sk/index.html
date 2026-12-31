@@ -2,7 +2,7 @@
 <html lang="sk" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-Z1lszW4uMeRcCs9jBK8Ro/Y1WDgKmtpYTFBhbbmZUWU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-ImkaQCEnBS0auK5DNUWvAFZx7y5vq+cWT/xI9JVsWjs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-Z1lszW4uMeRcCs9jBK8Ro/Y1WDgKmtpYTFBhbbmZUWU=' 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-1v7WX+hbfwPLyZknETgBXIr4HsVGbws7GkL4N9LxWno='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Štefan Toporcer · Produktový dizajnér a nudné motory</title>
@@ -3528,13 +3528,17 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     [el].forEach(x => { x.style.setProperty('--ux', (dx * .22).toFixed(1) + 'px'); x.style.setProperty('--uy', (dy * .22).toFixed(1) + 'px'); x.style.setProperty('--ud', (Math.hypot(dx, dy) / far * .28).toFixed(3) + 's'); });
   });
   scr.classList.add('pre');
-  const io = new IntersectionObserver(es => {
-    if (!es[0].isIntersecting) return; io.disconnect();
+  let done = false;
+  const show = () => {
+    if (done) return; done = true; io.disconnect();
     scr.classList.add('unlock');
     requestAnimationFrame(() => requestAnimationFrame(() => scr.classList.remove('pre')));
     setTimeout(() => { scr.classList.remove('unlock'); scr.querySelectorAll('[style*="--ux"]').forEach(x => { x.style.removeProperty('--ux'); x.style.removeProperty('--uy'); x.style.removeProperty('--ud'); }); }, 1700);
-  }, {threshold: .18});
+  };
+  /* a fixed start line 15 % above the bottom edge, never a share of the block: on phones the block is several screens tall, so a share may never fit and the cards would stay hidden */
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) show(); }, {rootMargin: '0px 0px -15% 0px', threshold: 0});
   io.observe(scr);
+  scr.addEventListener('focusin', show, {once: true});
 })();
 
 /* engine room: the hero card sums it up; the list groups engines into Live, Early access, Public sector and Archive,
