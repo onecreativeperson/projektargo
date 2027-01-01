@@ -24,6 +24,8 @@ I do vibe coding: I build products with AI tools like Claude Code and Cursor, fr
 
 Every project is an engine: a small automated machine for one boring problem. Some are running, some are in early access, others stand and wait their turn. This is the whole engine room.
 
+67 engines: 6 live, 49 early access, 11 archive, 1 stripped for parts.
+
 - [Permit Signal](https://getpermitsignal.com): A digest of new US regulatory records for small companies that repair and operate wastewater treatment plants. Market: USA: Texas, Louisiana, North Carolina. Status: Live.
 - [Poriadok.ai](https://projektargo.com/poriadok/): The operating rules document every beauty salon and hair salon is required to have. Tailored, in minutes, with a monthly legislation check. Market: Slovakia, Czechia. Status: Archive.
 - [Feed Factory](https://projektargo.com/feedfactory/): Turns a small manufacturer's Excel or PDF catalogue into product data in the standard wholesalers ask for. Market: UK, Ireland, Belgium. Status: Archive.
@@ -92,7 +94,7 @@ Every project is an engine: a small automated machine for one boring problem. So
 - [UDA Clawback Guard UK](https://projektargo.com/uda-guard-uk/): Free Year-End Clawback Snapshot for NHS dental practices in England: projected delivery on routine UDAs and unscheduled care, £ exposure below 96 % and UDAs per day needed by 31 March. Market: NHS dental practices in England (GDS/PDS contracts). Status: Early access.
 - [Argo PQ Skener](https://projektargo.com/pq-skener/): Free check of up to 10 company domains: which sites already have post-quantum protection, what is missing and what to fix first. Market: Slovakia – IT suppliers and companies with their own websites and portals. Status: Early access.
 
-Parked engines wait until one of the running ones proves demand. Stripped ones have become parts.
+Archived engines wait until one of the running ones proves demand. Stripped ones have become parts.
 Newer product pages: https://projektargo.com/sitemap-motory.xml
 
 ## Who I can help
