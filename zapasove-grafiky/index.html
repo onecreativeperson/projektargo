@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://*.posthog.com 'sha256-WYXv4T0Sp4nsWGqxcZTrCFqOWXC4JrvQ7XW5xjyqzek=' 'sha256-BPNxdfNGxyiH/d3iaAn1r71nbRLJyyg7R1XvTbcqwkk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.posthog.com; connect-src 'self' https://*.posthog.com https://asnpyrrdeauhkskkkmuc.supabase.co; worker-src 'self' blob: data:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="projektargo-motor">
+<title>Zápasové grafiky na drese klubu · ukážka pre kluby a sponzorov</title>
+<meta name="description" content="Klub zadá výsledok a hneď si stiahne grafiku na Facebook a Instagram vo svojich farbách a s logom sponzora. Vyskúšajte ukážku.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://projektargo.com/zapasove-grafiky/">
+<meta property="og:title" content="Zápasové grafiky na drese klubu">
+<meta property="og:description" content="Klub zadá výsledok a hneď si stiahne grafiku vo svojich farbách a s logom sponzora.">
+<meta property="og:image" content="https://projektargo.com/og.png">
+<meta property="og:url" content="https://projektargo.com/zapasove-grafiky/">
+<meta name="theme-color" content="#1c6b3c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&amp;family=Sofia+Sans:wght@400;600;700&amp;display=swap">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_zbBFHQt5aVYH9HuviHUQuwfh6TPCVPyXSrMWWgJ9UfLP",{api_host:"https://eu.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",disable_session_recording:true});
+</script>
+<style>
+:root{color-scheme:light;--ink:#10201a;--grass:#1c6b3c;--grass2:#1f7542;--line:#fff;--mute:#51635a;--rule:#d5ddd8;--hit:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.pitch{background:repeating-linear-gradient(90deg,var(--grass) 0 90px,var(--grass2) 90px 180px);color:#fff;position:relative;overflow:clip}
+.pitch::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px solid #ffffff59}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:min(92vw,860px);aspect-ratio:1;border:4px solid #ffffff59;border-radius:50%;transform:translate(-50%,-50%)}
+.in{position:relative;z-index:1;max-width:1180px;margin:auto;padding:22px 16px 30px;display:grid;gap:18px}
+.in h1{font-size:clamp(38px,8vw,60px)}
+.in p{margin:6px 0 0;max-width:46ch}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#0d3a20;border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;color:#fff;font-weight:700;cursor:pointer;padding:4px 8px;line-height:1.15}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.stage{display:grid;place-items:center}
+.stage canvas{width:min(100%,430px);height:auto;display:block;box-shadow:0 26px 50px -18px #04180dcc}
+.get{min-height:50px;border:0;border-radius:12px;background:var(--hit);color:var(--ink);font-weight:700;padding:0 22px;cursor:pointer}
+.get:disabled{opacity:.6}
+#say{min-height:1.5em;margin:0;font-size:15px}
+@media(min-width:900px){
+.in{grid-template-columns:minmax(0,1fr) 500px;grid-template-rows:auto auto auto 1fr;column-gap:48px;row-gap:16px;padding-block:40px 44px}
+.stage{grid-column:2;grid-row:1/span 4;align-items:start}.stage canvas{width:auto;max-width:100%;max-height:min(86vh,800px);position:sticky;top:20px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.row .seg{margin:0!important}.row #say{grid-column:1/-1}.row #say:empty{display:none}
+.get{justify-self:start}
+}
+</style>
+<style>
+.form{background:#fff;color:var(--ink);border-radius:16px;padding:18px 16px 20px}
+.form h2{font-size:30px;margin-bottom:12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid label{display:grid;gap:5px;font-weight:600;font-size:15px}
+.grid .w{grid-column:1/-1}
+.grid input,.grid select{width:100%;min-height:46px;border:1.5px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff;font-size:16px;font-weight:400}
+.grid input[type=color]{padding:4px;cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
+.sw button{width:52px;height:46px;border-radius:10px;border:1.5px solid var(--rule);cursor:pointer;padding:0}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid .w{grid-column:span 2}.form{padding:20px 22px 22px}}
+</style>
+<header class="pitch">
+<div class="in">
+<div><h1>Zápasové grafiky na drese klubu</h1><p>Klub zadá výsledok, hotovú grafiku si hneď stiahne vo svojich farbách a so sponzorom. Vyskúšajte si to tu.</p></div>
+<div class="seg" id="types" role="group" aria-label="Typ grafiky"></div>
+<div class="stage"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Náhľad zápasovej grafiky"></canvas></div>
+<div class="row"><div class="seg" id="sizes" role="group" aria-label="Formát" style="margin-bottom:14px"></div>
+<button class="get" id="get" type="button">Stiahnuť obrázok</button><p id="say" role="status"></p></div>
+<section class="form"><h2>Údaje zo zápasu</h2><div class="grid" id="fields"></div></section>
+</div>
+</header>
+<main>
+<style>
+.round{max-width:1180px;margin:auto;padding:34px 16px 44px}
+.round h2{font-size:clamp(32px,6vw,44px);margin-bottom:10px}
+.round p{max-width:62ch;margin:0 0 18px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.four canvas{width:100%;height:auto;display:block}
+@media(min-width:900px){.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.note{border-top:1.5px solid var(--rule);margin:0 auto;max-width:1180px;padding:16px;color:var(--mute);font-size:15px}
+</style>
+<section class="round"><h2>Jedno kolo, štyri kluby, jeden sponzor</h2>
+<p>Každý klub dostane grafiku vo vlastných farbách. Logo firmy, ktorá im to venuje, je na všetkých.</p>
+<div class="four" id="four"></div></section>
+<section class="round" style="padding-top:0"><h2>Pre výrobcov dresov a sponzorov</h2>
+<p>Každý klub dostane vlastný odkaz so svojimi farbami a vaším logom. Máte záujem? Napíšte na <a href="mailto:stefan@projektargo.com">stefan@projektargo.com</a>.</p></section>
+<p class="note">Ukážka. Kluby, hráči, výsledky aj sponzor sú vymyslení. Čo sem napíšete, ostáva vo vašom prehliadači. Návštevnosť meriam cez PostHog (servery v EÚ) bez cookies a s anonymizovanou IP adresou. Stránku prevádzkuje Štefan Toporcer, fyzická osoba so sídlom na Slovensku, <a href="https://projektargo.com/">Projekt Argo</a>.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),F='"Sofia Sans Extra Condensed","Arial Narrow",sans-serif';
+const TYPES=[['inv','Pozvánka'],['res','Výsledok'],['man','Hráč zápasu']],SIZES=[['post','Príspevok 4:5'],['story','Príbeh 9:16']];
+const KITS=[['#b3132b','#ffffff','stripes'],['#0f4fa8','#ffd23f','plain'],['#12703f','#ffffff','sash'],['#f2c218','#14213d','plain'],['#16181d','#f26a1b','stripes'],['#f4f5f2','#0b3c8c','sash']];
+let S={type:'res',size:'post',club:'TJ Kamenný Potok',rival:'FK Dolné Lipy',a:'3',b:'1',goals:"Hruška 12', Baláž 41', Hruška 77'",round:'14. kolo · VII. liga',day:'Nedeľa',time:'15:30',place:'Ihrisko Kamenný Potok',man:'Hruška',no:'9',spon:'Kolár Šport',c1:'#b3132b',c2:'#ffffff',pat:'stripes'};
+const DEF=[['club','Klub','w','*'],['rival','Súper','w','inv res'],['a','Góly domáci','','res'],['b','Góly hostia','','res'],['goals','Strelci','w','res'],['round','Kolo a súťaž','w','*'],['day','Deň','','inv'],['time','Čas','','inv'],['place','Miesto','w','inv'],['man','Priezvisko hráča','w','man'],['no','Číslo','','man'],['spon','Sponzor','w','*']];
+
+/* farby */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>{const c=rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const con=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mix=(h,t,k)=>'#'+rgb(h).map((v,i)=>Math.round(v+(rgb(t)[i]-v)*k).toString(16).padStart(2,'0')).join('');
+
+/* látka: výšková mapa so záhybmi, z nej svetlo aj posun potlače */
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const maps={};
+function cloth(w,h){
+  const key=w+'x'+h;if(maps[key])return maps[key];
+  const r=rnd(w*7+h),H=new Float32Array(w*h),N=32,g=Array.from({length:N*N},r),sm=t=>t*t*(3-2*t);
+  const noise=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),u=sm(x-X),v=sm(y-Y),q=(i,j)=>g[((j%N+N)%N)*N+((i%N+N)%N)];return (q(X,Y)*(1-u)+q(X+1,Y)*u)*(1-v)+(q(X,Y+1)*(1-u)+q(X+1,Y+1)*u)*v};
+  /* hlavné záhyby: od ramien dovnútra a voľné vlny dole */
+  const K=[[-.05,.20,.46,.62,.030,1.0,.10],[-.04,.34,.34,.86,.036,.9,.12],[.02,.08,.30,.34,.022,.55,.05],[1.05,.18,.60,.58,.032,1.0,-.11],[1.03,.36,.70,.90,.034,.95,-.10],[.97,.07,.74,.32,.022,.5,-.05],[.18,1.04,.30,.60,.040,.8,-.07],[.52,1.05,.47,.70,.044,.75,.06],[.84,1.05,.74,.64,.038,.8,.07]];
+  const as=h/w;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const u=x/w,v=y/h;let z=0;
+    const wx=u+.05*(noise(u*3+5,v*3*as)-.5),wy=v+.05*(noise(u*3,v*3*as+9)-.5);
+    for(const[x0,y0,x1,y1,wd,am,cu]of K){
+      const dx=x1-x0,dy=y1-y0,L=dx*dx+dy*dy,t=((wx-x0)*dx+(wy-y0)*dy)/L;
+      if(t<-.1||t>1.15)continue;
+      const d=((wx-x0)*dy-(wy-y0)*dx)/Math.sqrt(L)+cu*Math.sin(Math.PI*Math.min(1,Math.max(0,t)))*.5;
+      const ww=wd*(1+1.5*t),e=d/ww,fade=Math.max(0,1-t/1.15)**.8*Math.min(1,(t+.1)*6);
+      z+=am*fade*(Math.exp(-e*e)-.55*Math.exp(-((e-1.7)**2)/1.6))*.030;
+    }
+    z+=.055*(noise(u*2.1,v*2.1*as)-.5)+.016*(noise(u*6+3,v*5*as)-.5)+.004*(noise(u*17,v*15*as)-.5);
+    H[y*w+x]=z*w;
+  }
+  const gx=new Float32Array(w*h),gy=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;gx[i]=(H[y*w+Math.min(w-1,x+1)]-H[y*w+Math.max(0,x-1)])/2;gy[i]=(H[Math.min(h-1,y+1)*w+x]-H[Math.max(0,y-1)*w+x])/2}
+  return maps[key]={gx,gy,w,h};
+}
+function drape(ctx,W,H){
+  const q=4,m=cloth(Math.ceil(W/q)+1,Math.ceil(H/q)+1),src=ctx.getImageData(0,0,W,H),out=ctx.createImageData(W,H),s=src.data,o=out.data;
+  const l=[-.46,-.56,.69],hv=[-.25,-.31,.92];
+  for(let y=0;y<H;y++){const fy=y/q,Y=fy|0,v=fy-Y;
+    for(let x=0;x<W;x++){
+      const fx=x/q,X=fx|0,u=fx-X,i=Y*m.w+X,A=(1-u)*(1-v),B=u*(1-v),C=(1-u)*v,D=u*v;
+      const gx=m.gx[i]*A+m.gx[i+1]*B+m.gx[i+m.w]*C+m.gx[i+m.w+1]*D,gy=m.gy[i]*A+m.gy[i+1]*B+m.gy[i+m.w]*C+m.gy[i+m.w+1]*D;
+      let sx=x+gx*10,sy=y+gy*10;sx=sx<0?0:sx>W-1.01?W-1.01:sx;sy=sy<0?0:sy>H-1.01?H-1.01:sy;
+      const ix=sx|0,iy=sy|0,a=sx-ix,b=sy-iy,p=(iy*W+ix)*4,r=p+W*4;
+      const k=1/Math.sqrt(1+(gx*gx+gy*gy)*1.9),nx=-gx*1.38*k,ny=-gy*1.38*k;
+      const df=Math.max(0,nx*l[0]+ny*l[1]+k*l[2]),sp=Math.max(0,nx*hv[0]+ny*hv[1]+k*hv[2])**26;
+      const ex=x/W-.5,ey=y/H-.46,vg=1-.62*(ex*ex*1.1+ey*ey*.9),sh=(.24+1.12*df)*vg,hi=sp*20*vg,t=(y*W+x)*4,gr=((x*12.9898+y*78.233)*43.7585%1-.5)*5;
+      for(let c=0;c<3;c++){const val=(s[p+c]*(1-a)+s[p+4+c]*a)*(1-b)+(s[r+c]*(1-a)+s[r+4+c]*a)*b;o[t+c]=val*sh+hi+gr}
+      o[t+3]=255;
+    }}
+  ctx.putImageData(out,0,0);
+}
+
+/* potlač */
+function fit(c,t,max,size,w=900){do{c.font=w+' '+size+'px '+F}while(c.measureText(t).width>max&&(size-=4)>24);return size}
+function print(c,t,x,y,max,size,fill,edge,ew=0,w=900){size=fit(c,t,max,size,w);c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';
+  if(ew){c.strokeStyle=edge;c.lineWidth=ew;c.strokeText(t,x,y)}c.fillStyle=fill;c.fillText(t,x,y);return size}
+function crest(c,x,y,s,name,bg,fg){
+  const ini=name.replace(/^(TJ|FK|ŠK|OŠK|MFK|FC|SK|OFK)\s+/i,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()||'FK';
+  const P=k=>{c.beginPath();c.moveTo(x-s*.5*k,y-s*.55*k);c.quadraticCurveTo(x,y-s*.68*k,x+s*.5*k,y-s*.55*k);c.lineTo(x+s*.5*k,y+.06*s*k);c.quadraticCurveTo(x+s*.46*k,y+s*.46*k,x,y+s*.68*k);c.quadraticCurveTo(x-s*.46*k,y+s*.46*k,x-s*.5*k,y+.06*s*k);c.closePath()};
+  P(1.06);c.fillStyle=mix(bg,'#000000',.45);c.fill();P(1);c.fillStyle=fg;c.fill();P(.86);c.fillStyle=bg;c.fill();
+  c.save();P(.86);c.clip();c.fillStyle=mix(bg,fg,.22);c.fillRect(x-s,y-s*.12,s*2,s*.42);c.restore();
+  c.save();c.setLineDash([5,4]);c.lineWidth=3;c.strokeStyle=mix(fg,'#000000',.22);P(.93);c.stroke();c.restore();
+  print(c,ini,x,y+s*.24,s*.66,s*.5,fg,'',0);
+}
+function shirt(c,W,H,s,back){
+  const{c1,c2,pat}=s,tone=lum(c1)>.5?mix(c1,'#000000',.13):mix(c1,'#000000',.24);
+  c.fillStyle=c1;c.fillRect(0,0,W,H);
+  if(pat==='stripes'){c.fillStyle=tone;for(let x=54;x<W;x+=216)c.fillRect(x,0,108,H)}
+  if(pat==='sash'){c.fillStyle=tone;c.beginPath();c.moveTo(-40,H*.20);c.lineTo(-40,H*.20+250);c.lineTo(W+40,H*.72+250);c.lineTo(W+40,H*.72);c.fill()}
+  /* sieťovina */
+  const m=document.createElement('canvas');m.width=m.height=10;const n=m.getContext('2d');n.fillStyle='rgba(0,0,0,.26)';for(const[x,y]of[[2.5,2.5],[7.5,7.5]]){n.beginPath();n.ellipse(x,y,1.5,1.05,0,0,7);n.fill()}
+  n.fillStyle='rgba(255,255,255,.10)';n.fillRect(0,5,10,1);n.fillRect(0,0,10,1);c.fillStyle=c.createPattern(m,'repeat');c.fillRect(0,0,W,H);
+  /* golier */
+  const cy=back?-196:-150,R=back?318:330;c.save();
+  c.beginPath();c.ellipse(W/2,cy,R,R*.86,0,0,7);c.fillStyle=mix(c1,'#000000',back?.2:.62);c.fill();
+  c.lineWidth=58;c.strokeStyle=mix(c2,'#000000',.06);c.beginPath();c.ellipse(W/2,cy,R+6,R*.86+6,0,0,7);c.stroke();
+  c.lineWidth=2;c.strokeStyle='rgba(0,0,0,.20)';for(let a=.12;a<3.05;a+=.021){const x=Math.cos(a),y=Math.sin(a);c.beginPath();c.moveTo(W/2+x*(R-21),cy+y*(R*.86-21));c.lineTo(W/2+x*(R+33),cy+y*(R*.86+33));c.stroke()}
+  c.lineWidth=3;c.setLineDash([12,7]);c.strokeStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(W/2,cy,R+47,R*.86+47,0,0,7);c.stroke();c.restore();
+}
+function sponsor(c,W,y,s,ink,bg){
+  const t=s.spon.trim().toUpperCase();if(!t)return;const size=fit(c,t,W*.56,94);c.font='900 '+size+'px '+F;const w=c.measureText(t).width+92,h=size*1.18;
+  c.fillStyle=ink;c.beginPath();c.roundRect(W/2-w/2,y-h*.80,w,h,16);c.fill();print(c,t,W/2,y+size*.02,W*.56,size,bg,'',0);
+}
+function draw(cv,s){
+  const W=1080,H=s.size==='story'?1920:1350;cv.width=W;cv.height=H;const c=cv.getContext('2d',{willReadFrequently:true});
+  const ink=con(s.c1,s.c2)>=2.6?s.c2:lum(s.c1)>.4?'#12161c':'#ffffff',edge=lum(ink)>.4?mix(s.c1,'#000000',.66):mix(s.c1,'#ffffff',.75);
+  const o=s.size==='story'?H*.145:0,up=t=>t.toUpperCase();
+  shirt(c,W,H,s,s.type==='man');
+  if(s.type!=='man'){crest(c,W*.80,o*.35+286,132,s.club,s.c1,ink);c.save();print(c,up(s.round),W*.29,o*.35+308,W*.40,60,ink,'',0,800);c.restore()}
+  if(s.type==='res'){
+    print(c,(s.a||'0')+':'+(s.b||'0'),W/2,o+800,W*.90,620,ink,edge,32);
+    print(c,up(s.club),W/2,o+914,W*.86,104,ink,edge,10);print(c,up(s.rival),W/2,o+1006,W*.80,82,ink,edge,8,800);
+    if(s.goals.trim())print(c,s.goals,W/2,o+1076,W*.84,52,ink,'',0,800);
+  }
+  if(s.type==='inv'){
+    print(c,up(s.day),W/2,o+566,W*.84,226,ink,edge,16);print(c,s.time,W/2,o+836,W*.88,366,ink,edge,26);
+    print(c,up(s.club),W/2,o+938,W*.86,98,ink,edge,10);print(c,up(s.rival),W/2,o+1024,W*.80,80,ink,edge,8,800);
+    if(s.place.trim())print(c,s.place,W/2,o+1088,W*.84,50,ink,'',0,800);
+  }
+  if(s.type==='man'){
+    print(c,'HRÁČ ZÁPASU',W/2,o*.6+258,W*.6,76,ink,'',0,800);
+    print(c,up(s.man),W/2,o*.8+440,W*.84,186,ink,edge,14);print(c,s.no,W/2,o+1012,W*.84,790,ink,edge,38);
+    print(c,s.club+'  ·  '+s.round,W/2,o+1098,W*.84,52,ink,'',0,800);
+  }
+  sponsor(c,W,H-(s.size==='story'?250:104),s,ink,lum(ink)>.4?mix(s.c1,'#000000',.35):(con(ink,s.c1)>3?s.c1:'#ffffff'));
+  drape(c,W,H);
+}
+
+/* ovládanie */
+let due=0;const paint=()=>{cancelAnimationFrame(due);due=requestAnimationFrame(()=>{draw($('cv'),S);$('cv').setAttribute('aria-label',TYPES.find(t=>t[0]===S.type)[1]+': '+S.club+(S.type==='res'?' '+S.a+':'+S.b+' '+S.rival:''))})};
+function seg(id,list,key){$(id).replaceChildren(...list.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',S[key]===v);b.onclick=()=>{S[key]=v;ui()};return b}))}
+function field(k,t,cls,max){const l=document.createElement('label');l.textContent=t;if(cls)l.className=cls;const i=document.createElement('input');i.id='f-'+k;i.value=S[k];i.maxLength=max;if('a b no'.split(' ').includes(k))i.inputMode='numeric';i.oninput=()=>{S[k]=i.value;paint()};l.append(i);return l}
+let shown='';
+function ui(force){
+  seg('types',TYPES,'type');seg('sizes',SIZES,'size');
+  if(force||shown!==S.type){shown=S.type;const g=$('fields');g.replaceChildren(...DEF.filter(d=>d[3]==='*'||d[3].split(' ').includes(S.type)).map(([k,t,c])=>field(k,t,c,'a b no'.split(' ').includes(k)?2:k==='goals'?70:k==='time'?8:34)));
+    for(const[k,t]of[['c1','Farba dresu'],['c2','Farba potlače']]){const l=field(k,t,'',7);l.lastChild.type='color';l.lastChild.value=S[k];g.append(l)}
+    const l=document.createElement('label'),p=document.createElement('select');l.textContent='Vzor';p.id='f-pat';for(const[v,t]of[['plain','Jednofarebný'],['stripes','Pruhy'],['sash','Šerpa']])p.add(new Option(t,v));p.value=S.pat;p.onchange=()=>{S.pat=p.value;paint()};l.append(p);g.append(l);
+    const sw=document.createElement('div');sw.className='sw';KITS.forEach(([a,b,q],i)=>{const x=document.createElement('button');x.type='button';x.style.background=`linear-gradient(135deg,${a} 58%,${b} 58%)`;x.setAttribute('aria-label','Súprava '+(i+1));x.onclick=()=>{Object.assign(S,{c1:a,c2:b,pat:q});ui(true)};sw.append(x)});g.append(sw)}
+  paint();
+}
+$('get').onclick=()=>$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='grafika-'+S.type+'-'+S.size+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('say').textContent='Obrázok je stiahnutý.';try{window.posthog?.capture?.('grafika_stiahnuta',{typ:S.type,format:S.size,ref:new URLSearchParams(location.search).get('ref')||'none'})}catch(e){}},'image/jpeg',.92);
+const FOUR=[{club:'TJ Kamenný Potok',rival:'FK Dolné Lipy',a:'3',b:'1',c1:'#b3132b',c2:'#ffffff',pat:'stripes',goals:''},{club:'OŠK Vŕbky',rival:'ŠK Brezový Háj',a:'2',b:'2',c1:'#0f4fa8',c2:'#ffd23f',pat:'plain',goals:''},{club:'FK Lúčky Mlyn',rival:'TJ Horný Jarok',a:'5',b:'0',c1:'#12703f',c2:'#ffffff',pat:'sash',goals:''},{club:'ŠK Zlatý Klas',rival:'OFK Jasenie Dvor',a:'0',b:'1',c1:'#f2c218',c2:'#14213d',pat:'plain',goals:''}];
+function four(){const box=$('four');FOUR.forEach((f,i)=>setTimeout(()=>{const big=document.createElement('canvas');draw(big,{...S,type:'res',size:'post',spon:'Kolár Šport',round:'14. kolo · VII. liga',...f});const sm=document.createElement('canvas');sm.width=540;sm.height=675;const x=sm.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(big,0,0,540,675);sm.setAttribute('role','img');sm.setAttribute('aria-label',f.club+' '+f.a+':'+f.b+' '+f.rival);box.append(sm)},60*i))}
+const go=()=>{ui(true);four()},f=document.fonts;
+f&&f.load?Promise.race([Promise.all([f.load('900 90px '+F,'Žľť Aa3:'),f.load('800 50px '+F,'Žľť Aa3·')]),new Promise(r=>setTimeout(r,2500))]).then(go,go):go();
+}
+</script>
+<script src="/argo-nav.js" defer></script>
+</body>
+</html>
